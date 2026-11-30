@@ -23,6 +23,7 @@ export const PAGES_GUIDE = [
   { chemin: '/diagnostic-amiante-avant-travaux', titreCourt: 'Diagnostic amiante avant travaux' },
   { chemin: '/plan-de-retrait-amiante', titreCourt: 'Plan de retrait amiante' },
   { chemin: '/mesure-empoussierement-amiante', titreCourt: 'Mesure d’empoussièrement amiante' },
+  { chemin: '/analyse-amiante', titreCourt: 'Analyse amiante : qui prélève, quel laboratoire' },
   { chemin: '/demolition-amiante', titreCourt: 'Démolition et amiante' },
   { chemin: '/certification-sous-section-3', titreCourt: 'Certification sous-section 3' },
   { chemin: '/sous-section-4-amiante', titreCourt: 'Sous-section 4 amiante' },

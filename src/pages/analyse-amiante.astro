@@ -1,0 +1,99 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Écrit le 30 nov. 2026 par la tâche « Article SEO du jour ». Requête « analyse amiante » (210 recherches par mois,
+// informationnelle), groupe de 300 avec « prélèvement amiante » (90), vérifiés sur OpenSEO le 30 nov. 2026. Page 1 mobile :
+// laboratoires, diagnostiqueurs, sante.gouv.fr et service-public.fr.
+// Lus le 30 nov. 2026 : questions-réponses de la DGT du 16 juin 2021 (analyse des matériaux, diffusées par la DREETS Normandie),
+// brochure INRS ED 6554 (octobre 2025, texte lu jusqu’à la section 4.2), page INRS du 3 nov. 2025, deux pages de santé.fr
+// (février 2026), fiches d’envoi d’Eurofins Asbestos Testing Europe (laboratoire commercial, sans date pour l’une, 03/2021 pour l’autre).
+// Non lus : l’arrêté du 1er octobre 2019 et sa modification du 3 juillet 2025 (Légifrance et fiche Prévention BTP inaccessibles) ;
+// la page de prix de MyEasyLab, Construires.fr et ABC Travaux (accès refusé). La page ne cite donc aucun article de cet arrêté
+// et ne chiffre ni le prix ni le délai d’une analyse : elle renvoie au guide du diagnostic avant travaux, qui donne les
+// montants relevés, et au devis du laboratoire.
+// Points incertains : aucun texte lu ne dit qu’un particulier peut ou ne peut pas envoyer lui-même un échantillon ;
+// la page le dit et s’en tient aux faits lus (fiche du laboratoire, brochure de l’INRS).
+// Délai Eurofins relu le 30 nov. 2026 (J+2, express 12 h). Prix de 30 à 80 € : repris de /diagnostic-amiante-avant-travaux
+// (Construires.fr et ABC Travaux, pages inaccessibles ce jour) ; L4412-2 cité par nos guides, non relu.
+// Critique tour 1 (30 nov.) : CORRIGER, prix et délai absents du chapo et de la section ; corrigé, plus les détails.
+// Relire les textes au moins une fois par an.
+const sources = [
+  { titre: 'Direction générale du travail, questions-réponses « Analyse des matériaux et des produits susceptibles de contenir de l’amiante » (diffusées par la DREETS Normandie)', url: 'https://normandie.dreets.gouv.fr/sites/normandie.dreets.gouv.fr/IMG/pdf/qr_amiante_analyse_materiaux_et_produits_16062021.pdf', date: 'document du 16 juin 2021, relu le 30 novembre 2026' },
+  { titre: 'INRS, brochure ED 6554 « Commander et décrypter des analyses d’amiante »', url: 'https://www.inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-6554.pdf', date: 'publiée en octobre 2025, relue le 30 novembre 2026' },
+  { titre: 'INRS, « Commander et décrypter des analyses d’amiante : une nouvelle brochure de l’INRS »', url: 'https://www.inrs.fr/actualites/brochure-commande-analyse-amiante.html', date: 'mis à jour le 3 novembre 2025' },
+  { titre: 'Santé.fr (ministère chargé de la santé), « Amiante, travaux et bricolage : le repérage, une étape essentielle ! »', url: 'https://www.sante.fr/node/135493', date: 'publié le 17 février 2026' },
+  { titre: 'Eurofins, « L’analyse d’amiante dans les matériaux du bâtiment »', url: 'https://cdnmediaassets.eurofins.com/eurofins-european-west/media/huogpgje/eab_offre-amiante-mat%C3%A9riaux-b%C3%A2timent.pdf', date: 'version du 4 avril 2025, relue le 30 novembre 2026' },
+  { titre: 'Construires.fr, « Diagnostic amiante : quand est-il obligatoire ? »', url: 'https://www.construires.fr/diagnostic-amiante-obligation/', date: 'mis à jour le 17 mai 2026' },
+  { titre: 'ABC Travaux, « Prix du désamiantage au m² »', url: 'https://abctravaux.org/prix-desamiantage-m2/', date: 'publié le 21 octobre 2026' },
+  { titre: 'Code du travail, article L4412-2 (repérage à la charge du donneur d’ordre, du maître d’ouvrage ou du propriétaire)', url: 'https://code.travail.gouv.fr/code-du-travail/l4412-2', date: 'cité par nos guides, non relu pour cette page' },
+  { titre: 'Eurofins Asbestos Testing Europe (laboratoire), fiche « Conditionnement des échantillons »', url: 'https://ebatiment.etfr.eurofins.com/media/63209/EABF_Conditionnement_eshop.pdf', date: 'fiche non datée, relue le 30 novembre 2026' },
+  { titre: 'Eurofins Asbestos Testing Europe (laboratoire), fiche d’envoi MyEasyLab', url: 'https://ebatimentuat.etfr.eurofins.com/media/74151/myeasylab-e-shop.pdf', date: 'fiche datée de mars 2021' },
+]
+
+const faq = [
+  { question: 'Peut-on faire analyser de l’amiante sans diagnostiqueur ?', reponse: 'Les textes que nous avons lus ne l’interdisent ni ne l’organisent pour un particulier. La brochure de l’INRS demande aux commanditaires, dont le propriétaire ou l’occupant, de confier les prélèvements et les analyses à des organismes accrédités par le Cofrac. Un laboratoire précise de son côté que son rapport n’a de valeur réglementaire que si l’échantillon a été prélevé par un opérateur certifié, dans le cadre d’un diagnostic légal. Pour un résultat utilisable, passez par un diagnostiqueur certifié.' },
+  { question: 'Un laboratoire peut-il dire si un matériau contient de l’amiante sans prélèvement ?', reponse: 'Non : l’analyse porte sur un échantillon du matériau. Le repérage commence d’ailleurs par les documents disponibles, comme l’année de construction, les diagnostics précédents ou un marquage sur le matériau. L’opérateur prélève « en l’absence de tels éléments ou en cas de doute » (direction générale du travail, 2021).' },
+  { question: 'Que contient le rapport d’analyse ?', reponse: 'La brochure de l’INRS liste notamment le numéro d’accréditation du laboratoire, l’identification de l’échantillon, le lieu de prélèvement, la méthode, les variétés de fibres identifiées et la limite de détection, inférieure à 0,1 % en masse dans 95 % des cas.' },
+  { question: 'Faut-il analyser chaque matériau suspect ?', reponse: 'C’est l’opérateur de repérage qui décide des prélèvements, selon sa méthode : vous ne pouvez imposer ni la méthode ni le nombre de prélèvements. Il conclut, pour chaque matériau, à la présence ou à l’absence d’amiante (direction générale du travail, 2021).' },
+  { question: 'Qui paie l’analyse ?', reponse: 'Celui qui commande le repérage : avant des travaux, le code du travail met le repérage à la charge du donneur d’ordre, du maître d’ouvrage ou du propriétaire (art. L4412-2). L’analyse est souvent facturée en supplément du forfait : demandez-le avant de signer. Construires.fr (17 mai 2026) l’évalue à 30 à 80 € par échantillon.' },
+]
+---
+<Guide
+  titre="Analyse amiante : qui prélève, quel laboratoire, quel prix"
+  description="Analyse amiante : l’opérateur certifié prélève, un laboratoire accrédité Cofrac analyse en 12 h à 2 jours, souvent 30 à 80 € par échantillon."
+  chemin="/analyse-amiante"
+  rubrique="Comprendre"
+  h1="Analyse amiante : comment faire analyser un matériau, et par qui ?"
+  chapo="Pour savoir si un matériau contient de l’amiante, il faut en faire analyser un échantillon par un laboratoire accrédité par le Cofrac. Le prélèvement est fait par l’opérateur de repérage certifié, qui choisit seul le laboratoire. L’analyse prend de 12 h à 2 jours chez un laboratoire, et se facture souvent 30 à 80 € par échantillon en supplément du repérage."
+  publie="2026-11-30"
+  misAJour="2026-11-30"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Comment faire analyser un matériau ?</h2>
+  <p>On ne repère pas l’amiante à l’œil : il faut prélever un petit morceau du matériau et l’envoyer à un laboratoire. Dans la pratique, le chemin passe par un diagnostiqueur : il examine le bâtiment, prélève quand il le faut, envoie les échantillons au laboratoire, puis rédige le rapport. Le ministère chargé de la santé le rappelle : le diagnostic est fait par un opérateur de repérage certifié, que l’on appelle diagnostiqueur (Santé.fr).</p>
+  <p>Avant de prélever, le diagnostiqueur regarde d’abord les informations disponibles. Il prélève « en l’absence de tels éléments ou en cas de doute », c’est-à-dire quand il n’a ni dossier de traçabilité, ni marquage sur le matériau, ni document technique qui réponde (direction générale du travail, 2021). Pour savoir quels matériaux de votre maison sont à surveiller, lisez d’abord notre guide pour <a href="/reconnaitre-toiture-amiante">reconnaître une toiture en amiante</a> ou celui sur l’<a href="/amiante-maison">amiante dans une maison</a>.</p>
+
+  <h2>Qui peut prélever l’échantillon ?</h2>
+  <p>C’est l’opérateur de repérage. La direction générale du travail précise que le choix du laboratoire lui revient « seul », au titre de l’article R4412-97-1 du code du travail : ni le propriétaire ni le pro qui fera les travaux ne l’imposent. Nos pros retirent l’amiante : ils ne font ni les diagnostics ni les prélèvements. Le déroulé d’un repérage, avec le rapport et son coût, est détaillé dans notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>.</p>
+  <p>Sur un matériau en plusieurs couches, comme une colle sous un carrelage, l’opérateur sépare si possible les couches sur place pour qu’elles ne se contaminent pas. Il prélève, pour chacune, assez de matière pour une analyse et une contre-analyse (direction générale du travail, 2021).</p>
+
+  <h2>Un particulier peut-il envoyer lui-même un échantillon à un laboratoire ?</h2>
+  <p>Les textes que nous avons lus ne le prévoient pas. La brochure de l’INRS demande aux commanditaires, qu’elle définit comme le donneur d’ordre des travaux (propriétaire du bâtiment, occupant, maître d’ouvrage) ou l’entreprise de travaux, de confier les prélèvements et les analyses à des organismes accrédités par le Cofrac. Un laboratoire écrit de son côté que son rapport n’a de valeur réglementaire que si l’échantillon a été prélevé par un opérateur certifié, dans un diagnostic prévu par la loi (fiche MyEasyLab, mars 2021).</p>
+  <p>Il y a aussi la question du risque. Le ministère chargé de la santé juge « fortement déconseillée » toute intervention sur un matériau amianté, et précise que le particulier qui s’y risque « se tient responsable » des conséquences pour lui-même et pour son voisinage (Santé.fr, 17 février 2026). Prélever un morceau revient à entamer le matériau. Un résultat qui ne sert ni à un devis ni à un dossier de vente ne vaut pas ce risque.</p>
+
+  <h2>Quel laboratoire ?</h2>
+  <p>Un laboratoire accrédité par le Comité français d’accréditation, le Cofrac, ou son équivalent européen. C’est la règle que l’INRS rappelle aux commanditaires dans sa brochure de 2025 : prélèvements et analyses sont confiés à un organisme accrédité. Le diagnostiqueur s’en charge : vous n’avez pas à le choisir, mais vous pouvez demander son nom et son numéro d’accréditation, qui figurent dans le rapport.</p>
+  <p>L’accréditation porte sur une « portée », selon le matériau cherché : la première pour l’amiante ajouté volontairement dans des matériaux manufacturés, la deuxième pour l’amiante naturel dans les sols et les roches en place, la troisième pour l’amiante naturel dans les matériaux manufacturés (direction générale du travail, 2021). Pour un enrobé d’infrastructure de transport ou des granulats, la direction générale du travail demande de rechercher l’amiante naturel dans les granulats, ce qui suppose un laboratoire accrédité pour la portée 3. La brochure de l’INRS cite comme texte de référence l’arrêté du 1er octobre 2019, modifié par l’arrêté du 3 juillet 2025.</p>
+
+  <h2>Comment se passe l’analyse, et que dit le résultat ?</h2>
+  <p>Le laboratoire examine l’échantillon au microscope. La brochure de l’INRS exige des images prises en microscopie optique en lumière polarisée et, si le laboratoire emploie la microscopie électronique, des clichés accompagnés de leur analyse chimique. Cette dernière est obligatoire pour les portées 2 et 3. Pour chaque matériau, le rapport conclut à la présence ou à l’absence d’amiante (direction générale du travail, 2021).</p>
+  <p>Le rapport d’essai doit au minimum mentionner :</p>
+  <ul>
+    <li>le numéro d’accréditation du laboratoire et la portée ;</li>
+    <li>l’identification de l’échantillon, le demandeur et le lieu de prélèvement ;</li>
+    <li>la méthode employée ;</li>
+    <li>les variétés de fibres identifiées ;</li>
+    <li>la limite de détection, inférieure à 0,1 % en masse dans 95 % des cas (INRS, brochure ED 6554).</li>
+  </ul>
+  <p>Ce rapport porte sur le matériau, pas sur l’air de votre logement. Pour savoir combien de fibres flottent dans l’air, c’est une autre démarche : lisez notre guide sur la <a href="/mesure-empoussierement-amiante">mesure d’empoussièrement</a>.</p>
+
+  <h2>Combien de temps et combien ça coûte ?</h2>
+  <p>Aucun texte officiel que nous avons lu ne fixe un délai de rendu ni un tarif d’analyse : ils dépendent du laboratoire et du nombre d’échantillons. Deux repères publiés :</p>
+  <ul>
+    <li><strong>Le délai :</strong> le laboratoire Eurofins annonce un résultat à J+2 avant 17 h en délai standard, ou en 12 h en express (fiche du 4 avril 2025). Il faut y ajouter le rendez-vous du diagnostiqueur et la rédaction du rapport.</li>
+    <li><strong>Le prix :</strong> 30 à 80 € par échantillon, souvent facturés en supplément du repérage (Construires.fr, 17 mai 2026 ; ABC Travaux donne 40 à 80 €). Faites préciser au devis si les analyses sont comprises.</li>
+  </ul>
+  <p>Le détail d’un repérage, avec son coût, est dans notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>, et les autres postes d’un chantier dans <a href="/prix-desamiantage">prix du désamiantage au m²</a>.</p>
+  <p>Une analyse peut échouer pour une raison simple : un échantillon trop petit. Le laboratoire Eurofins demande, pour chaque couche du matériau, l’équivalent d’un morceau de sucre, en dessous de quoi l’analyse n’est pas remboursée. Il exige aussi un double ensachage étanche de chaque échantillon, un seul prélèvement par sachet, et facture 5 € HT le reconditionnement d’un échantillon non conforme (fiche de conditionnement, relue le 30 novembre 2026). Ces règles montrent pourquoi le prélèvement se confie à celui dont c’est le métier.</p>
+
+  <EncartDevis accroche="Dès que le rapport confirme de l’amiante, faites chiffrer le retrait par l’un de nos pros certifiés sous-section 3." />
+
+  <h2>Que faire du résultat ?</h2>
+  <ul>
+    <li><strong>Pas d’amiante :</strong> gardez le rapport avec vos papiers, il garde la trace de ce qui a été analysé et où.</li>
+    <li><strong>De l’amiante, dans un matériau que vous voulez retirer ou recouvrir :</strong> faites faire des devis par un pro certifié. Voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a> et ce que contient le <a href="/plan-de-retrait-amiante">plan de retrait</a>.</li>
+    <li><strong>De l’amiante, dans un matériau que vous ne touchez pas :</strong> l’intervention est fortement déconseillée (Santé.fr). Le <a href="/dossier-technique-amiante">dossier technique amiante</a> consigne sa localisation, et l’<a href="/vendre-maison-toiture-amiante">état amiante d’une vente</a> en tient compte.</li>
+  </ul>
+</Guide>

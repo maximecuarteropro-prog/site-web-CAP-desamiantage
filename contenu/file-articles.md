@@ -23,8 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 12 | `/desamiantage-hangar-agricole` | toiture hangar amiante (10) | hangar amiante (10), bâtiment agricole amiante | Volume faible mais chantiers de grande valeur : retrait d'une toiture de hangar ou de stabulation, délais, déchets, aides éventuelles. | à faire |
-| 13 | `/analyse-amiante` | analyse amiante (210, informationnelle) | prélèvement amiante (90, informationnelle) ; groupe de 300, vérifié le 27 nov. 2026 | Comment faire analyser un matériau pour savoir s'il contient de l'amiante : qui prélève, quel laboratoire, quel délai, quel prix ? (page 1 : laboratoires, diagnostiqueurs, service-public, sante.gouv ; ne pas refaire `/diagnostic-amiante-avant-travaux`) | à faire |
 | 14 | `/bardage-amiante` | bardage amiante (50, intention transactionnelle selon OpenSEO), vérifié le 27 nov. 2026 | plaque ondulée amiante (50, non revérifiée en page 1) | J'ai un bardage ou des plaques en fibrociment amianté sur ma façade : le garder, le recouvrir ou le retirer, et à quel prix ? (page 1 : guides et désamianteurs) | à faire |
 
 ## Publiés
@@ -55,6 +53,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/nettoyage-toiture-amiante` | démoussage toiture amiante (40), groupe de 130 avec nettoyage toiture amiante (40), traitement toiture amiante (30), peinture toiture amiante (20), vérifiés le 25 nov. 2026 | 25 nov. 2026 (PUBLIER au tour 2) |
 | `/toiture-amiante-voisin` | toiture amiante voisin (70), revérifié le 26 nov. 2026 | 26 nov. 2026 (brouillon repris, PUBLIER au tour 2) |
 | `/mesure-empoussierement-amiante` | mesure empoussièrement amiante (70), groupe de 160 avec mesure d’empoussièrement (70) et empoussièrement amiante (20), vérifiés le 27 nov. 2026 | 27 nov. 2026 (PUBLIER au tour 2) |
+| `/analyse-amiante` | analyse amiante (210), groupe de 300 avec prélèvement amiante (90), vérifiés le 30 nov. 2026 | 30 nov. 2026 (PUBLIER au tour 2) |
 
 ## Écartés
 
@@ -67,4 +66,5 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | faux plafond amiante (320) | Page 1 du 27 nov. 2026 : surtout des fabricants et des prix de faux plafonds neufs ; le faux plafond amianté est déjà traité par `/flocage-calorifugeage-amiante` |
 | conduit cheminée amiante (70) | Page 1 du 27 nov. 2026 : tubage, fabricants et forums ; sujet couvert par `/tuyau-conduit-amiante` |
 | fibre amiante (320) | Page 1 du 27 nov. 2026 : banques d'images, Wikipédia, santé ; aucune demande de chantier au bout |
+| toiture hangar amiante (10), hangar amiante (10), bâtiment agricole amiante (sans volume) | Vérifiés le 30 nov. 2026 : 20 recherches par mois au total, sous le seuil de 50 pour la principale et de 100 pour le groupe |
 | désamiantage soi-même | Attire des personnes qui veulent justement ne pas faire appel à un pro |
