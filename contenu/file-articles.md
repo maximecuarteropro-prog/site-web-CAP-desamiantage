@@ -25,6 +25,8 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 |---|---|---|---|---|---|
 | 15 | `/date-interdiction-amiante` | date interdiction amiante (260, informationnelle), vérifiée le 30 nov. 2026 | amiante 1997 (50), soit 310 pour le groupe | Ma maison date de telle année : depuis quand l'amiante est-il interdit, et mon logement peut-il en contenir ? (page 1 mobile du 30 nov. 2026 : Légifrance, INRS, sante.gouv.fr, ecologie.gouv.fr, DREETS ; vérifier que la page ne double pas `/amiante-maison`) | à faire |
 | 16 | `/plaque-fibrociment-amiante` | plaque amiante (720, transactionnelle selon OpenSEO), vérifiée le 30 nov. 2026 | — | J'ai des plaques en fibrociment amianté (abri, garage, clôture) : les garder, les démonter, comment les évacuer ? (page 1 mobile du 30 nov. 2026 : forums, guides, Ecodrop, un fabricant ; à distinguer de `/bardage-amiante`, `/reconnaitre-toiture-amiante` et `/dechetterie-amiante`) | à faire |
+| 17 | `/liste-a-b-c-amiante` | amiante liste b (320, informationnelle), vérifiée le 1er déc. 2026 | amiante liste a (170), soit 490 pour le groupe | Le diagnostic parle de liste A, B ou C : quels matériaux y figurent, et qu’est-ce que ça m’oblige à faire ? (page 1 mobile du 1er déc. 2026 : FFB, sante.gouv.fr, préfecture, diagnostiqueurs ; à distinguer de `/dossier-technique-amiante`, qui définit déjà les listes en une phrase) | à faire |
+| 18 | `/validite-diagnostic-amiante` | durée validité diagnostic amiante (480, informationnelle), vérifiée le 1er déc. 2026 | — | Mon diagnostic amiante date de telle année : est-il encore valable pour vendre, louer ou faire des travaux ? (page 1 mobile du 1er déc. 2026 : diagnostiqueurs, comparateurs, Orpi ; à distinguer de `/vendre-maison-toiture-amiante`, qui traite la validité pour la vente, et de la FAQ de `/reconnaitre-toiture-amiante`) | à faire |
 
 ## Publiés
 
@@ -73,4 +75,8 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | peinture amiante (390) | Page 1 mobile du 30 nov. 2026 : boutiques de peinture d’encapsulage (Cdiscount, Leboncoin, fabricants) ; la peinture est traitée par `/nettoyage-toiture-amiante` |
 | joint amiante (320) | Page 1 mobile du 30 nov. 2026 : négoces, pages illisibles, définitions ; aucune page de conseil |
 | big bag amiante (1 000), sac amiante (880) | Intention transactionnelle d’achat de sacs (OpenSEO, 30 nov. 2026) ; l’emballage est traité par `/dechetterie-amiante` |
+| diagnostic amiante prix (390) | Page 1 mobile du 1er déc. 2026 : guides de prix des diagnostiqueurs ; le prix du repérage est déjà sur `/diagnostic-amiante-avant-travaux`, une seconde page se ferait concurrence, et nos pros ne font pas les diagnostics |
+| isolation amiante (590) | Page 1 mobile du 1er déc. 2026 : forums, banques d’images, fiches produit, Leroy Merlin ; aucune page de conseil |
+| encapsulage amiante (720), béton amiante (260), parpaing amiante (50) | Intention transactionnelle (OpenSEO, 1er déc. 2026) ; l’encapsulage est traité par `/toiture-amiante-que-faire` et `/bardage-amiante` ; page 1 non lue (budget) |
+| amiante cloison (30), amiante cave (40), amiante garage (30), amiante copropriété (10), plaque sous tuile amiante (20) | Vérifiés le 1er déc. 2026 : sous le seuil de 50 pour la principale, ou groupe trop faible |
 | désamiantage soi-même | Attire des personnes qui veulent justement ne pas faire appel à un pro |

@@ -1,0 +1,110 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Écrit le 1er déc. 2026 par la tâche « Article SEO du jour ». Mot-clé vérifié le même jour (OpenSEO) : date interdiction amiante
+// (260, informationnelle), amiante 1997 (50), soit 310 pour le groupe. Page 1 mobile : INRS, OPPBTP, sante.gouv.fr, Anses,
+// DREETS, DREAL Occitanie, quelques désamianteurs ; tous donnent 1997, peu expliquent les deux dates de 1997 ni ce qu’elles
+// changent pour une maison.
+// Lu le 1er déc. 2026 : décret n° 96-1133 (Légifrance, art. 1, 2 et 8), INRS « Historique de la problématique amiante » et
+// « Liste des textes réglementaires parus sur l’amiante depuis 1945 », ecologie.gouv.fr « Amiante dans le bâtiment »,
+// service-public.fr F742 et F288, arrêté du 16 juillet 2019 (art. 1 et 5), brochure des ministères « Bricolage dans votre logement » (couverture mars 2016,
+// édition de décembre 2018, signée Transition écologique et solidaire et Cohésion des territoires).
+// Distincte de /amiante-maison (où chercher l’amiante dans une maison) : ici, les dates et ce qu’elles déclenchent.
+// Points incertains : l’INRS résume 1988 par « interdiction de l’amiante (excepté le chrysotile) », sans détailler le décret
+// n° 88-466 ; la page reprend sa formule. Aucune source lue n’explique pourquoi les diagnostics retiennent le 1er juillet 1997
+// et le repérage avant travaux le 1er janvier 1997 : la page constate l’écart sans l’expliquer. La page INRS « Historique »
+// rattache l’interdiction européenne de 2005 à la directive 1999/77/CE du 26 juillet 1999 ; la page la nomme.
+// Critique du 1er déc. 2026, tour 1 : « achevé » remplacé par « construit » (ecologie.gouv.fr, R4412-97), accroche de l’encart
+// corrigée (nos pros ne font pas les repérages), DAPP distingué du DTA, conseils de la brochure recopiés plus fidèlement.
+const sources = [
+  { titre: 'Décret n° 96-1133 du 24 décembre 1996 relatif à l’interdiction de l’amiante', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734637', date: 'version en vigueur au 1er décembre 2026' },
+  { titre: 'INRS, « Amiante. Historique de la problématique amiante »', url: 'https://www.inrs.fr/risques/amiante/historique-problematique-amiante.html', date: 'mise à jour le 6 octobre 2022' },
+  { titre: 'INRS, « Liste des textes réglementaires parus sur l’amiante depuis 1945 »', url: 'https://www.inrs.fr/risques/amiante/liste-textes-reglementaires-amiante-depuis-1945.html', date: 'liste à jour au 28 février 2023' },
+  { titre: 'Ministère de la Transition écologique, « Amiante dans le bâtiment »', url: 'https://www.ecologie.gouv.fr/politiques-publiques/amiante-batiment', date: 'mis à jour le 15 octobre 2024' },
+  { titre: 'Arrêté du 16 juillet 2019 relatif au repérage de l’amiante avant certaines opérations réalisées dans les immeubles bâtis', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038777498', date: 'version en vigueur au 1er décembre 2026' },
+  { titre: 'Service-public.fr, fiche F742 « Diagnostic immobilier : état d’amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F742', date: 'vérifiée le 16 octobre 2026' },
+  { titre: 'Service-public.fr, fiche F288 « Amiante dans les bâtiments »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F288', date: 'vérifiée le 13 octobre 2026' },
+  { titre: 'Ministères de la Transition écologique et solidaire et de la Cohésion des territoires, brochure « Bricolage dans votre logement : attention à l’amiante ! »', url: 'https://www.ecologie.gouv.fr/sites/default/files/documents/dgaln_plaquette_bricolage_amiante_decembre_2018_0.pdf', date: 'mars 2016, édition de décembre 2018' },
+]
+
+const faq = [
+  { question: 'Quelle est la date exacte d’interdiction de l’amiante en France ?', reponse: 'Le 1er janvier 1997. Le décret n° 96-1133 du 24 décembre 1996 interdit à partir de cette date la fabrication, la vente et l’importation de toutes les variétés de fibres d’amiante, qu’elles soient ou non incorporées dans des produits (art. 1 et 8).' },
+  { question: 'L’amiante a-t-il été utilisé après 1997 ?', reponse: 'Seulement par exception. Le décret de 1996 a permis, à titre exceptionnel et temporaire, certains produits contenant du chrysotile quand il n’existait pas de substitut, sur une liste fixée par arrêté et revue chaque année (art. 2). Selon l’INRS, ces rares exceptions ont pris fin le 1er janvier 2002.' },
+  { question: 'Une maison dont le permis date de 1998 doit-elle avoir un diagnostic amiante pour être vendue ?', reponse: 'Non. L’état amiante n’est exigé à la vente que si le permis de construire a été délivré avant le 1er juillet 1997 (service-public.fr, fiche F742). Pour un permis plus récent, aucun état amiante n’est demandé.' },
+  { question: 'L’amiante est-il interdit dans toute l’Europe ?', reponse: 'Oui. Selon l’INRS, une directive européenne a interdit l’amiante au 1er janvier 2005 dans tous les États membres. La France l’avait fait huit ans plus tôt.' },
+  { question: 'Faut-il retirer l’amiante d’une maison construite avant 1997 ?', reponse: 'Pas par principe. Pour une maison individuelle, l’amiante se repère à la vente, avant des travaux et avant une démolition (ecologie.gouv.fr). Le retrait devient utile quand un matériau se dégrade ou quand des travaux vont le toucher : il est alors confié à un pro certifié sous-section 3.' },
+]
+---
+<Guide
+  titre="Date d’interdiction de l’amiante : ce que 1997 change"
+  description="L’amiante est interdit en France depuis le 1er janvier 1997, après des étapes dès 1977. Les dates clés, et ce qu’elles changent pour votre maison."
+  chemin="/date-interdiction-amiante"
+  rubrique="Réglementation"
+  h1="Date d’interdiction de l’amiante : depuis quand est-il interdit ?"
+  chapo="L’amiante est interdit en France depuis le 1er janvier 1997 : le décret du 24 décembre 1996 en interdit la fabrication, la vente et l’importation, et les dernières exceptions ont pris fin le 1er janvier 2002. Un logement construit avant 1997 peut donc en contenir. Pour vos obligations, deux dates comptent : un permis de construire délivré avant le 1er juillet 1997 pour le diagnostic de vente, et un bâtiment construit avant le 1er janvier 1997 pour le repérage avant travaux."
+  publie="2026-12-01"
+  misAJour="2026-12-01"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Depuis quand l’amiante est-il interdit en France ?</h2>
+  <p>Depuis le 1er janvier 1997. Le décret n° 96-1133 du 24 décembre 1996 interdit la fabrication, la vente et l’importation de toutes les variétés de fibres d’amiante, qu’elles soient ou non incorporées dans des produits (art. 1). Son article 8 fixe l’entrée en vigueur de ces interdictions au 1er janvier 1997.</p>
+  <p>Le même décret a prévu des exceptions : certains produits contenant du chrysotile, une variété d’amiante, restaient permis à titre exceptionnel et temporaire, faute de produit de remplacement, sur une liste fixée par arrêté et réexaminée chaque année (art. 2). L’INRS précise que ces « rares exceptions » ont pris fin le 1er janvier 2002. En Europe, toujours selon l’INRS, une directive a interdit l’amiante dans tous les États membres au 1er janvier 2005.</p>
+
+  <h2>Avant 1997 : une interdiction par étapes</h2>
+  <p>L’interdiction de 1997 est l’aboutissement de restrictions commencées dès la fin des années 1970. Le ministère de la Transition écologique résume : les usages de l’amiante « ont été restreints progressivement à partir de 1978, pour aboutir à une interdiction générale en 1997 ».</p>
+  <div class="tableau">
+    <table>
+      <caption>Les étapes de l’interdiction de l’amiante en France, d’après la liste des textes de l’INRS (à jour au 28 février 2023), son historique (mis à jour le 6 octobre 2022) et le décret n° 96-1133.</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Texte</th><th scope="col">Ce qu’il interdit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1977</th><td>Arrêté du 29 juin 1977</td><td>Le flocage de revêtements à base d’amiante dans les locaux d’habitation</td></tr>
+        <tr><th scope="row">1978</th><td>Décret n° 78-394 du 20 mars 1978</td><td>Le flocage contenant plus de 1 % d’amiante, dans tous les bâtiments</td></tr>
+        <tr><th scope="row">1988</th><td>Décret n° 88-466 du 28 avril 1988</td><td>L’amiante, excepté le chrysotile, selon le résumé de l’INRS</td></tr>
+        <tr><th scope="row">1er janvier 1997</th><td>Décret n° 96-1133 du 24 décembre 1996</td><td>Toutes les variétés d’amiante : fabrication, vente, importation</td></tr>
+        <tr><th scope="row">1er janvier 2002</th><td>Fin des exceptions (INRS)</td><td>Les derniers produits au chrysotile encore permis</td></tr>
+        <tr><th scope="row">1er janvier 2005</th><td>Directive 1999/77/CE du 26 juillet 1999 (INRS)</td><td>L’amiante dans tous les États membres</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ces étapes n’ont pas visé les mêmes matériaux : le flocage est interdit dans les logements depuis 1977, alors que le chrysotile, selon le résumé de l’INRS, est resté permis après 1988, jusqu’à l’interdiction générale. Un logement construit entre 1977 et 1997 n’est donc pas à l’abri. Notre guide sur le <a href="/flocage-calorifugeage-amiante">flocage et le calorifugeage amiantés</a> détaille ces matériaux.</p>
+
+  <h2>Ma maison date d’avant 1997 : peut-elle contenir de l’amiante ?</h2>
+  <p>Oui, c’est possible. La brochure des ministères rappelle que l’amiante, totalement interdit en 1997, « est toujours présent dans de très nombreux bâtiments construits avant cette date ». La date de construction est un indice, pas une preuve : seul un repérage dit si un matériau en contient.</p>
+  <p>Pour savoir, trois voies :</p>
+  <ul>
+    <li><strong>le diagnostic remis à l’achat,</strong> que la brochure conseille de consulter pour un logement acheté après le 1er septembre 2002 ;</li>
+    <li><strong>un repérage par un diagnostiqueur,</strong> qui inspecte les matériaux et fait <a href="/analyse-amiante">analyser des prélèvements</a> en laboratoire si besoin ;</li>
+    <li><strong>un premier tour de la maison,</strong> avec notre guide <a href="/amiante-maison">l’amiante dans une maison</a>, qui liste les matériaux à vérifier de la toiture à la cave, et notre guide pour <a href="/reconnaitre-toiture-amiante">reconnaître une toiture en amiante</a>.</li>
+  </ul>
+
+  <h2>1er janvier ou 1er juillet 1997 : quelle date compte pour vos obligations ?</h2>
+  <p>Les textes ne retiennent pas tous la même date, ni le même critère. Pour le diagnostic de vente, le dossier technique et la démolition, c’est la date de délivrance du permis de construire ; pour le repérage avant travaux, c’est la date de construction du bâtiment.</p>
+  <div class="tableau">
+    <table>
+      <caption>Les dates qui déclenchent les obligations liées à l’amiante, d’après ecologie.gouv.fr (15 octobre 2024) et service-public.fr (fiches F742 et F288, octobre 2026).</caption>
+      <thead><tr><th scope="col">Situation</th><th scope="col">Date à regarder</th><th scope="col">Obligation</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vente d’un logement</th><td>Permis de construire délivré avant le 1er juillet 1997</td><td>Le vendeur fournit un état amiante, annexé à la promesse de vente ou à l’acte authentique</td></tr>
+        <tr><th scope="row">Immeuble collectif, bureaux, commerces</th><td>Permis délivré avant le 1er juillet 1997, sauf maisons individuelles</td><td>Repérage des listes A et B, réuni dans le <a href="/dossier-technique-amiante">dossier technique amiante</a> pour les parties communes ; pour les parties privatives d’un immeuble d’habitation, liste A dans le DAPP</td></tr>
+        <tr><th scope="row">Travaux</th><td>Bâtiment construit avant le 1er janvier 1997</td><td><a href="/diagnostic-amiante-avant-travaux">Repérage avant travaux</a>, dès qu’un pro intervient, même chez un particulier</td></tr>
+        <tr><th scope="row">Démolition</th><td>Permis délivré avant le 1er juillet 1997, maisons individuelles comprises</td><td>Repérage de la liste C avant de <a href="/demolition-amiante">démolir</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Regardez donc les deux dates de votre bien : la date du permis de construire et l’année de construction. Le diagnostiqueur vous les demandera d’ailleurs : pour un repérage avant travaux, celui qui le commande lui communique la date de délivrance du permis et les années de construction, si elles sont connues (arrêté du 16 juillet 2019, art. 5). Si l’une des deux tombe avant les dates du tableau, l’obligation correspondante s’applique.</p>
+
+  <h2>Que faire si votre logement date d’avant 1997 ?</h2>
+  <p>Rien n’oblige à retirer l’amiante d’une maison individuelle par principe : le repérage y est exigé à la vente, avant des travaux et avant une démolition (ecologie.gouv.fr). Au quotidien, la brochure des ministères demande surtout d’éviter les gestes qui libèrent des fibres sur un matériau suspect : casser le matériau, utiliser des outils de coupe rapides, balayer ou aspirer ; s’il faut vraiment scier, percer ou poncer, des outils manuels ou à vitesse lente. Elle précise que l’intervention directe d’un particulier doit rester « exceptionnelle et limitée ».</p>
+  <p>Trois situations demandent d’aller plus loin :</p>
+  <ul>
+    <li><strong>des travaux à venir :</strong> rénovation de salle de bains, isolation, toiture. Le repérage avant travaux vient d’abord ; s’il trouve de l’amiante dans la zone, le retrait est confié à un pro certifié <a href="/certification-sous-section-3">sous-section 3</a> ;</li>
+    <li><strong>un matériau abîmé :</strong> plaque fissurée, dalle cassée, flocage qui s’effrite. Ne touchez à rien et faites-le voir ;</li>
+    <li><strong>une vente :</strong> l’état amiante ne vous oblige pas à retirer quoi que ce soit, mais un devis vous permet de répondre à l’acheteur avec un chiffre (voir <a href="/vendre-maison-toiture-amiante">vendre une maison avec un toit en amiante</a>).</li>
+  </ul>
+
+  <EncartDevis accroche="Repérage en main et travaux en vue ? Faites chiffrer le retrait par l’un de nos pros certifiés sous-section 3." />
+
+  <p>Le diagnostic reste l’affaire d’un diagnostiqueur : nos pros retirent l’amiante, ils ne font pas les repérages. Pour un ordre de grandeur des prix du retrait, lisez notre guide sur le <a href="/prix-desamiantage">prix du désamiantage</a>, et pour les financements possibles, celui sur les <a href="/aides-desamiantage">aides au désamiantage</a>.</p>
+</Guide>
