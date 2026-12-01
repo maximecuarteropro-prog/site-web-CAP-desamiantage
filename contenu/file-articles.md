@@ -23,7 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 14 | `/bardage-amiante` | bardage amiante (50, intention transactionnelle selon OpenSEO), vérifié le 27 nov. 2026 | plaque ondulée amiante (50, non revérifiée en page 1) | J'ai un bardage ou des plaques en fibrociment amianté sur ma façade : le garder, le recouvrir ou le retirer, et à quel prix ? (page 1 : guides et désamianteurs) | à faire |
 
 ## Publiés
 
@@ -54,6 +53,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/toiture-amiante-voisin` | toiture amiante voisin (70), revérifié le 26 nov. 2026 | 26 nov. 2026 (brouillon repris, PUBLIER au tour 2) |
 | `/mesure-empoussierement-amiante` | mesure empoussièrement amiante (70), groupe de 160 avec mesure d’empoussièrement (70) et empoussièrement amiante (20), vérifiés le 27 nov. 2026 | 27 nov. 2026 (PUBLIER au tour 2) |
 | `/analyse-amiante` | analyse amiante (210), groupe de 300 avec prélèvement amiante (90), vérifiés le 30 nov. 2026 | 30 nov. 2026 (PUBLIER au tour 2) |
+| `/bardage-amiante` | bardage amiante (50), groupe de 110 avec plaque ondulée amiante (50) et bardage fibro ciment amiante (10), vérifiés le 1er déc. 2026 | 1er déc. 2026 (PUBLIER au tour 2) |
 
 ## Écartés
 

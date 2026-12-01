@@ -1,0 +1,98 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Écrit le 1er déc. 2026 par la tâche « Article SEO du jour ». Mot-clé vérifié le même jour (OpenSEO) : bardage amiante (50),
+// plaque ondulée amiante (50), bardage fibro ciment amiante (10), soit 110 pour le groupe ; intention transactionnelle selon OpenSEO ;
+// page 1 mobile : surtout des guides et des pages de désamianteurs, avec quelques fiches de bardage fibrociment sans amiante.
+// Lu le 1er déc. 2026 : brochure des ministères « Bricolage dans votre logement : attention à l’amiante ! » (couverture mars 2016,
+// édition de décembre 2018) ; INRS, fiche métier ED 4276 (2e édition, octobre 2016) et page « Prévention du risque amiante »
+// (mise à jour le 6 octobre 2022) ; logigramme de la DGT du 4 décembre 2013 ; ABC Travaux (publié le 21 octobre 2026, mis à jour le
+// 30 novembre 2026), Prix-travaux-m2.com (mis à jour le 22 avril 2026) et Habitatpresto (11 septembre 2026) pour les prix.
+// Points incertains : aucune source lue ne traite du surbardage d’une façade ni de la peinture d’un bardage extérieur ; la page le dit.
+// Les prix lus concernent « un mur en fibrociment », pas explicitement un bardage ; aucune page ne détaille l’échafaudage ni le
+// bardage neuf pour une façade. Le plafond de 20 € du texte de Prix-travaux-m2.com contredit son tableau (25 €) : la page donne les deux.
+const sources = [
+  { titre: 'Ministères de la Transition écologique et de la Cohésion des territoires, brochure « Bricolage dans votre logement : attention à l’amiante ! »', url: 'https://www.ecologie.gouv.fr/sites/default/files/documents/dgaln_plaquette_bricolage_amiante_decembre_2018_0.pdf', date: 'mars 2016, édition de décembre 2018' },
+  { titre: 'INRS, « Fiche métier amiante », ED 4276', url: 'https://inrs.fr/dam/jcr:63f12b62-3e94-49f4-ab4a-66b212c3518c/ed4276.pdf', date: '2e édition, octobre 2016' },
+  { titre: 'INRS, « Amiante : prévention du risque amiante »', url: 'https://www.inrs.fr/risques/amiante/prevention-risque-amiante.htm', date: 'mise à jour le 6 octobre 2022' },
+  { titre: 'Direction générale du travail, logigramme « Distinction sous-section 3 / sous-section 4 pour les opérations sur des immeubles »', url: 'https://www.normandie.developpement-durable.gouv.fr/IMG/pdf/logigramme_amiante_SS3_SS4_immeubles_DGT_04122013.pdf', date: '4 décembre 2013' },
+  { titre: 'ABC Travaux, « Prix du désamiantage au m² »', url: 'https://abctravaux.org/prix-desamiantage-m2/', date: 'publié le 21 octobre 2026, mis à jour le 30 novembre 2026' },
+  { titre: 'Prix-travaux-m2.com, « Prix du désamiantage »', url: 'https://www.prix-travaux-m2.com/prix-desamiantage.php', date: 'mis à jour le 22 avril 2026' },
+  { titre: 'Habitatpresto, « Prix pour remplacer une toiture en fibrociment amiante »', url: 'https://www.habitatpresto.com/mag/toiture/prix-remplacer-toiture-fibrociment-amiante', date: '11 septembre 2026' },
+]
+
+const faq = [
+  { question: 'Un bardage en amiante-ciment est-il dangereux s’il est en bon état ?', reponse: 'Tant qu’il est en bon état, l’INRS ne demande pas de travaux : ils deviennent nécessaires quand le matériau se dégrade et émet trop de fibres. Le risque vient surtout des gestes qui l’abîment, comme le percer, le casser ou le laver sous pression. En bon état, laissez-le en place, gardez le rapport de repérage et faites-le revoir si l’état change.' },
+  { question: 'Peut-on percer un bardage en amiante-ciment pour fixer un équipement ?', reponse: 'La brochure des ministères demande que l’intervention directe d’un particulier reste exceptionnelle et limitée. S’il faut absolument percer, elle conseille des outils manuels ou des machines à vitesse lente, un matériau humidifié, et un masque FFP3 avec combinaison jetable. Les perceuses et scies circulaires sont déconseillées. Pour un chantier, demandez à un pro d’écrire sur son devis la sous-section appliquée.' },
+  { question: 'Peut-on laver ou peindre un bardage en amiante-ciment ?', reponse: 'Évitez le jet sous pression : la brochure des ministères indique qu’il provoque une forte libération de fibres. Pour la peinture d’un bardage extérieur, aucune source lue ne se prononce. L’INRS cite seulement, dans une fiche pour les professionnels, la repeinture de supports amiantés en bon état, sans abrasion. La même fiche cite, pour les pros, le décapage des façades au jet d’eau moyenne pression avec protections renforcées : ce n’est pas un geste de particulier. Voyez avec un pro avant de décaper ou de brosser.' },
+  { question: 'Combien coûte le retrait d’un bardage en amiante-ciment ?', reponse: 'Aucun guide de prix lu ne chiffre précisément le bardage. Pour un mur en fibrociment, ABC Travaux (mis à jour le 30 novembre 2026) donne 20 à 50 € par m² TTC, d’après Travaux.com, et Prix-travaux-m2.com (avril 2026) 25 à 35 € par m². Échafaudage, déchets et bardage neuf sont à faire préciser au devis.' },
+  { question: 'Qui peut retirer un bardage en amiante-ciment ?', reponse: 'Selon la brochure des ministères, le retrait et le confinement de l’amiante demandent pour la plupart des professionnels certifiés. Notre guide sur la sous-section 4 détaille pourquoi le retrait et l’encapsulage relèvent de la sous-section 3, réservée aux pros certifiés. Le particulier qui intervient seul reste responsable des conséquences pour lui et son voisinage.' },
+]
+---
+<Guide
+  titre="Bardage amiante : le garder, le recouvrir ou le retirer ?"
+  description="Bardage en fibrociment amianté, sain ou abîmé : le garder, le recouvrir ou le retirer, gestes à éviter et prix publiés en 2026 (20 à 50 € le m²)."
+  chemin="/bardage-amiante"
+  rubrique="Façade"
+  h1="Bardage en amiante : le garder, le recouvrir ou le retirer ?"
+  chapo="Un bardage en amiante-ciment en bon état peut rester en place : selon l’INRS, les travaux deviennent nécessaires quand le matériau se dégrade et émet trop de fibres. Il faut alors l’encapsuler, solution provisoire, ou le retirer, solution définitive, deux travaux de sous-section 3 confiés à un pro certifié ; le recouvrir laisse aussi l’amiante en place et se décide sur devis, car aucune source lue ne traite du surbardage. Les guides de prix publiés en 2026 donnent 20 à 50 € par m² pour un mur en fibrociment, à confirmer sur devis."
+  publie="2026-12-01"
+  misAJour="2026-12-01"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Mon bardage contient-il de l’amiante ?</h2>
+  <p>C’est possible s’il est en fibrociment et ancien. L’INRS cite les « bardages de façade en amiante-ciment » parmi les matériaux concernés (fiche ED 4276, octobre 2016), et la brochure des ministères décrit « ardoises ou bardage en façade de toutes couleurs » dans les logements. La fabrication et la vente d’amiante sont interdites en France depuis le 1er janvier 1997 (décret n° 96-1133) : la date de pose est un indice, pas une preuve.</p>
+  <p>Aucun des documents lus ne donne de test à l’œil nu. Pour savoir, deux voies : retrouver le <a href="/dossier-technique-amiante">dossier technique amiante</a> ou le diagnostic remis à l’achat, que la brochure conseille de consulter pour un logement acheté après le 1er septembre 2002, ou faire <a href="/analyse-amiante">analyser un prélèvement</a> par un diagnostiqueur. Notre guide pour <a href="/reconnaitre-toiture-amiante">reconnaître une toiture en amiante</a> décrit le même matériau en plaques ondulées.</p>
+
+  <h2>Faut-il retirer un bardage en amiante-ciment en bon état ?</h2>
+  <p>Pas d’emblée. La page de l’INRS (mise à jour le 6 octobre 2022) écrit que des travaux sont nécessaires « dans le cas où les matériaux contenant de l’amiante se dégradent et émettent trop de fibres », avec deux solutions : encapsuler, qu’elle présente comme provisoire, ou retirer, qu’elle présente comme définitive. Tant que le bardage est sain, notre guide sur le <a href="/dossier-technique-amiante">dossier technique amiante</a> explique comment lire la recommandation du rapport de repérage : évaluation périodique, action corrective limitée aux éléments dégradés, ou action sur toute la zone.</p>
+  <p>Surveillez la façade : plaques fissurées, cassées, coins effrités, éléments qui tombent. Ce sont des signes de dégradation : si vous en voyez, ne touchez à rien et faites-le voir à un pro.</p>
+
+  <h2>Que ne faut-il pas faire sur un bardage en amiante-ciment ?</h2>
+  <p>La brochure des ministères (édition de décembre 2018) donne les gestes à éviter pour le particulier :</p>
+  <ul>
+    <li><strong>scier, percer, poncer :</strong> si c’est vraiment nécessaire, des outils manuels ou des machines à vitesse lente ; les perceuses et scies circulaires produisent beaucoup de poussière ;</li>
+    <li><strong>casser :</strong> dévisser plutôt que casser ;</li>
+    <li><strong>laver sous pression :</strong> le jet provoque une forte libération de fibres ;</li>
+    <li><strong>balayer ou aspirer :</strong> un chiffon humide, pas de balai ni d’aspirateur domestique, dont le filtre ne retient pas les petites fibres.</li>
+  </ul>
+  <p>Elle précise qu’un matériau mouillé produit moins de poussière, que l’intervention directe du particulier doit rester « exceptionnelle et limitée », et que celui qui s’y risque est responsable des conséquences pour lui et pour son voisinage. Les sources lues sur le démoussage portent sur les toitures : voir <a href="/nettoyage-toiture-amiante">nettoyer ou démousser une toiture en amiante</a>. Aucune ne traite de la peinture d’un bardage extérieur.</p>
+
+  <h2>Garder, encapsuler, recouvrir ou retirer : comment choisir ?</h2>
+  <div class="tableau">
+    <table>
+      <caption>Les options pour un bardage en amiante-ciment, d’après l’INRS (octobre 2022), la direction générale du travail (4 décembre 2013), la brochure des ministères (édition de décembre 2018), ABC Travaux (30 novembre 2026) et Prix-travaux-m2.com (22 avril 2026).</caption>
+      <thead><tr><th scope="col">Option</th><th scope="col">Quand</th><th scope="col">Qui intervient</th><th scope="col">Prix publié</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Garder et surveiller</th><td>Bardage sain, aucun travail prévu sur la façade</td><td>Vous, par un simple coup d’œil régulier</td><td>Aucun</td></tr>
+        <tr><th scope="row">Encapsuler</th><td>Matériau dégradé ou besoin d’une solution d’attente : provisoire pour l’INRS, l’amiante reste en place</td><td>Pro certifié sous-section 3 : le revêtement doit être étanche, durable et solide (DGT)</td><td>Aucun guide lu ne chiffre l’encapsulage d’une façade</td></tr>
+        <tr><th scope="row">Recouvrir</th><td>Nouveau bardage ou isolation par-dessus</td><td>À faire préciser au devis : sous-section 3 ou 4</td><td>Aucun guide lu</td></tr>
+        <tr><th scope="row">Retirer</th><td>Solution définitive pour l’INRS ; bardage dégradé ou façade à refaire</td><td>Pro certifié sous-section 3</td><td>20 à 50 € par m² pour un mur en fibrociment (ABC Travaux), 25 à 35 € (Prix-travaux-m2.com)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Le recouvrement mérite une réserve : aucune source lue ne traite du surbardage d’une façade. Notre guide sur la <a href="/sous-section-4-amiante">sous-section 4</a> classe le fait de recouvrir sans encapsulage étanche, solide et durable en sous-section 4, et si la pose d’un nouveau bardage ou d’une isolation oblige à fixer des éléments dans les plaques, il s’agit d’un perçage, donc des précautions de la section précédente. Faites écrire par chaque pro la sous-section retenue et la façon de fixer.</p>
+  <p>Encapsuler et recouvrir laissent l’amiante en place : le sujet reviendra aux prochains travaux. Pour une toiture, notre guide <a href="/toiture-amiante-que-faire">garder, encapsuler ou retirer</a> détaille le même choix.</p>
+
+  <EncartDevis accroche="Pour savoir si votre bardage se garde, se recouvre ou se retire, faites-le voir à l’un de nos pros." />
+
+  <h2>Combien coûte le retrait d’un bardage en amiante-ciment ?</h2>
+  <p>Aucun des guides de prix lus ne donne un prix pour un « bardage » : ils chiffrent « un mur en fibrociment », sans dire ce que le prix comprend.</p>
+  <ul>
+    <li><strong>ABC Travaux</strong> (publié le 21 octobre 2026, mis à jour le 30 novembre 2026) : 20 à 50 € par m² TTC pour un mur en fibrociment, chiffre attribué à Travaux.com ;</li>
+    <li><strong>Prix-travaux-m2.com</strong> (mis à jour le 22 avril 2026) : 25 à 35 € par m² dans son tableau, mais 20 à 35 € dans son texte, sans préciser si ces prix sont hors taxes ou toutes taxes comprises.</li>
+  </ul>
+  <p>À titre de comparaison, notre guide sur le <a href="/prix-desamiantage">prix du désamiantage</a> situe une toiture en fibrociment entre 40 et 100 € par m², déchets compris. Aucune des pages lues ne chiffre séparément l’échafaudage d’une façade, ni le bardage neuf. Habitatpresto (11 septembre 2026) montre seulement, dans un exemple de devis pour une toiture de 120 m², une ligne forfaitaire « installation du chantier, échafaudage et protections » à 1 800 € HT : un chantier de façade a lui aussi des frais fixes. Demandez un devis qui sépare le retrait, l’échafaudage, l’évacuation des déchets et le nouveau revêtement. Le <a href="/prix-remplacement-toiture-amiante">budget d’un remplacement complet</a> est détaillé pour la toiture.</p>
+
+  <h2>Qui retire un bardage, et que demander avant le chantier ?</h2>
+  <p>Selon la brochure des ministères, les travaux de retrait et de confinement de l’amiante demandent pour la plupart l’intervention de professionnels certifiés. Seul un pro certifié <a href="/certification-sous-section-3">sous-section 3</a> peut retirer ou encapsuler l’amiante : nos pros le sont tous. Avant de signer :</p>
+  <ul>
+    <li>un <a href="/diagnostic-amiante-avant-travaux">repérage amiante avant travaux</a>, confié à un diagnostiqueur, car nos pros retirent l’amiante mais ne font pas les diagnostics ;</li>
+    <li>le <a href="/plan-de-retrait-amiante">plan de retrait</a>, que le pro établit avant le chantier ;</li>
+    <li>la destination des déchets : la brochure demande des sacs étanches portant la mention « amiante », et les règles d’accueil sont dans notre guide <a href="/dechetterie-amiante">déchetterie et amiante</a> ;</li>
+    <li>le détail du devis : sous-section retenue, méthode de dépose, échafaudage, déchets, bardage neuf.</li>
+  </ul>
+  <p>Pour situer la façade dans l’ensemble du bâti, lisez <a href="/amiante-maison">amiante dans une maison</a>.</p>
+</Guide>
