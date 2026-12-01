@@ -23,7 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 15 | `/date-interdiction-amiante` | date interdiction amiante (260, informationnelle), vérifiée le 30 nov. 2026 | amiante 1997 (50), soit 310 pour le groupe | Ma maison date de telle année : depuis quand l'amiante est-il interdit, et mon logement peut-il en contenir ? (page 1 mobile du 30 nov. 2026 : Légifrance, INRS, sante.gouv.fr, ecologie.gouv.fr, DREETS ; vérifier que la page ne double pas `/amiante-maison`) | à faire |
 | 16 | `/plaque-fibrociment-amiante` | plaque amiante (720, transactionnelle selon OpenSEO), vérifiée le 30 nov. 2026 | — | J'ai des plaques en fibrociment amianté (abri, garage, clôture) : les garder, les démonter, comment les évacuer ? (page 1 mobile du 30 nov. 2026 : forums, guides, Ecodrop, un fabricant ; à distinguer de `/bardage-amiante`, `/reconnaitre-toiture-amiante` et `/dechetterie-amiante`) | à faire |
 | 17 | `/liste-a-b-c-amiante` | amiante liste b (320, informationnelle), vérifiée le 1er déc. 2026 | amiante liste a (170), soit 490 pour le groupe | Le diagnostic parle de liste A, B ou C : quels matériaux y figurent, et qu’est-ce que ça m’oblige à faire ? (page 1 mobile du 1er déc. 2026 : FFB, sante.gouv.fr, préfecture, diagnostiqueurs ; à distinguer de `/dossier-technique-amiante`, qui définit déjà les listes en une phrase) | à faire |
 | 18 | `/validite-diagnostic-amiante` | durée validité diagnostic amiante (480, informationnelle), vérifiée le 1er déc. 2026 | — | Mon diagnostic amiante date de telle année : est-il encore valable pour vendre, louer ou faire des travaux ? (page 1 mobile du 1er déc. 2026 : diagnostiqueurs, comparateurs, Orpi ; à distinguer de `/vendre-maison-toiture-amiante`, qui traite la validité pour la vente, et de la FAQ de `/reconnaitre-toiture-amiante`) | à faire |
@@ -58,6 +57,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/mesure-empoussierement-amiante` | mesure empoussièrement amiante (70), groupe de 160 avec mesure d’empoussièrement (70) et empoussièrement amiante (20), vérifiés le 27 nov. 2026 | 27 nov. 2026 (PUBLIER au tour 2) |
 | `/analyse-amiante` | analyse amiante (210), groupe de 300 avec prélèvement amiante (90), vérifiés le 30 nov. 2026 | 30 nov. 2026 (PUBLIER au tour 2) |
 | `/bardage-amiante` | bardage amiante (50), groupe de 110 avec plaque ondulée amiante (50) et bardage fibro ciment amiante (10), vérifiés le 1er déc. 2026 | 1er déc. 2026 (PUBLIER au tour 2) |
+| `/date-interdiction-amiante` | date interdiction amiante (260, informationnelle), groupe de 310 avec amiante 1997 (50), revérifiés le 1er déc. 2026 | 1er déc. 2026 (PUBLIER au tour 2) |
 
 ## Écartés
 
