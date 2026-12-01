@@ -23,6 +23,8 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
+| 15 | `/date-interdiction-amiante` | date interdiction amiante (260, informationnelle), vérifiée le 30 nov. 2026 | amiante 1997 (50), soit 310 pour le groupe | Ma maison date de telle année : depuis quand l'amiante est-il interdit, et mon logement peut-il en contenir ? (page 1 mobile du 30 nov. 2026 : Légifrance, INRS, sante.gouv.fr, ecologie.gouv.fr, DREETS ; vérifier que la page ne double pas `/amiante-maison`) | à faire |
+| 16 | `/plaque-fibrociment-amiante` | plaque amiante (720, transactionnelle selon OpenSEO), vérifiée le 30 nov. 2026 | — | J'ai des plaques en fibrociment amianté (abri, garage, clôture) : les garder, les démonter, comment les évacuer ? (page 1 mobile du 30 nov. 2026 : forums, guides, Ecodrop, un fabricant ; à distinguer de `/bardage-amiante`, `/reconnaitre-toiture-amiante` et `/dechetterie-amiante`) | à faire |
 
 ## Publiés
 
@@ -67,4 +69,8 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | conduit cheminée amiante (70) | Page 1 du 27 nov. 2026 : tubage, fabricants et forums ; sujet couvert par `/tuyau-conduit-amiante` |
 | fibre amiante (320) | Page 1 du 27 nov. 2026 : banques d'images, Wikipédia, santé ; aucune demande de chantier au bout |
 | toiture hangar amiante (10), hangar amiante (10), bâtiment agricole amiante (sans volume) | Vérifiés le 30 nov. 2026 : 20 recherches par mois au total, sous le seuil de 50 pour la principale et de 100 pour le groupe |
+| ardoise amiante (590), ardoise fibrociment amiante (320) | Page 1 mobile du 30 nov. 2026 : négoces de matériaux en tête (fiches produit), forums ; sujet proche de `/reconnaitre-toiture-amiante` |
+| peinture amiante (390) | Page 1 mobile du 30 nov. 2026 : boutiques de peinture d’encapsulage (Cdiscount, Leboncoin, fabricants) ; la peinture est traitée par `/nettoyage-toiture-amiante` |
+| joint amiante (320) | Page 1 mobile du 30 nov. 2026 : négoces, pages illisibles, définitions ; aucune page de conseil |
+| big bag amiante (1 000), sac amiante (880) | Intention transactionnelle d’achat de sacs (OpenSEO, 30 nov. 2026) ; l’emballage est traité par `/dechetterie-amiante` |
 | désamiantage soi-même | Attire des personnes qui veulent justement ne pas faire appel à un pro |
