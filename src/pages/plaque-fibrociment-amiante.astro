@@ -1,0 +1,101 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Écrit le 2 déc. 2026 par la tâche « Article SEO du jour ». Mot-clé revérifié le même jour (OpenSEO) : plaque amiante (720) et
+// plaque fibrociment amiante (720), intention transactionnelle selon OpenSEO (on ne vend plus de plaques amiantées : l’intention
+// réelle est de s’en débarrasser). Page 1 mobile du 2 déc. 2026 : guides (Protection Directe, Ecodrop, ADEME, brochure des ministères,
+// Ouest-France), deux vendeurs de sacs, un fabricant de plaques sans amiante et un fabricant de plaques de recouvrement.
+// Lu le 2 déc. 2026 : brochure des ministères « Bricolage dans votre logement : attention à l’amiante ! » (couverture mars 2016,
+// édition de décembre 2018, signée Transition écologique et solidaire et Cohésion des territoires) ; ADEME, « Que faire de mon amiante »
+// (mise à jour le 1er octobre 2026 ; l’adresse « fibro-ciment » affiche la même page) ; ABC Travaux, prix du désamiantage (mis à jour le
+// 30 novembre 2026). Repris du guide du bardage (lu le 1er déc. 2026) : INRS, « Prévention du risque amiante » (6 octobre 2022).
+// Points incertains : aucune source lue ne cite les clôtures ni les jardinières ; la page le dit. ABC Travaux, mis à jour le 30 novembre
+// 2026, ne donne plus le forfait minimum de 1 500 à 2 500 € sous 30 m² : retiré le même jour de 5 guides (critique, tour 1).
+// Critique tour 1 (CORRIGER) : 3 corrections de fond appliquées ; détails appliqués (risque électrique, recouvrement, liens répétés,
+// écart 40-150 € / 40-100 €, « près de chez vous » retiré de l’encart). La collecte ponctuelle n’est plus prêtée à la brochure.
+// Critique tour 2 (CORRIGER) : corrections du tour 1 vérifiées sur cette page ; défaut nouveau dans `/carrelage-colle-amiante` (renvoi au
+// forfait retiré), corrigé après le tour 2 avec les dates de mise à jour des 3 guides retouchés. Page laissée en brouillon (règle de la tâche).
+const sources = [
+  { titre: 'Ministères de la Transition écologique et de la Cohésion des territoires, brochure « Bricolage dans votre logement : attention à l’amiante ! »', url: 'https://www.ecologie.gouv.fr/sites/default/files/documents/dgaln_plaquette_bricolage_amiante_decembre_2018_0.pdf', date: 'mars 2016, édition de décembre 2018' },
+  { titre: 'ADEME, « Que faire de mes déchets : amiante »', url: 'https://quefairedemesdechets.ademe.fr/dechet/amiante/', date: 'mise à jour le 1er octobre 2026' },
+  { titre: 'INRS, « Amiante : prévention du risque amiante »', url: 'https://www.inrs.fr/risques/amiante/prevention-risque-amiante.htm', date: 'mise à jour le 6 octobre 2022' },
+  { titre: 'ABC Travaux, « Prix du désamiantage au m² »', url: 'https://abctravaux.org/prix-desamiantage-m2/', date: 'publié le 21 octobre 2026, mis à jour le 30 novembre 2026' },
+]
+
+const faq = [
+  { question: 'Une plaque en fibrociment amianté est-elle dangereuse si on n’y touche pas ?', reponse: 'Selon la brochure des ministères, l’amiante libère des fibres en cas d’usure anormale ou quand on dégrade le matériau : perçage, ponçage, découpe, friction. Une plaque en bon état, qu’on laisse en place, n’appelle donc pas de travaux selon l’INRS ; surveillez seulement son état.' },
+  { question: 'Peut-on jeter des plaques en fibrociment amianté avec les encombrants ?', reponse: 'Non. La brochure des ministères les classe parmi les déchets dangereux, à éliminer dans une filière adaptée. Le dépôt en déchèterie n’est possible que si le site accepte l’amiante-ciment, souvent sur rendez-vous, et avec des plaques emballées et étiquetées « amiante ».' },
+  { question: 'Peut-on casser les plaques pour les faire tenir dans la voiture ?', reponse: 'Non. La brochure des ministères demande de ne pas casser le matériau mais de le dévisser, et d’éviter les chocs. Une plaque cassée libère des fibres, et notre guide sur la déchèterie explique qu’un fibrociment qui n’est plus intact n’y est plus admis.' },
+  { question: 'Combien coûte le retrait des plaques d’un petit abri ou d’un garage ?', reponse: 'ABC Travaux (mis à jour le 30 novembre 2026) reprend un repère de Guide-toiture : 800 à 1 800 € TTC pour retirer et évacuer la couverture d’un garage de 20 m², sans la toiture neuve. Le prix réel dépend de l’accès, de l’état des plaques et du volume de déchets : seul le devis le fixe.' },
+  { question: 'Peut-on recouvrir des plaques en fibrociment amianté plutôt que les enlever ?', reponse: 'Oui, mais l’amiante reste en place et le sujet reviendra aux prochains travaux. Fixer un recouvrement oblige souvent à percer les plaques, un geste que la brochure des ministères demande d’éviter. Notre guide sur le bardage en amiante détaille cette option et ce qu’il faut faire écrire au devis.' },
+]
+---
+<Guide
+  titre="Plaque amiante : la garder, la démonter ou l’évacuer ?"
+  description="Plaques en fibrociment amianté d’un abri ou d’un garage : les garder, les démonter sans les casser, les évacuer, et le prix d’un retrait en 2026."
+  chemin="/plaque-fibrociment-amiante"
+  rubrique="Plaques"
+  h1="Plaque en fibrociment amianté : la garder, la démonter ou l’évacuer ?"
+  chapo="Une plaque en fibrociment d’avant 1997, sur un abri, un garage ou une clôture, peut contenir de l’amiante : en bon état, vous pouvez la garder à condition de ne pas la percer, la casser ni la laver au jet. Pour vous en débarrasser, un pro certifié la démonte et évacue les déchets ; pour quelques plaques intactes, vous pouvez aussi les déposer dans une déchèterie qui accepte l’amiante-ciment, emballées et sur rendez-vous. Les ministères demandent que le démontage par un particulier reste exceptionnel et limité."
+  publie="2026-12-02"
+  misAJour="2026-12-02"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Mes plaques en fibrociment contiennent-elles de l’amiante ?</h2>
+  <p>C’est possible si elles ont été fabriquées avant 1997. La brochure des ministères « Bricolage dans votre logement » (édition de décembre 2018) rappelle que les usages de l’amiante ont été « totalement interdits en 1997 », et elle cite l’amiante-ciment en « plaques ondulées ou planes, de couleur grise » parmi les matériaux les plus rencontrés dans les logements, sur les « toitures (garage, abri de jardin, maison, immeuble) ». Elle ne parle pas des clôtures ni des jardinières : une plaque de clôture en fibrociment pose pourtant la même question, et seule une analyse y répond.</p>
+  <p>Aucun signe à l’œil nu ne suffit. Le marquage « NT » gravé sur certaines plaques signale une plaque sans amiante, et la date de fabrication aide à trancher : tout est expliqué dans notre guide pour <a href="/reconnaitre-toiture-amiante">reconnaître une toiture en amiante</a>. En cas de doute, faites <a href="/analyse-amiante">analyser un prélèvement</a> par un diagnostiqueur certifié, plutôt que de casser un morceau vous-même.</p>
+  <p>Commencez par les papiers. La brochure des ministères conseille de consulter les documents établis lors de la construction, ou le diagnostic amiante remis à la vente pour un logement acheté après le 1er septembre 2002. Une facture de l’abri ou de la couverture peut aussi donner le fabricant et l’année.</p>
+
+  <h2>Faut-il enlever des plaques en bon état ?</h2>
+  <p>Pas d’emblée. Selon la brochure des ministères, l’amiante libère des fibres « en cas d’usure anormale ou lors d’interventions dégradant le matériau (perçage, ponçage, découpe, friction...) ». L’INRS (page mise à jour le 6 octobre 2022) réserve les travaux au cas où les matériaux « se dégradent et émettent trop de fibres ». Un abri dont les plaques sont saines peut donc rester tel quel, tant que personne n’y touche.</p>
+  <p>Surveillez plutôt leur état : plaques fendues ou cassées, bords effrités, morceaux tombés au sol. Si vous en voyez, ne ramassez pas les débris à la main et ne balayez pas : faites voir l’abri à un pro. Pour une couverture plus grande, notre guide <a href="/toiture-amiante-que-faire">toiture en amiante : que faire ?</a> compare le maintien, l’encapsulage, le recouvrement et le retrait.</p>
+
+  <h2>Peut-on démonter soi-même des plaques en fibrociment amianté ?</h2>
+  <p>La brochure des ministères ne l’interdit pas, mais elle prévient : « l’intervention directe par des particuliers sur des matériaux amiantés doit être exceptionnelle et limitée », et les travaux de retrait demandent pour la plupart des professionnels certifiés. L’ADEME (page mise à jour le 1er octobre 2026) est plus directe : « Le retrait par vous-même est fortement déconseillé. » Celui qui démonte lui-même est responsable des conséquences pour lui et pour son voisinage (brochure).</p>
+  <p>Si vous le faites malgré tout, pour quelques plaques seulement, la brochure demande de :</p>
+  <ul>
+    <li><strong>éloigner les autres</strong> personnes, enfants compris ;</li>
+    <li><strong>porter une combinaison et des gants jetables</strong>, et au minimum un masque jetable FFP3 bien ajusté sur le visage ;</li>
+    <li><strong>mouiller les plaques</strong>, si possible à cœur, avant de commencer, en tenant compte du risque électrique et sans jet sous pression, qui « provoque une forte libération de fibres » ;</li>
+    <li><strong>dévisser au lieu de casser</strong>, et poser les plaques sans les jeter au sol ;</li>
+    <li><strong>éviter les outils de coupe rapide</strong> : si une découpe est inévitable, des outils manuels ou une machine à vitesse lente ;</li>
+    <li><strong>nettoyer au chiffon humide</strong>, jamais au balai ni à l’aspirateur domestique, puis vous doucher en lavant bien les cheveux.</li>
+  </ul>
+  <p>Ces précautions ne rendent pas le démontage anodin. Une toiture d’abri ou de garage oblige souvent à travailler en hauteur, sur des plaques qui ne sont pas faites pour porter une personne, comme le rappelle notre guide pour reconnaître une toiture en amiante. Dès que les plaques sont nombreuses, cassées ou difficiles d’accès, passez par un pro.</p>
+
+  <h2>Comment évacuer des plaques en fibrociment amianté ?</h2>
+  <p>Les plaques, les combinaisons, les masques, les gants et les chiffons du nettoyage sont des déchets dangereux (brochure des ministères). Ils ne vont ni dans la poubelle ni aux encombrants. Deux voies existent :</p>
+  <ul>
+    <li><strong>La déchèterie</strong>, si elle accepte l’amiante-ciment. Selon l’ADEME, la réception s’y fait « souvent sur rendez-vous », et la brochure parle d’apports « sous conditions (quantité, période d’apport…) ». Les plaques doivent être intactes, emballées dans des sacs ou un film étanches portant la mention « amiante ». Le transport se fait sans envol de fibres : une remorque doit être bâchée (brochure). Environ une déchèterie sur dix accepte l’amiante, et beaucoup limitent le nombre de plaques : notre guide <a href="/dechetterie-amiante">déchetterie et amiante</a> détaille les règles relevées par territoire.</li>
+    <li><strong>Le pro qui démonte</strong>, qui évacue les plaques vers une installation autorisée. Selon l’ADEME, l’amiante-ciment part en installation de stockage de déchets non dangereux, et le coût d’évacuation est fixé dans le devis. Le pro émet alors le bordereau de suivi des déchets d’amiante.</li>
+  </ul>
+  <p>Avant de démonter, appelez donc la déchèterie : si elle n’accepte pas l’amiante, ou pas votre quantité, vous resterez avec des plaques déposées sur les bras. Demandez aussi à votre mairie ou à votre intercommunalité s’il existe une collecte ponctuelle : notre guide sur la déchèterie relève plusieurs territoires qui ont remplacé le dépôt par un enlèvement sur rendez-vous.</p>
+
+  <EncartDevis accroche="Trop de plaques, ou aucune déchèterie qui les prend dans votre secteur ? Faites-les démonter et évacuer par l’un de nos pros." />
+
+  <h2>Garder, déposer soi-même ou faire retirer : comment choisir ?</h2>
+  <div class="tableau">
+    <table>
+      <caption>Les options pour des plaques en fibrociment amianté, d’après la brochure des ministères (édition de décembre 2018), l’ADEME (1er octobre 2026), l’INRS (6 octobre 2022) et ABC Travaux (30 novembre 2026).</caption>
+      <thead><tr><th scope="col">Option</th><th scope="col">Quand</th><th scope="col">Ce qu’il faut savoir</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Garder et surveiller</th><td>Plaques saines, aucun travail prévu</td><td>Ne pas percer, casser, poncer ni laver au jet</td></tr>
+        <tr><th scope="row">Démonter soi-même et déposer en déchèterie</th><td>Quelques plaques intactes, accessibles sans monter dessus, déchèterie qui les accepte</td><td>Fortement déconseillé par l’ADEME ; précautions de la brochure ; emballage étiqueté « amiante » ; rendez-vous</td></tr>
+        <tr><th scope="row">Faire retirer par un pro certifié</th><td>Plaques nombreuses, cassées, en hauteur, ou pas de déchèterie</td><td>Démontage, emballage et évacuation compris au devis ; 800 à 1 800 € TTC pour un garage de 20 m², repère de Guide-toiture cité par ABC Travaux</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Le recouvrement par des plaques neuves ou par un revêtement posés par-dessus laisse l’amiante en place, et la fixation oblige souvent à percer. Faites écrire au devis la sous-section retenue, 3 ou 4, et la façon de fixer : notre guide sur le <a href="/bardage-amiante">bardage en amiante</a> détaille ce choix.</p>
+
+  <h2>Combien coûte le retrait par un pro, et que demander ?</h2>
+  <p>Aucun guide de prix lu ne chiffre un abri de jardin. ABC Travaux (publié le 21 octobre 2026, mis à jour le 30 novembre 2026) reprend deux repères de Guide-toiture : 800 à 1 800 € TTC pour retirer et évacuer la couverture d’un garage de 20 m², et 40 à 150 € par m² TTC pour une toiture en fibrociment, dépose, conditionnement et évacuation compris ; d’autres guides de prix, retenus sur notre page de prix, situent plutôt le cas courant entre 40 et 100 €. Le prix au m² d’un petit chantier est plus élevé, parce qu’une partie des frais ne dépend pas de la surface. Les fourchettes par matériau sont sur notre page <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+  <p>Si vous confiez le retrait à un professionnel, il doit être certifié <a href="/certification-sous-section-3">sous-section 3</a> : nos pros le sont tous. Avant le chantier, prévoyez :</p>
+  <ul>
+    <li>un <a href="/diagnostic-amiante-avant-travaux">repérage amiante avant travaux</a>, confié à un diagnostiqueur, car nos pros retirent l’amiante mais ne font pas les diagnostics ;</li>
+    <li>le <a href="/plan-de-retrait-amiante">plan de retrait</a>, que le pro prépare et transmet avant d’intervenir : comptez un bon mois avant le début du chantier ;</li>
+    <li>un devis qui sépare la dépose, l’évacuation des déchets et, si besoin, la couverture neuve.</li>
+  </ul>
+  <p>Si les plaques font partie d’une toiture de maison, lisez aussi notre guide sur le <a href="/desamiantage-toiture-amiante">désamiantage de toiture</a>. Ce guide note qu’on peut faire baisser la note en regroupant plusieurs toitures dans un même chantier : si l’abri, le garage et la clôture sont concernés, demandez un seul devis pour l’ensemble.</p>
+</Guide>

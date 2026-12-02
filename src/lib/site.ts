@@ -20,6 +20,7 @@ export const PAGES_GUIDE = [
   { chemin: '/reconnaitre-toiture-amiante', titreCourt: 'Reconnaître une toiture en amiante' },
   { chemin: '/toiture-amiante-que-faire', titreCourt: 'Toiture en amiante : que faire ?' },
   { chemin: '/bardage-amiante', titreCourt: 'Bardage en amiante : garder, recouvrir, retirer' },
+  { chemin: '/plaque-fibrociment-amiante', titreCourt: 'Plaques en fibrociment amianté : garder, démonter, évacuer' },
   { chemin: '/nettoyage-toiture-amiante', titreCourt: 'Nettoyer ou démousser une toiture en amiante' },
   { chemin: '/vendre-maison-toiture-amiante', titreCourt: 'Vendre une maison avec un toit en amiante' },
   { chemin: '/diagnostic-amiante-avant-travaux', titreCourt: 'Diagnostic amiante avant travaux' },
