@@ -132,3 +132,4 @@ une ligne dès qu'une même catégorie de défaut revient sur deux guides.
 - **Auteur d’une source recopié d’un autre guide** : la brochure « Bricolage dans votre logement » prêtée au ministère de la santé
   dans 4 guides (elle est signée Transition écologique et Cohésion des territoires). Lis la couverture et la dernière page avant de
   nommer l’auteur d’un document.
+- **Chapo qui ne répond pas à toute la promesse du titre** : prix et délai annoncés par le titre mais absents du chapo (analyse), option « recouvrir » du H1 absente du chapo (bardage), peinture absente (nettoyage). Chaque mot du H1 et du titre doit trouver sa réponse dans le chapo.
