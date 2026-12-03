@@ -11,7 +11,11 @@ import EncartDevis from '@/components/EncartDevis.astro'
 // (mise à jour le 1er octobre 2026 ; l’adresse « fibro-ciment » affiche la même page) ; ABC Travaux, prix du désamiantage (mis à jour le
 // 30 novembre 2026). Repris du guide du bardage (lu le 1er déc. 2026) : INRS, « Prévention du risque amiante » (6 octobre 2022).
 // Points incertains : aucune source lue ne cite les clôtures ni les jardinières ; la page le dit. ABC Travaux, mis à jour le 30 novembre
-// 2026, ne donne plus le forfait minimum de 1 500 à 2 500 € sous 30 m² : retiré le même jour de 5 guides (critique, tour 1).
+// 2026, ne donne plus le forfait minimum de 1 500 à 2 500 € sous 30 m² : retiré de 5 guides (critique, tour 1), puis de 2 autres le 3 déc. 2026.
+// Reprise du 3 déc. 2026 : critique CORRIGER (forfait resté dans `/retrait-dalles-sol-amiante`, « deux à trois fois plus cher » prêté à
+// ABC Travaux sur `/prix-desamiantage`). Corrigé après la critique, aussi sur `/amiante-maison` et `/flocage-calorifugeage-amiante`
+// (mêmes affirmations, trouvées par recherche). Page laissée en brouillon (règle de la tâche). À revoir : « 30 à 90 € par mètre linéaire »
+// sur `/tuyau-conduit-amiante` vient de la version d’octobre d’ABC Travaux.
 // Critique tour 1 (CORRIGER) : 3 corrections de fond appliquées ; détails appliqués (risque électrique, recouvrement, liens répétés,
 // écart 40-150 € / 40-100 €, « près de chez vous » retiré de l’encart). La collecte ponctuelle n’est plus prêtée à la brochure.
 // Critique tour 2 (CORRIGER) : corrections du tour 1 vérifiées sur cette page ; défaut nouveau dans `/carrelage-colle-amiante` (renvoi au
@@ -38,8 +42,8 @@ const faq = [
   rubrique="Plaques"
   h1="Plaque en fibrociment amianté : la garder, la démonter ou l’évacuer ?"
   chapo="Une plaque en fibrociment d’avant 1997, sur un abri, un garage ou une clôture, peut contenir de l’amiante : en bon état, vous pouvez la garder à condition de ne pas la percer, la casser ni la laver au jet. Pour vous en débarrasser, un pro certifié la démonte et évacue les déchets ; pour quelques plaques intactes, vous pouvez aussi les déposer dans une déchèterie qui accepte l’amiante-ciment, emballées et sur rendez-vous. Les ministères demandent que le démontage par un particulier reste exceptionnel et limité."
-  publie="2026-12-02"
-  misAJour="2026-12-02"
+  publie="2026-12-03"
+  misAJour="2026-12-03"
   sources={sources}
   faq={faq}
 >
@@ -90,7 +94,7 @@ const faq = [
   <p>Le recouvrement par des plaques neuves ou par un revêtement posés par-dessus laisse l’amiante en place, et la fixation oblige souvent à percer. Faites écrire au devis la sous-section retenue, 3 ou 4, et la façon de fixer : notre guide sur le <a href="/bardage-amiante">bardage en amiante</a> détaille ce choix.</p>
 
   <h2>Combien coûte le retrait par un pro, et que demander ?</h2>
-  <p>Aucun guide de prix lu ne chiffre un abri de jardin. ABC Travaux (publié le 21 octobre 2026, mis à jour le 30 novembre 2026) reprend deux repères de Guide-toiture : 800 à 1 800 € TTC pour retirer et évacuer la couverture d’un garage de 20 m², et 40 à 150 € par m² TTC pour une toiture en fibrociment, dépose, conditionnement et évacuation compris ; d’autres guides de prix, retenus sur notre page de prix, situent plutôt le cas courant entre 40 et 100 €. Le prix au m² d’un petit chantier est plus élevé, parce qu’une partie des frais ne dépend pas de la surface. Les fourchettes par matériau sont sur notre page <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+  <p>Aucun guide de prix lu ne chiffre un abri de jardin. ABC Travaux (publié le 21 octobre 2026, mis à jour le 30 novembre 2026) reprend deux repères, de Guide-toiture et de Travaux.com : 800 à 1 800 € TTC pour retirer et évacuer la couverture d’un garage de 20 m², et 40 à 150 € par m² TTC pour une toiture en fibrociment, dépose, conditionnement et évacuation compris ; d’autres guides de prix, retenus sur notre page de prix, situent plutôt le cas courant entre 40 et 100 €. Le prix au m² d’un petit chantier est plus élevé, parce qu’une partie des frais ne dépend pas de la surface. Les fourchettes par matériau sont sur notre page <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
   <p>Si vous confiez le retrait à un professionnel, il doit être certifié <a href="/certification-sous-section-3">sous-section 3</a> : nos pros le sont tous. Avant le chantier, prévoyez :</p>
   <ul>
     <li>un <a href="/diagnostic-amiante-avant-travaux">repérage amiante avant travaux</a>, confié à un diagnostiqueur, car nos pros retirent l’amiante mais ne font pas les diagnostics ;</li>
