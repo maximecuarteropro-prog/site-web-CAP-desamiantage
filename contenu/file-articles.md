@@ -23,9 +23,10 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 18 | `/validite-diagnostic-amiante` | durée validité diagnostic amiante (480, informationnelle), vérifiée le 1er déc. 2026 | — | Mon diagnostic amiante date de telle année : est-il encore valable pour vendre, louer ou faire des travaux ? (page 1 mobile du 1er déc. 2026 : diagnostiqueurs, comparateurs, Orpi ; à distinguer de `/vendre-maison-toiture-amiante`, qui traite la validité pour la vente, et de la FAQ de `/reconnaitre-toiture-amiante`) | à faire |
 | 19 | `/diagnostic-amiante-obligatoire` | diagnostic amiante obligatoire (320, informationnelle), vérifiée le 2 déc. 2026 | obligation diagnostic amiante (110), soit 430 pour le groupe | Dans quels cas le diagnostic amiante est-il obligatoire pour moi : vente, location, travaux, démolition, copropriété ? (page 1 mobile du 2 déc. 2026 : service-public.fr, Qualitel, Foncia, PAP, diagnostiqueurs, sante.gouv.fr ; page carrefour à distinguer de `/diagnostic-amiante-avant-travaux`, `/vendre-maison-toiture-amiante`, `/amiante-location`, `/dossier-technique-amiante` et du sujet 18, vers lesquels elle renvoie) | à faire |
 | 20 | `/mastic-fenetre-amiante` | mastic amiante (50, informationnelle), vérifiée le 2 déc. 2026 | — | Le mastic de mes vieilles fenêtres contient-il de l’amiante, et que faire avant de changer une vitre ou les fenêtres ? (page 1 mobile du 2 déc. 2026 : Suva, INRS, OPPBTP, Union des miroitiers, AMF, prevention-amiante.fr ; sources suisses à ne pas transposer telles quelles) | à faire |
+| 21 | `/amiante-lie-friable` | amiante lié (70, informationnelle), vérifiée le 4 déc. 2026 | amiante friable (40), amiante non friable (10) | Mon amiante est-il lié ou friable, et qu’est-ce que ça change pour les travaux et les déchets ? (page 1 mobile du 4 déc. 2026 : guide SBA 63, DREAL Grand Est, INRS, Cyclad, Genovexpert, Futura ; à distinguer de `/dechetterie-amiante`, `/liste-a-b-c-amiante` et `/flocage-calorifugeage-amiante`) | à faire |
+| 22 | `/bsda-amiante` | bsda amiante (170, informationnelle), vérifiée le 4 déc. 2026 | trackdéchets amiante (10) | Qu’est-ce que le BSDA, qui le crée et le signe, et que dois-je recevoir une fois mon amiante évacué ? (page 1 mobile du 4 déc. 2026 : FAQ Trackdéchets, OPPBTP, service-public, DREAL Hauts-de-France ; à distinguer de `/dechetterie-amiante`, vers laquelle renvoyer pour les filières) | à faire |
 
 ## Publiés
 
@@ -60,6 +61,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/date-interdiction-amiante` | date interdiction amiante (260, informationnelle), groupe de 310 avec amiante 1997 (50), revérifiés le 1er déc. 2026 | 1er déc. 2026 (PUBLIER au tour 2) |
 | `/plaque-fibrociment-amiante` | plaque amiante (720, transactionnelle selon OpenSEO), groupe de 1 440 avec plaque fibrociment amiante (720), revérifiés le 3 déc. 2026 | 3 déc. 2026 (publié sur décision de Maxime après CORRIGER à la reprise ; corrections appliquées sans nouvelle critique) |
 | `/liste-a-b-c-amiante` | amiante liste b (320, informationnelle), groupe de 490 avec amiante liste a (170), revérifiés le 4 déc. 2026 | 4 déc. 2026 (PUBLIER au tour 2) |
+| `/validite-diagnostic-amiante` | durée validité diagnostic amiante (480, informationnelle), groupe avec validité diagnostic amiante (1 600), revérifiés le 4 déc. 2026 | 4 déc. 2026 (PUBLIER au tour 1) |
 
 ## Écartés
 
@@ -85,4 +87,5 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | eternit amiante (140) | Vérifié le 2 déc. 2026 : même matériau que `/plaque-fibrociment-amiante` et `/reconnaitre-toiture-amiante` ; une page à part se ferait concurrence |
 | enrobé amiante (140), porte coupe feu amiante (110) | Intention transactionnelle (OpenSEO, 2 déc. 2026) et chantiers de pros ou de collectivités, pas de particuliers ; page 1 non lue (budget) |
 | toit garage amiante (20), seuil amiante (10), quand faire un diagnostic amiante (10), repérage amiante (70, déjà couvert par `/diagnostic-amiante-avant-travaux`) | Vérifiés le 2 déc. 2026 : sous le seuil, ou doublon |
+| ragréage amiante (70), lino amiante (140), moquette amiante (210), amiante plafond (390), enduit amiante (110) | Vérifiés le 4 déc. 2026 : intention transactionnelle (OpenSEO), sauf ragréage dont la page 1 mobile mêle forums et fabricants ; sols, plafonds et enduits sont déjà couverts par les guides existants |
 | désamiantage soi-même | Attire des personnes qui veulent justement ne pas faire appel à un pro |

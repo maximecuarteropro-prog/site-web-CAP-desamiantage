@@ -1,0 +1,114 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Relu le 4 déc. 2026 : service-public.fr (fiches F742, vérifiée le 16 oct. 2026, et F33463, vérifiée le 20 févr. 2026),
+// brochure ANIL et ADIL « Achat & vente : quels diagnostics ? » (juillet 2026), page « Diagnostics obligatoires lors d’une
+// location » de l’ANIL, arrêté du 12 déc. 2012 liste B (art. 8) et arrêté du 16 juillet 2019 (art. 13) sur Légifrance,
+// code de la santé publique (R1334-27, R1334-29-4, R1334-29-5, R1334-29-7) sur Légifrance, code du travail R4412-97
+// (code.travail.gouv.fr), ecologie.gouv.fr (mis à jour le 15 oct. 2024).
+// Points incertains :
+// - État avec amiante : service-public.fr annonce une validité illimitée sans distinguer le résultat, l’ANIL (juillet 2026)
+//   écrit 3 ans. La page donne les deux et renvoie au notaire. À relire chaque trimestre (AGENTS.md, règle 12).
+// - Anciens états : l’ANIL écrit « avant 2013 », l’arrêté du 12 déc. 2012 (art. 8) fixe la nouvelle méthode au 1er avril 2013.
+// - ecologie.gouv.fr écrit que les éléments extérieurs n’étaient pas examinés dans les repérages « réalisés avant janvier 2023 » :
+//   année qui ne concorde pas avec les autres textes lus (2013). La page ne reprend pas cette date.
+// - Location : les deux fiches lues ne donnent aucune durée de validité pour l’amiante. La page le dit sans conclure à « illimitée ».
+// Critique : tour 1 PUBLIER (4 déc. 2026), détails appliqués. Écarté : l’ajout du décret n° 2011-629, art. 4, comme appui
+// pour les anciens états : son texte n’a pas pu être relu mot pour mot ce jour (il est cité sur /vendre-maison-toiture-amiante).
+const sources = [
+  { titre: 'Service-public.fr, fiche F742 « Diagnostic immobilier : état d’amiante ou diagnostic amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F742', date: 'vérifiée le 16 octobre 2026' },
+  { titre: 'ANIL et ADIL, brochure « Achat & vente : quels diagnostics ? »', url: 'https://www.anil.org/fileadmin/ANIL/Editions_grand_public/serie_scenario_logement/achat-vente_quels_diagnostics.pdf', date: 'édition de juillet 2026' },
+  { titre: 'Arrêté du 12 décembre 2012 relatif aux critères d’évaluation de l’état de conservation des matériaux de la liste B et au contenu du rapport de repérage, article 8', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000026843927', date: 'consulté le 4 décembre 2026' },
+  { titre: 'Code de la santé publique, section contenant l’article R1334-29-7 (contenu de l’état amiante en cas de vente)', url: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000024117147', date: 'version en vigueur depuis le 1er février 2012' },
+  { titre: 'Code de la santé publique, articles R1334-14 à R1334-29-9 (repérages, évaluation périodique, DAPP et DTA)', url: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000006191045/', date: 'consultés le 4 décembre 2026' },
+  { titre: 'Service-public.fr, fiche F33463 « Quels sont les diagnostics immobiliers qu’un bailleur doit fournir au locataire ? »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33463', date: 'vérifiée le 20 février 2026' },
+  { titre: 'ANIL, « Diagnostics obligatoires lors d’une location »', url: 'https://www.anil.org/votre-projet/vous-etes-proprietaire/bailleur/diagnostics/', date: 'consultée le 4 décembre 2026' },
+  { titre: 'Code du travail, article R4412-97 (repérage amiante avant travaux)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-97', date: 'version en vigueur depuis le 31 mars 2019' },
+  { titre: 'Arrêté du 16 juillet 2019 relatif au repérage de l’amiante avant certaines opérations réalisées dans les immeubles bâtis, article 13', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038777498', date: 'en vigueur depuis le 19 juillet 2019' },
+  { titre: 'Ministère de la Transition écologique, « Amiante dans le bâtiment »', url: 'https://www.ecologie.gouv.fr/politiques-publiques/amiante-batiment', date: 'mis à jour le 15 octobre 2024' },
+]
+
+const faq = [
+  { question: 'Un diagnostic amiante de 2010 est-il encore valable pour vendre ?', reponse: 'Ne comptez pas dessus. L’ANIL réserve la validité illimitée d’un état sans amiante à ceux qui ne datent pas d’avant 2013, et l’état de vente suit la méthode de l’arrêté du 12 décembre 2012 depuis le 1er avril 2013. Faites-en établir un nouveau par un diagnostiqueur certifié avant de signer la promesse de vente.' },
+  { question: 'Mon diagnostic sans amiante date de 2015 : dois-je le refaire ?', reponse: 'Pas à cause de son âge : service-public.fr et l’ANIL lui donnent une validité illimitée. Service-public.fr recommande toutefois d’en refaire un avant de vendre si des travaux de rénovation ont eu lieu depuis. Pour des travaux, ce document ne remplace pas le repérage avant travaux.' },
+  { question: 'Le diagnostic amiante fait à l’achat peut-il resservir à la revente ?', reponse: 'Oui s’il est encore valable : établi depuis le 1er avril 2013 et sans amiante, il n’a pas de date limite selon service-public.fr et l’ANIL. S’il signale de l’amiante et a plus de 3 ans, demandez à votre notaire s’il faut le refaire. Dans les deux cas, signalez les travaux faits depuis.' },
+  { question: 'Qui peut refaire un diagnostic amiante ?', reponse: 'Un diagnostiqueur certifié (service-public.fr, fiche F742). Nos pros retirent l’amiante : ils ne réalisent pas les diagnostics.' },
+  { question: 'Faut-il un diagnostic pour une maison construite après 1997 ?', reponse: 'L’état amiante de vente vise les logements dont le permis de construire a été délivré avant le 1er juillet 1997 (service-public.fr, fiche F742). Avec un permis délivré à partir de cette date, il n’est pas demandé.' },
+]
+---
+<Guide
+  titre="Validité du diagnostic amiante : illimitée ou 3 ans ?"
+  description="Diagnostic amiante : validité illimitée selon service-public.fr, 3 ans selon l’ANIL s’il y a de l’amiante. Vente, location, travaux : ce qu’il faut refaire."
+  chemin="/validite-diagnostic-amiante"
+  rubrique="Comprendre le diagnostic"
+  h1="Quelle est la durée de validité d’un diagnostic amiante ?"
+  chapo="Pour vendre, un état sans amiante établi depuis le 1er avril 2013 reste valable sans limite de durée ; s’il signale de l’amiante, service-public.fr le dit aussi illimité mais l’ANIL indique 3 ans, et un état plus ancien est à refaire. Pour louer, ni service-public.fr ni l’ANIL n’indiquent de durée sur leurs pages consacrées à la location. Pour des travaux, le diagnostic de vente ne suffit pas : il faut un repérage avant travaux."
+  publie="2026-12-04"
+  misAJour="2026-12-04"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Mon diagnostic amiante est-il encore valable ?</h2>
+  <p>Regardez trois choses sur le rapport : sa date, sa conclusion (présence ou absence d’amiante) et son objet (vente, dossier d’un logement, travaux, démolition). Le mot « diagnostic amiante » désigne plusieurs documents, qui ne suivent pas la même règle.</p>
+  <div class="tableau">
+    <table>
+      <caption>Validité selon le document, d’après service-public.fr (fiches F742 et F33463), l’ANIL (brochure de juillet 2026 et page sur la location), le code de la santé publique, le code du travail (art. R4412-97) et les arrêtés des 12 décembre 2012 et 16 juillet 2019.</caption>
+      <thead><tr><th scope="col">Votre document</th><th scope="col">Durée</th><th scope="col">À faire</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">État de vente sans amiante, depuis le 1er avril 2013</th><td>Illimitée</td><td>Le refaire de préférence si vous avez rénové depuis</td></tr>
+        <tr><th scope="row">État de vente avec amiante, depuis le 1er avril 2013</th><td>Illimitée (service-public.fr) ou 3 ans (ANIL)</td><td>Au-delà de 3 ans, demander au notaire</td></tr>
+        <tr><th scope="row">État antérieur au 1er avril 2013</th><td>Pas illimitée selon l’ANIL (état réalisé avant 2013)</td><td>Le faire refaire avant de vendre</td></tr>
+        <tr><th scope="row">Dossier amiante d’un logement loué</th><td>Aucune durée indiquée par service-public.fr ni l’ANIL</td><td>Vérifier qu’il est à jour</td></tr>
+        <tr><th scope="row">Repérage avant travaux</th><td>Pas de durée en années</td><td>Vérifier la zone, les faits nouveaux et la norme suivie</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Vente : le diagnostic sans amiante a-t-il une date limite ?</h2>
+  <p>Non, s’il a été établi depuis le 1er avril 2013. Service-public.fr écrit que le diagnostic amiante a une durée de validité illimitée (fiche F742), et l’ANIL dit la même chose quand aucun amiante n’est détecté (brochure de juillet 2026).</p>
+  <p>Une réserve figure sur la même fiche F742 : il est recommandé de faire réaliser un nouveau diagnostic avant une vente si des travaux de rénovation ont été effectués dans le logement. Ce n’est pas présenté comme une obligation. Si vous avez ouvert des cloisons, refait un sol ou modifié la toiture, montrez le rapport et la liste des travaux au diagnostiqueur ou au notaire.</p>
+  <p>L’ANIL rappelle que les diagnostics doivent être en cours de validité à la signature de la promesse de vente ou, à défaut, de l’acte notarié. Vérifiez donc la date avant ce rendez-vous. Les conséquences d’un état manquant sont détaillées dans notre guide pour <a href="/vendre-maison-toiture-amiante">vendre une maison avec un toit en amiante</a>.</p>
+
+  <h2>S’il y a de l’amiante, est-ce 3 ans ou illimité ?</h2>
+  <p>Les deux réponses existent dans des sources publiques :</p>
+  <ul>
+    <li><strong>service-public.fr</strong> (fiche F742, vérifiée le 16 octobre 2026) annonce une validité illimitée, sans distinguer selon le résultat ;</li>
+    <li><strong>l’ANIL</strong> (brochure de juillet 2026) écrit que le diagnostic qui révèle la présence d’amiante est valable 3 ans, et que sa durée est illimitée dans le cas contraire, sauf s’il a été réalisé avant 2013.</li>
+  </ul>
+  <p>Nous ne tranchons pas à votre place. Si votre état signale de l’amiante et a plus de 3 ans, posez la question à votre notaire avant la promesse de vente.</p>
+  <p>Ne confondez pas ce point avec le contrôle des matériaux. Pour les flocages, calorifugeages et faux plafonds (la liste A), quand le rapport demande une évaluation périodique de leur état de conservation, elle a lieu dans un délai maximal de trois ans, ou à l’occasion de toute modification substantielle de l’ouvrage ou de son usage (code de la santé publique, art. R1334-27). Pour les matériaux de la liste B, comme une toiture ou des conduits, service-public.fr indique que la réglementation ne fixe pas de périodicité obligatoire. Notre guide des <a href="/liste-a-b-c-amiante">listes A, B et C de l’amiante</a> dit quels matériaux relèvent de chacune.</p>
+
+  <h2>Pourquoi un diagnostic d’avant avril 2013 pose-t-il problème ?</h2>
+  <p>Parce que la méthode a changé. L’arrêté du 12 décembre 2012, qui fixe notamment le contenu du rapport de repérage de la liste B, prévoit que l’état amiante de vente est réalisé selon ses dispositions à compter du 1er avril 2013 (art. 8). L’ANIL exclut de la validité illimitée les diagnostics réalisés avant 2013.</p>
+  <p>Le ministère de la Transition écologique signale aussi que des éléments extérieurs (toitures, bardages et façades légères) n’étaient pas examinés dans d’anciens repérages. Un vieux rapport qui conclut à l’absence d’amiante peut donc ne rien dire de votre toit. Pour savoir quoi regarder sans y toucher, lisez <a href="/reconnaitre-toiture-amiante">reconnaître une toiture en amiante</a>.</p>
+  <p>Avant une vente, faites établir un nouvel état. Pour une maison individuelle, il réunit les repérages des matériaux des listes A et B (code de la santé publique, art. R1334-29-7). Pour un appartement en copropriété, il réunit le repérage des parties privatives vendues et la fiche récapitulative du dossier technique amiante des parties communes (même article).</p>
+
+  <h2>Location : le diagnostic amiante expire-t-il ?</h2>
+  <p>La fiche service-public.fr sur les diagnostics de location (F33463) et la page de l’ANIL ne donnent aucune durée de validité pour l’amiante, alors que l’ANIL en indique pour d’autres diagnostics. Le document n’est pas annexé au bail : le bailleur le tient à la disposition du locataire, sur demande (fiche F33463).</p>
+  <p>Dans un immeuble collectif concerné, il s’agit du dossier amiante des parties privatives (DAPP), que le propriétaire constitue, conserve et actualise (code de la santé publique, art. R1334-29-4). La bonne question n’est donc pas seulement « de quand date-t-il ? » mais « tient-il compte de ce qui a été fait depuis ? ». Un matériau de la liste A soumis à évaluation périodique doit aussi avoir été revu dans les délais. Le détail est dans notre guide sur <a href="/amiante-location">l’amiante en location</a>.</p>
+  <p>Pour une maison individuelle louée, il n’y a ni DAPP ni dossier technique amiante, mais la fiche F33463 demande aussi de tenir le diagnostic amiante à la disposition du locataire : demandez au bailleur ce qu’il détient.</p>
+  <p>Pour les parties communes, le <a href="/dossier-technique-amiante">dossier technique amiante</a> est lui aussi un dossier tenu à jour par le propriétaire (art. R1334-29-5).</p>
+
+  <h2>Travaux : puis-je réutiliser un diagnostic existant ?</h2>
+  <p>L’état amiante de vente ne suffit pas. Avant des travaux confiés à un pro, le ministère de la Transition écologique indique qu’un repérage amiante avant travaux est obligatoire sur un bâtiment construit avant le 1er janvier 1997, et que le dossier technique amiante ne suffit pas à évaluer la présence d’amiante lors de travaux importants.</p>
+  <p>Un repérage avant travaux déjà fait peut en revanche resservir. Quand il a été réalisé dans les conditions prévues, les opérations suivantes dans le même périmètre ne donnent pas lieu à un nouveau repérage, sauf si des faits apparus ensuite le rendent nécessaire ou si une réglementation entrée en vigueur depuis l’impose (code du travail, art. R4412-97).</p>
+  <p>Pour les rapports anciens, l’arrêté du 16 juillet 2019 (art. 13) précise deux cas :</p>
+  <ul>
+    <li>un repérage avant travaux réalisé avant son entrée en vigueur, conformément à la norme NF X 46-020 d’août 2017, tient lieu du repérage exigé ;</li>
+    <li>un repérage fait selon la version de décembre 2008 ou de novembre 2002 de cette norme est évalué quand de nouveaux travaux sont programmés, et complété si besoin par des investigations supplémentaires.</li>
+  </ul>
+  <p>Pour le contenu et le coût de ce repérage, voyez notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>. Avant d’abattre un bâtiment, les règles propres à la <a href="/demolition-amiante">démolition avec amiante</a> s’appliquent.</p>
+
+  <EncartDevis accroche="Votre rapport est à jour et signale un matériau à retirer : faites chiffrer le chantier par l’un de nos pros certifiés sous-section 3." />
+
+  <h2>Comment vérifier votre rapport en cinq points ?</h2>
+  <ol>
+    <li><strong>La date.</strong> Avant ou après le 1er avril 2013 pour un état de vente.</li>
+    <li><strong>La conclusion.</strong> Absence d’amiante, ou présence avec les matériaux localisés.</li>
+    <li><strong>Les parties non visitées.</strong> Une pièce ou des combles inaccessibles n’ont pas été contrôlés.</li>
+    <li><strong>Les travaux faits depuis.</strong> Notez ce qui a été ouvert, recouvert, retiré ou ajouté.</li>
+    <li><strong>Votre projet.</strong> Vendre, louer et faire des travaux ne demandent pas le même document.</li>
+  </ol>
+  <p>Si un doute reste, c’est au diagnostiqueur certifié de revoir les lieux. Si le rapport conclut à un retrait ou à un confinement, le chantier revient à un pro certifié : voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>, et nos repères sur le <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+</Guide>

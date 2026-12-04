@@ -10,6 +10,7 @@ import EncartDevis from '@/components/EncartDevis.astro'
 // F742, prix Habitatpresto et Construires.fr, délai d’analyse Eurofins.
 // Point non tranché : aucune source française trouvée sur la date à partir de laquelle toutes les plaques
 // vendues en France portent la mention « NT ». Ne pas l’affirmer sans source.
+// 4 déc. 2026 : FAQ sur la validité alignée sur /validite-diagnostic-amiante (réserve de l’ANIL, brochure de juillet 2026).
 const sources = [
   { titre: 'Décret n° 96-1133 du 24 décembre 1996 relatif à l’interdiction de l’amiante', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734637', date: 'version en vigueur au 11 novembre 2026' },
   { titre: 'INRS, ED 1475, « Amiante : les produits, les fournisseurs »', url: 'https://www.inrs.fr/media.html?refINRS=ED%201475', date: '4e édition, novembre 2014' },
@@ -22,6 +23,7 @@ const sources = [
   { titre: 'Ministère de la Santé, « Se protéger de l’amiante lors des travaux : guide pour les particuliers » (diffusé par l’ARS Bretagne)', url: 'https://bretagne.ars.sante.fr/media/136167/download', date: 'édition 2023, mise en ligne en décembre 2024' },
   { titre: 'DREETS Pays de la Loire, « Amiante chez les particuliers : une affaire de professionnels ! »', url: 'https://pays-de-la-loire.dreets.gouv.fr/sites/pays-de-la-loire.dreets.gouv.fr/IMG/pdf/document_particuliers_version_janvier__2023-5.pdf', date: 'janvier 2023' },
   { titre: 'DREAL Occitanie, fiche 602-2 « L’amiante »', url: 'https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/602-2-_amiante_-_fev_2025_ok.pdf', date: 'février 2025' },
+  { titre: 'ANIL et ADIL, brochure « Achat & vente : quels diagnostics ? »', url: 'https://www.anil.org/fileadmin/ANIL/Editions_grand_public/serie_scenario_logement/achat-vente_quels_diagnostics.pdf', date: 'édition de juillet 2026' },
   { titre: 'Service-public.fr, fiche F742 « Diagnostic amiante » (vente)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F742', date: 'vérifiée le 16 octobre 2026' },
   { titre: 'Habitatpresto, « Quel prix pour remplacer une toiture en fibrociment amiante ? »', url: 'https://www.habitatpresto.com/mag/toiture/prix-remplacer-toiture-fibrociment-amiante', date: 'publié le 11 septembre 2026' },
   { titre: 'Construires.fr, « Diagnostic amiante : obligations »', url: 'https://www.construires.fr/diagnostic-amiante-obligation/', date: 'mis à jour le 17 mai 2026' },
@@ -30,7 +32,7 @@ const sources = [
 
 const faq = [
   { question: 'Le diagnostic amiante fait à l’achat suffit-il avant des travaux de toiture ?', reponse: 'Pas toujours. L’état amiante de la vente porte sur les matériaux visibles et accessibles le jour du repérage (service-public.fr), et la DREETS des Pays de la Loire rappelle qu’il n’est pas exhaustif. Avant des travaux dans un bâtiment construit avant 1997, faites réaliser un repérage avant travaux et remettez au diagnostiqueur le diagnostic de la vente, même négatif : il le complétera (ministère de la Santé).' },
-  { question: 'Combien de temps un diagnostic amiante est-il valable ?', reponse: 'Pour la vente d’une maison, l’état amiante a une durée de validité illimitée. Service-public.fr recommande toutefois d’en refaire un avant de vendre si des travaux de rénovation ont eu lieu depuis.' },
+  { question: 'Combien de temps un diagnostic amiante est-il valable ?', reponse: 'Pour la vente d’une maison, service-public.fr annonce une validité illimitée et recommande de refaire l’état si des travaux de rénovation ont eu lieu depuis. L’ANIL indique en revanche 3 ans quand de l’amiante est détecté, et exclut de la validité illimitée les diagnostics d’avant 2013. Avec un rapport ancien ou positif, interrogez votre notaire.' },
   { question: 'Où trouver un diagnostiqueur certifié pour l’amiante ?', reponse: 'Dans l’annuaire officiel des diagnostiqueurs certifiés, publié par l’État. Pour un repérage avant travaux, le ministère de la Santé conseille de cocher « amiante : missions spécifiques » dans la recherche.' },
   { question: 'Mes plaques posées après 1997 se dégradent : est-ce de l’amiante ?', reponse: 'Pas forcément. Après l’interdiction, de nouvelles formulations sans amiante ont été mises sur le marché, et la MSA signalait en 2007 que les plaques dites CCA (calcium, cellulose, silice) connaissaient des problèmes de dégradation importants. Fissures et moisissures renseignent sur l’état des plaques, pas sur leur composition : la date de fabrication, le marquage ou une analyse tranchent.' },
   { question: 'Une toiture en amiante est-elle dangereuse si on n’y touche pas ?', reponse: 'Le ministère de la Santé explique que les fibres se libèrent avec le vieillissement naturel du matériau et quand on le sollicite : ponçage, perçage, casse, découpe. D’où deux réflexes : ne pas travailler soi-même sur la toiture et suivre son état. Notre guide « Toiture en amiante : que faire ? » compare les options, du maintien au retrait.' },
@@ -44,7 +46,7 @@ const faq = [
   h1="Comment reconnaître une toiture en amiante ?"
   chapo="Une toiture en plaques ondulées ou en ardoises de fibrociment fabriquées avant 1997 peut contenir de l’amiante ; l’ardoise naturelle et la tuile en terre cuite, elles, ne sont pas en cause. À l’œil nu, impossible de trancher : une plaque gravée « NT » est sans amiante, mais pour les autres, seule l’analyse d’un prélèvement fait par un diagnostiqueur certifié donne la certitude. Comptez 100 à 300 € pour ce repérage."
   publie="2026-11-11"
-  misAJour="2026-11-11"
+  misAJour="2026-12-04"
   sources={sources}
   faq={faq}
 >
