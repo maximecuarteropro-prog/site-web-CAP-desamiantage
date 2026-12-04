@@ -23,7 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 17 | `/liste-a-b-c-amiante` | amiante liste b (320, informationnelle), vérifiée le 1er déc. 2026 | amiante liste a (170), soit 490 pour le groupe | Le diagnostic parle de liste A, B ou C : quels matériaux y figurent, et qu’est-ce que ça m’oblige à faire ? (page 1 mobile du 1er déc. 2026 : FFB, sante.gouv.fr, préfecture, diagnostiqueurs ; à distinguer de `/dossier-technique-amiante`, qui définit déjà les listes en une phrase) | à faire |
 | 18 | `/validite-diagnostic-amiante` | durée validité diagnostic amiante (480, informationnelle), vérifiée le 1er déc. 2026 | — | Mon diagnostic amiante date de telle année : est-il encore valable pour vendre, louer ou faire des travaux ? (page 1 mobile du 1er déc. 2026 : diagnostiqueurs, comparateurs, Orpi ; à distinguer de `/vendre-maison-toiture-amiante`, qui traite la validité pour la vente, et de la FAQ de `/reconnaitre-toiture-amiante`) | à faire |
 | 19 | `/diagnostic-amiante-obligatoire` | diagnostic amiante obligatoire (320, informationnelle), vérifiée le 2 déc. 2026 | obligation diagnostic amiante (110), soit 430 pour le groupe | Dans quels cas le diagnostic amiante est-il obligatoire pour moi : vente, location, travaux, démolition, copropriété ? (page 1 mobile du 2 déc. 2026 : service-public.fr, Qualitel, Foncia, PAP, diagnostiqueurs, sante.gouv.fr ; page carrefour à distinguer de `/diagnostic-amiante-avant-travaux`, `/vendre-maison-toiture-amiante`, `/amiante-location`, `/dossier-technique-amiante` et du sujet 18, vers lesquels elle renvoie) | à faire |
 | 20 | `/mastic-fenetre-amiante` | mastic amiante (50, informationnelle), vérifiée le 2 déc. 2026 | — | Le mastic de mes vieilles fenêtres contient-il de l’amiante, et que faire avant de changer une vitre ou les fenêtres ? (page 1 mobile du 2 déc. 2026 : Suva, INRS, OPPBTP, Union des miroitiers, AMF, prevention-amiante.fr ; sources suisses à ne pas transposer telles quelles) | à faire |
@@ -60,6 +59,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/bardage-amiante` | bardage amiante (50), groupe de 110 avec plaque ondulée amiante (50) et bardage fibro ciment amiante (10), vérifiés le 1er déc. 2026 | 1er déc. 2026 (PUBLIER au tour 2) |
 | `/date-interdiction-amiante` | date interdiction amiante (260, informationnelle), groupe de 310 avec amiante 1997 (50), revérifiés le 1er déc. 2026 | 1er déc. 2026 (PUBLIER au tour 2) |
 | `/plaque-fibrociment-amiante` | plaque amiante (720, transactionnelle selon OpenSEO), groupe de 1 440 avec plaque fibrociment amiante (720), revérifiés le 3 déc. 2026 | 3 déc. 2026 (publié sur décision de Maxime après CORRIGER à la reprise ; corrections appliquées sans nouvelle critique) |
+| `/liste-a-b-c-amiante` | amiante liste b (320, informationnelle), groupe de 490 avec amiante liste a (170), revérifiés le 4 déc. 2026 | 4 déc. 2026 (PUBLIER au tour 2) |
 
 ## Écartés
 

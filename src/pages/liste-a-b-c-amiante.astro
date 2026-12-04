@@ -1,0 +1,121 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Relu le 4 déc. 2026 : ecologie.gouv.fr (mis à jour le 15 oct. 2024), Santé.fr (publié le 10 févr. 2023), fiche de l’ARS
+// Auvergne-Rhône-Alpes (mise à jour le 14 janv. 2026), annexe 13-9 du code de la santé publique (texte publié par la préfecture
+// d’Île-de-France, non daté), articles R1334-27, R1334-28 et R1334-29-3 (texte publié par l’OPPBTP, page du 1er juin 2022).
+// Légifrance n’a pas été lu ce jour (accès non obtenu) : les articles sont cités d’après l’OPPBTP et les ministères.
+// Points incertains :
+// - La page de l’ARS donne pour la liste B « évaluation périodique, remise en état des éléments dégradés, analyse de risque complémentaire » ; le détail
+//   des niveaux (arrêté du 12 décembre 2012) est dans /dossier-technique-amiante, non repris ici.
+// - Le texte de l’annexe est cité d’après la préfecture : les composants sont résumés, pas recopiés.
+const sources = [
+  { titre: 'Ministère de la Transition écologique, « Amiante dans le bâtiment »', url: 'https://www.ecologie.gouv.fr/politiques-publiques/amiante-batiment', date: 'mis à jour le 15 octobre 2024' },
+  { titre: 'Santé.fr, « Le repérage de l’amiante dans les bâtiments »', url: 'https://www.sante.fr/node/135494', date: 'publié le 10 février 2023' },
+  { titre: 'ARS Auvergne-Rhône-Alpes, « Amiante : propriétaires, quelles sont vos obligations ? »', url: 'https://www.auvergne-rhone-alpes.ars.sante.fr/amiante-1', date: 'mise à jour le 14 janvier 2026' },
+  { titre: 'Code de la santé publique, annexe 13-9 (programmes de repérage, listes A, B et C), texte publié par la préfecture d’Île-de-France', url: 'https://www.prefectures-regions.gouv.fr/ile-de-france/content/download/12496/85985/file/listes%20A%20B%20et%20C.pdf', date: 'non datée, relue le 4 décembre 2026' },
+  { titre: 'Code de la santé publique, article R1334-27 (suites du repérage de la liste A), texte publié par l’OPPBTP', url: 'https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r1334-27-du-code-de-la-sante-publique.pdf', date: 'page mise à jour le 1er juin 2022' },
+  { titre: 'Code de la santé publique, article R1334-28 (seuil de 5 fibres par litre), texte publié par l’OPPBTP', url: 'https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r1334-28-du-code-de-la-sante-publique-reperage-amiante-batiments.pdf', date: 'page mise à jour le 1er juin 2022' },
+  { titre: 'Code de la santé publique, article R1334-29-3 (après travaux sur les listes A et B), texte publié par l’OPPBTP', url: 'https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r1334-29-3-du-code-de-la-sante-publique.pdf', date: 'page mise à jour le 1er juin 2022' },
+]
+
+const faq = [
+  { question: 'Quelle est la différence entre la liste A et la liste B ?', reponse: 'La liste A réunit les flocages, les calorifugeages et les faux plafonds, qui peuvent libérer des fibres du seul fait de leur vieillissement. La liste B réunit les autres matériaux, comme la toiture, les cloisons, les planchers et les conduits, qui sont susceptibles d’en libérer quand on les sollicite (ministère de la Transition écologique ; Santé.fr). La liste A déclenche donc des obligations plus rapprochées, avec des délais de mesure ou de travaux.' },
+  { question: 'Pour une maison individuelle, quelles listes faut-il faire repérer ?', reponse: 'Aucune au quotidien. Un repérage des listes A et B est demandé à la vente, et un repérage de la liste C avant une démolition, pour un permis de construire délivré avant le 1er juillet 1997 (ARS Auvergne-Rhône-Alpes).' },
+  { question: 'Un matériau de la liste contient-il forcément de l’amiante ?', reponse: 'Non. Les listes disent quels matériaux le diagnostiqueur doit examiner. C’est son repérage, avec des prélèvements en cas de doute, qui dit si l’un d’eux en contient (Santé.fr). Un matériau absent du rapport ne prouve pas pour autant qu’il n’y en a pas, car les repérages des listes A et B se font sans travaux destructifs.' },
+  { question: 'Mon diagnostic de vente mentionne un matériau de la liste B : faut-il faire des travaux ?', reponse: 'Pas forcément. Pour la liste B, le rapport recommande selon l’état du matériau une évaluation périodique de l’état de dégradation, la remise en état des seuls éléments dégradés, ou une analyse de risque complémentaire (ARS Auvergne-Rhône-Alpes). Le propriétaire n’est pas, à ce titre, tenu de tout retirer. Si des travaux sont prévus, c’est un repérage avant travaux qui servira de référence.' },
+  { question: 'Qui peut retirer un matériau de la liste A ou de la liste B ?', reponse: 'Le retrait ou le confinement d’un matériau amianté est confié à un pro certifié sous-section 3 (ministère de la Transition écologique). Nos pros retirent l’amiante : ils ne réalisent pas le repérage, qui revient à un diagnostiqueur certifié.' },
+]
+---
+<Guide
+  titre="Amiante liste A, B et C : matériaux et obligations"
+  description="Liste A, B ou C du diagnostic amiante : quels matériaux y figurent, quels biens sont visés, et que faire ensuite (mesure sous 3 mois, retrait sous 36 mois)."
+  chemin="/liste-a-b-c-amiante"
+  rubrique="Comprendre le diagnostic"
+  h1="Amiante : liste A, liste B et liste C, que contiennent-elles ?"
+  chapo="Les listes A, B et C sont les trois listes de matériaux que le code de la santé publique demande de repérer dans les bâtiments dont le permis de construire date d’avant le 1er juillet 1997. La liste A (flocages, calorifugeages, faux plafonds) peut libérer des fibres en vieillissant, la liste B (toiture, cloisons, planchers, conduits…) quand on la sollicite, la liste C, la plus large (dix catégories de composants, y compris ceux qu’on ne voit qu’en démontant), se repère avant une démolition. Ce que vous devez faire dépend de la liste et de l’état du matériau : évaluation, mesure de l’air ou retrait."
+  publie="2026-12-04"
+  misAJour="2026-12-04"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Que veulent dire les listes A, B et C ?</h2>
+  <p>Ce sont les trois listes de l’annexe 13-9 du code de la santé publique, rattachées aux articles R1334-20, R1334-21 et R1334-22. Elles disent aux diagnostiqueurs quels matériaux examiner, selon le moment : usage courant, vente ou démolition. Elles visent les immeubles bâtis dont le permis de construire a été délivré avant le 1er juillet 1997 (code de la santé publique, art. R1334-14 ; Santé.fr).</p>
+  <div class="tableau">
+    <table>
+      <caption>Les trois listes, d’après l’annexe 13-9 du code de la santé publique, Santé.fr (publié le 10 février 2023) et le ministère de la Transition écologique (15 octobre 2024).</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Liste A</th><th scope="col">Liste B</th><th scope="col">Liste C</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Matériaux</th><td>Flocages, calorifugeages, faux plafonds</td><td>Parois, planchers et plafonds, conduits, éléments extérieurs (toitures, bardages)</td><td>Dix catégories de composants, de la toiture aux installations industrielles</td></tr>
+        <tr><th scope="row">Risque de libérer des fibres</th><td>Du seul fait de leur vieillissement</td><td>Quand ils sont sollicités</td><td>Selon le matériau</td></tr>
+        <tr><th scope="row">Repérage</th><td>Sans travaux destructifs</td><td>Sans travaux destructifs</td><td>Peut impliquer des travaux destructifs</td></tr>
+        <tr><th scope="row">Quand</th><td>Usage courant, vente</td><td>Vente, parties communes</td><td>Avant démolition</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ces listes ne disent pas qu’un matériau contient de l’amiante, mais qu’il faut le vérifier : c’est le repérage qui conclut.</p>
+
+  <h2>Quels matériaux figurent dans la liste A ?</h2>
+  <p>Trois : les flocages, les calorifugeages et les faux plafonds (annexe 13-9, article R1334-20). Le flocage est une couche projetée sur un plafond ou une structure, le calorifugeage une enveloppe isolante autour de tuyaux ou de chaudières. Ces matériaux peuvent libérer des fibres « du seul fait de leur vieillissement » (ministère de la Transition écologique). C’est pourquoi ils sont examinés en premier. Notre guide sur le <a href="/flocage-calorifugeage-amiante">flocage et le calorifugeage amiantés</a> en détaille l’aspect et les suites.</p>
+
+  <h2>Quels matériaux figurent dans la liste B ?</h2>
+  <p>La liste B, article R1334-21, range les composants par catégorie (texte de l’annexe 13-9) :</p>
+  <ul>
+    <li><strong>parois verticales intérieures :</strong> murs, cloisons, poteaux, enduits projetés, revêtements durs ; voir <a href="/amiante-murs-platre-enduit">amiante dans les murs et enduits</a> ;</li>
+    <li><strong>planchers et plafonds :</strong> plafonds, poutres, planchers, dalles de sol ; voir <a href="/retrait-dalles-sol-amiante">dalles de sol en amiante</a> ;</li>
+    <li><strong>conduits, canalisations et équipements intérieurs :</strong> conduits de fluides, clapets et portes coupe-feu, joints, vide-ordures ; voir <a href="/tuyau-conduit-amiante">tuyau et conduit en amiante</a> ;</li>
+    <li><strong>éléments extérieurs :</strong> toitures, bardages et façades légères, plaques, ardoises et accessoires de couverture, conduits en amiante-ciment ; voir <a href="/reconnaitre-toiture-amiante">reconnaître une toiture en amiante</a>.</li>
+  </ul>
+  <p>Dans ces matériaux, l’amiante est lié à une matrice solide : le risque de dispersion des fibres intervient notamment à l’occasion de travaux (ministère de la Transition écologique). Une toiture en fibrociment saine appartient à cette liste, d’où la question « que faire d’un toit en amiante ? », traitée dans notre guide <a href="/toiture-amiante-que-faire">toiture en amiante : que faire ?</a></p>
+
+  <h2>Et la liste C, quand sert-elle ?</h2>
+  <p>La liste C, article R1334-22, couvre dix catégories de composants : toiture et étanchéité, façades, parois intérieures et enduits, plafonds et faux plafonds, revêtements de sol et de murs, conduits et canalisations, ascenseurs, équipements divers, installations industrielles et coffrages perdus (annexe 13-9). Elle sert avant une démolition. Le rapport doit alors identifier les matériaux amiantés « de manière exhaustive, après démontages et investigations destructives » (ARS Auvergne-Rhône-Alpes). Les étapes, de ce repérage au retrait, sont dans notre guide sur la <a href="/demolition-amiante">démolition et l’amiante</a>.</p>
+
+  <h2>Quelles listes mon bien doit-il faire repérer ?</h2>
+  <p>Cela dépend du type de bien et du moment. Les cas suivants valent pour un permis de construire antérieur au 1er juillet 1997 (ARS Auvergne-Rhône-Alpes).</p>
+  <div class="tableau">
+    <table>
+      <caption>Listes à repérer selon le bien, d’après la fiche de l’ARS Auvergne-Rhône-Alpes (mise à jour le 14 janvier 2026).</caption>
+      <thead><tr><th scope="col">Bien</th><th scope="col">Usage courant</th><th scope="col">Vente</th><th scope="col">Démolition</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Maison individuelle</th><td>Aucune obligation de base</td><td>Listes A et B</td><td>Liste C</td></tr>
+        <tr><th scope="row">Appartement (parties privatives)</th><td>Liste A</td><td>Listes A et B</td><td>Liste C</td></tr>
+        <tr><th scope="row">Parties communes d’un immeuble collectif</th><td>Listes A et B</td><td>Listes A et B</td><td>Liste C</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Les résultats sont réunis dans un dossier : le <a href="/dossier-technique-amiante">dossier technique amiante</a> pour les parties communes, le DAPP pour un appartement (ARS Auvergne-Rhône-Alpes). À la vente, un état sur la présence ou l’absence d’amiante est annexé à la promesse de vente ou à l’acte authentique : sans lui, aucune clause d’exonération de la garantie des vices cachés ne peut être stipulée (ministère de la Transition écologique). Pour la vente d’une maison, lisez <a href="/vendre-maison-toiture-amiante">vendre une maison avec un toit en amiante</a> ; pour un logement loué, <a href="/amiante-location">l’amiante en location</a>.</p>
+
+  <h2>Mon rapport signale un matériau de la liste A : que faire ?</h2>
+  <p>Le rapport propose une gestion selon l’état du matériau. Le diagnostiqueur attribue un score selon l’état du matériau : la suite n’est pas un libre choix du propriétaire (Santé.fr). Trois options existent, détaillées dans notre guide sur le <a href="/flocage-calorifugeage-amiante">flocage et le calorifugeage</a> (ARS Auvergne-Rhône-Alpes ; code de la santé publique, art. R1334-27 et R1334-29) :</p>
+  <ul>
+    <li><strong>une évaluation périodique de l’état de conservation,</strong> dans un délai maximal de trois ans ;</li>
+    <li><strong>une <a href="/mesure-empoussierement-amiante">mesure d’empoussièrement</a> dans l’air,</strong> dans un délai de trois mois ;</li>
+    <li><strong>des travaux de confinement ou de retrait,</strong> à achever dans un délai de 36 mois, avec des mesures conservatoires d’ici là.</li>
+  </ul>
+  <p>Le seuil est de 5 fibres par litre : en dessous, ou à ce niveau, une évaluation périodique suffit, à renouveler sous trois ans ; au-dessus, le propriétaire fait procéder à des travaux de confinement ou de retrait (art. R1334-28). Ces travaux relèvent d’un pro certifié sous-section 3 : voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>.</p>
+
+  <h2>Mon rapport signale un matériau de la liste B : que faire ?</h2>
+  <p>Le rapport précise la localisation du matériau, son état de conservation et les risques de dégradation, puis recommande l’une de ces suites (ARS Auvergne-Rhône-Alpes) :</p>
+  <ul>
+    <li>une évaluation périodique de l’état de dégradation ;</li>
+    <li>la remise en état des seuls éléments dégradés ;</li>
+    <li>une analyse de risque complémentaire, qui définit des mesures de protection ou de retrait à mettre en œuvre.</li>
+  </ul>
+  <p>Un matériau de la liste B en bon état n’impose donc pas de le retirer ; si le rapport conclut à une analyse de risque, des mesures de protection ou de retrait sont à définir puis à mettre en œuvre. Il faut en revanche le signaler à qui interviendra dessus et éviter de le percer, le poncer ou le casser (Santé.fr : ils libèrent des fibres lorsqu’ils sont sollicités). Si les travaux prévus doivent le toucher, la suite est un repérage avant travaux et, si besoin, un retrait par un pro certifié.</p>
+
+  <h2>Le repérage de mon immeuble a-t-il déjà dû être fait ?</h2>
+  <p>Oui, pour les immeubles concernés. Le repérage de la liste A devait être achevé au 31 décembre 1999 ; s’il ne l’a pas été, il doit être réalisé sans délai. Celui de la liste B devait l’être avant le 1er février 2021, éléments extérieurs compris (ministère de la Transition écologique). Ces échéances visent les immeubles, hors maisons individuelles et, pour la liste B, hors parties privatives des immeubles collectifs. Si vous achetez, louez ou gérez un bien, demandez le dossier technique amiante ou le dossier de l’appartement : ils doivent être tenus à la disposition des occupants et communiqués à toute personne qui organise ou réalise des travaux (ARS Auvergne-Rhône-Alpes).</p>
+
+  <h2>Après un chantier sur la liste A ou B, que faut-il contrôler ?</h2>
+  <p>Quand des travaux retirent ou confinent un matériau de la liste A, l’article R1334-29-3 demande un examen visuel et une mesure de l’air avant la réoccupation des locaux. Le niveau doit rester inférieur ou égal à 5 fibres par litre. Un examen visuel et une mesure de l’air sont aussi prévus pour un matériau de la liste B dans un bâtiment occupé ou fréquenté (art. R1334-29-3). Si le retrait n’est pas total, la liste A reste soumise à une évaluation périodique, dans un délai de trois ans ou après toute modification substantielle de l’ouvrage ou de son usage. Les rapports rejoignent ensuite le dossier : la fiche récapitulative est transmise aux occupants dans un délai d’un mois après sa mise à jour (ministère de la Transition écologique).</p>
+
+  <EncartDevis accroche="Votre rapport signale un matériau à retirer ou à confiner : faites chiffrer les travaux par l’un de nos pros certifiés sous-section 3." />
+
+  <h2>Le repérage des listes A et B suffit-il avant des travaux ?</h2>
+  <p>Non. Le repérage avant travaux est obligatoire avant tout type de travaux confiés à un pro sur un bâtiment construit avant le 1er janvier 1997, et le dossier technique amiante ne suffit pas à évaluer la présence d’amiante pour des travaux importants (ministère de la Transition écologique). Les deux dates se confondent facilement : 1er juillet 1997 pour le permis de construire des diagnostics de vente, 1er janvier 1997 pour la construction avant travaux. Le détail, avec les prix, est dans notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>.</p>
+
+  <h2>Qui fait quoi ?</h2>
+  <p>Le repérage des listes A, B et C est réalisé par un diagnostiqueur certifié (Santé.fr). Nos pros ne font pas les diagnostics : ils retirent ou encapsulent l’amiante une fois le rapport en main. Pour savoir à quoi s’attendre côté budget, consultez le <a href="/prix-desamiantage">prix du désamiantage au m²</a> ; pour faire le tour d’un logement, <a href="/amiante-maison">l’amiante dans une maison</a>.</p>
+</Guide>
