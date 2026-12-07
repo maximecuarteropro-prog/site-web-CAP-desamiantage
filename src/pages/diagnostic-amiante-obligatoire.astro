@@ -1,0 +1,110 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Requête principale « diagnostic amiante obligatoire » (320/mois, informationnelle), secondaire « obligation diagnostic
+// amiante » (110) : OpenSEO, 7 déc. 2026. Page carrefour : elle dit dans quel cas un diagnostic est dû et renvoie vers le
+// guide de chaque cas.
+// Relu le 7 déc. 2026 : service-public.fr (F742, vérifiée le 16 oct. 2026 ; F288, 13 oct. 2026 ; F33463, 20 févr. 2026),
+// ecologie.gouv.fr « Amiante dans le bâtiment » (15 oct. 2024), code du travail L4412-2, R4412-97 et L4754-1
+// (code.travail.gouv.fr). Légifrance et sante.gouv.fr refusent les lectures automatiques : non contournés.
+// DREETS Auvergne-Rhône-Alpes (particulier sans aucun pro) : reprise de /diagnostic-amiante-avant-travaux (11 nov. 2026) ;
+// le PDF n’a été relu qu’en partie à la critique.
+// Critique : tour 1 PUBLIER (7 déc. 2026), détails appliqués. Non traité : « nouvelle réglementation 2026 » (aucun
+// changement confirmé par une source officielle lue).
+// Points incertains :
+// - Particulier qui travaille seul : le ministère de la Transition écologique l’inclut, la DREETS Auvergne-Rhône-Alpes
+//   l’exclut. La page donne les deux (AGENTS.md, règle 12).
+// - Maison louée : F33463 demande de tenir le diagnostic amiante à disposition, alors que ecologie.gouv.fr n’impose aucun
+//   repérage à une maison hors vente et démolition. La page donne les deux.
+const sources = [
+  { titre: 'Service-public.fr, fiche F742 « Diagnostic immobilier : état d’amiante ou diagnostic amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F742', date: 'vérifiée le 16 octobre 2026' },
+  { titre: 'Service-public.fr, fiche F288 sur le repérage de l’amiante dans les immeubles', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F288', date: 'vérifiée le 13 octobre 2026' },
+  { titre: 'Service-public.fr, fiche F33463 « Quels sont les diagnostics immobiliers qu’un bailleur doit fournir au locataire ? »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33463', date: 'vérifiée le 20 février 2026' },
+  { titre: 'Ministère de la Transition écologique, « Amiante dans le bâtiment »', url: 'https://www.ecologie.gouv.fr/politiques-publiques/amiante-batiment', date: 'mis à jour le 15 octobre 2024' },
+  { titre: 'Code du travail, article L4412-2 (recherche d’amiante avant travaux)', url: 'https://code.travail.gouv.fr/code-du-travail/l4412-2', date: 'version en vigueur depuis le 10 août 2016' },
+  { titre: 'Code du travail, article R4412-97 (champ du repérage avant travaux)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-97', date: 'version en vigueur depuis le 31 mars 2019' },
+  { titre: 'Code du travail, article L4754-1 (amende administrative)', url: 'https://code.travail.gouv.fr/code-du-travail/l4754-1', date: 'consulté le 7 décembre 2026' },
+  { titre: 'DREETS Auvergne-Rhône-Alpes, « Foire aux questions sur le repérage avant travaux »', url: 'https://auvergne-rhone-alpes.dreets.gouv.fr/sites/dreets-auv-ra/files/files-spip/pdf/faq_conference_rat_-_05.11.2020.pdf', date: 'mise à jour au 5 novembre 2020' },
+]
+
+const faq = [
+  { question: 'Le diagnostic amiante est-il obligatoire après 1997 ?', reponse: 'Pour la vente, la location d’un appartement et la démolition, les obligations du code de la santé publique visent les permis de construire délivrés avant le 1er juillet 1997. Avec un permis délivré à partir de cette date, elles ne s’appliquent pas. Avant des travaux, la loi demande une recherche d’amiante dès que l’opération risque d’y exposer des travailleurs, en particulier dans un bâtiment construit avant le 1er janvier 1997 (code du travail, art. R4412-97).' },
+  { question: 'Qui paie le diagnostic amiante ?', reponse: 'À la vente, le vendeur (service-public.fr, fiche F742). Pour les parties communes, c’est au propriétaire de l’immeuble ou au syndicat des copropriétaires de le faire réaliser ; pour un appartement, à son propriétaire (fiche F288). Avant des travaux, la recherche revient à celui qui les commande, au maître d’ouvrage ou au propriétaire (code du travail, art. L4412-2). Le prix du diagnostic de vente n’est pas réglementé.' },
+  { question: 'Qui a le droit de faire un diagnostic amiante ?', reponse: 'Un diagnostiqueur certifié. Un annuaire officiel permet de le trouver et de vérifier ses certificats (service-public.fr, fiches F742 et F288). Nos pros retirent l’amiante : ils ne réalisent pas les diagnostics.' },
+  { question: 'Si le diagnostic trouve de l’amiante, suis-je obligé de le retirer ?', reponse: 'Pas dans tous les cas. La vente reste possible sans retrait (service-public.fr, fiche F742). Les suites dépendent du matériau et de son état : surveillance, action corrective ou travaux. Pour les flocages, calorifugeages et faux plafonds les plus dégradés, le retrait ou le confinement est obligatoire (fiche F288). Avant une démolition, l’amiante est retiré, sauf impossibilité technique (ministère de la Transition écologique).' },
+]
+---
+<Guide
+  titre="Diagnostic amiante obligatoire : dans quels cas ?"
+  description="Diagnostic amiante obligatoire à la vente, en appartement loué, avant travaux ou démolition : les bâtiments d’avant 1997 concernés et qui doit le payer."
+  chemin="/diagnostic-amiante-obligatoire"
+  rubrique="Comprendre le diagnostic"
+  h1="Diagnostic amiante : dans quels cas est-il obligatoire ?"
+  chapo="Il est obligatoire pour vendre un logement dont le permis de construire date d’avant le 1er juillet 1997, pour un appartement ou les parties communes d’un immeuble de cette époque (même sans vente), et avant une démolition. Il l’est aussi avant des travaux qui risquent d’exposer des travailleurs à l’amiante, en particulier dans un bâtiment construit avant le 1er janvier 1997. Une maison individuelle que vous habitez sans la vendre, la démolir ni y faire de travaux n’a pas à être diagnostiquée."
+  publie="2026-12-07"
+  misAJour="2026-12-07"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Suis-je obligé de faire un diagnostic amiante ?</h2>
+  <p>Trois questions suffisent : de quand date le permis de construire, s’agit-il d’une maison, d’un appartement ou d’un immeuble, et qu’allez-vous en faire ? Le mot « diagnostic amiante » recouvre en réalité plusieurs repérages, qui ne regardent pas les mêmes matériaux.</p>
+  <div class="tableau">
+    <table>
+      <caption>Les cas d’obligation, d’après service-public.fr (fiches F742 et F288), le ministère de la Transition écologique et le code du travail (art. L4412-2 et R4412-97).</caption>
+      <thead><tr><th scope="col">Votre situation</th><th scope="col">Bâtiments visés</th><th scope="col">Document</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vente d’un logement</th><td>Permis de construire avant le 1er juillet 1997</td><td>État amiante, remis à l’acheteur</td></tr>
+        <tr><th scope="row">Appartement, loué ou non</th><td>Immeuble collectif, permis avant le 1er juillet 1997</td><td>Dossier amiante des parties privatives (DAPP)</td></tr>
+        <tr><th scope="row">Parties communes, bureaux, commerces</th><td>Permis avant le 1er juillet 1997</td><td>Dossier technique amiante (DTA)</td></tr>
+        <tr><th scope="row">Travaux</th><td>En particulier les constructions d’avant le 1er janvier 1997</td><td>Repérage amiante avant travaux</td></tr>
+        <tr><th scope="row">Démolition</th><td>Permis avant le 1er juillet 1997, maisons comprises</td><td>Repérage de la liste C, plus le repérage avant travaux</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Les deux dates se confondent facilement. Le <strong>1er juillet 1997</strong> porte sur la délivrance du permis de construire, pour la vente, les dossiers d’immeuble et la démolition. Le <strong>1er janvier 1997</strong> porte sur la construction, pour les travaux. Pour comprendre d’où viennent ces repères, voyez la <a href="/date-interdiction-amiante">date d’interdiction de l’amiante</a>.</p>
+
+  <h2>Je vends : le diagnostic amiante est-il obligatoire ?</h2>
+  <p>Oui, si le permis de construire a été délivré avant le 1er juillet 1997. L’état qui mentionne la présence ou l’absence d’amiante est remis à l’acheteur avec le dossier de diagnostic technique, à la signature de la promesse de vente ou, sans promesse, à celle de l’acte notarié (service-public.fr, fiche F742). Son coût est à la charge du vendeur.</p>
+  <ul>
+    <li><strong>Maison individuelle :</strong> le diagnostiqueur examine les matériaux des listes A et B visibles et accessibles (fiche F742).</li>
+    <li><strong>Appartement en copropriété :</strong> à l’état des parties privatives s’ajoute la fiche récapitulative du dossier technique amiante des parties communes, à demander au syndic (ministère de la Transition écologique).</li>
+  </ul>
+  <p>Sans cet état à la signature de l’acte, vous ne pouvez pas vous exonérer de la garantie des vices cachés liés à l’amiante (ministère de la Transition écologique). La présence d’amiante, elle, n’empêche pas de vendre : notre guide pour <a href="/vendre-maison-toiture-amiante">vendre une maison avec un toit en amiante</a> détaille les options. Si vous avez déjà un rapport, vérifiez la <a href="/validite-diagnostic-amiante">durée de validité du diagnostic amiante</a>.</p>
+
+  <h2>Je loue : faut-il un diagnostic amiante ?</h2>
+  <p>Pour un appartement dans un immeuble collectif dont le permis date d’avant le 1er juillet 1997, oui. Le propriétaire constitue le dossier amiante des parties privatives, qu’il loue le logement ou qu’il l’habite (ministère de la Transition écologique). Ce dossier porte sur la liste A : flocages, calorifugeages et faux plafonds (service-public.fr, fiche F288). Il n’est pas annexé au bail : le bailleur le tient à la disposition du locataire, sur demande (fiche F33463).</p>
+  <p>Pour une maison individuelle louée, les sources ne disent pas tout à fait la même chose. Le ministère de la Transition écologique n’impose pas de repérage à une maison en dehors de la vente et de la démolition. La fiche F33463 demande pourtant, pour une maison aussi, de tenir le diagnostic amiante à la disposition du locataire. Demandez au bailleur ce qu’il détient. Les droits de chacun sont dans notre guide sur <a href="/amiante-location">l’amiante en location</a>.</p>
+
+  <h2>Copropriété, bureaux, commerces : qui doit avoir un dossier ?</h2>
+  <p>Hors maisons individuelles et parties privatives des logements, le propriétaire d’un immeuble dont le permis date d’avant le 1er juillet 1997 constitue et met à jour un dossier technique amiante, sans attendre une vente (ministère de la Transition écologique). En copropriété, cela revient au syndicat des copropriétaires, représenté par le syndic (service-public.fr, fiche F288).</p>
+  <p>Ce dossier réunit les repérages des listes A et B. La liste B comprend notamment les cloisons, les planchers, les conduits et les bardages. Le repérage de la liste A devait être achevé au 31 décembre 1999, celui de la liste B avant le 1er février 2021 : s’il manque, c’est un retard, pas une dispense (ministère de la Transition écologique). Voyez ce que doit contenir le <a href="/dossier-technique-amiante">dossier technique amiante</a> et quels matériaux figurent dans les <a href="/liste-a-b-c-amiante">listes A, B et C</a>.</p>
+
+  <h2>Je fais des travaux : le diagnostic est-il obligatoire ?</h2>
+  <p>Oui dès qu’ils risquent d’exposer des travailleurs à l’amiante. Le donneur d’ordre, le maître d’ouvrage ou le propriétaire fait alors rechercher l’amiante avant l’opération, et joint le résultat aux documents remis aux pros consultés (code du travail, art. L4412-2). Le risque peut notamment venir d’une construction antérieure à l’interdiction, au 1er janvier 1997 (art. R4412-97). Un particulier qui fait appel à un pro est concerné.</p>
+  <p>Et si vous faites tout vous-même ? Le ministère de la Transition écologique écrit que le repérage est obligatoire avant tout type de travaux réalisé par un particulier ou par un professionnel mandaté. La DREETS Auvergne-Rhône-Alpes considère au contraire que le particulier qui intervient seul dans sa maison, sans aucun pro à aucun moment, n’y est pas soumis. En cas de doute, faites réaliser le repérage : vous saurez ce que vous allez percer ou déposer.</p>
+  <p>Le diagnostic fait pour la vente ne remplace pas ce repérage, et le dossier technique amiante ne suffit pas pour des travaux importants (ministère de la Transition écologique). Un repérage avant travaux déjà fait dans les règles peut en revanche resservir sur le même périmètre, sauf fait nouveau ou nouvelle réglementation (art. R4412-97). Les exemptions, le rapport et les prix sont dans notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>.</p>
+
+  <EncartDevis accroche="Le repérage a trouvé de l’amiante à retirer avant vos travaux : faites chiffrer le chantier par l’un de nos pros certifiés sous-section 3." />
+
+  <h2>Je démolis : quel diagnostic faut-il ?</h2>
+  <p>Avant de démolir un bâtiment dont le permis de construire date d’avant le 1er juillet 1997, maison individuelle comprise, le propriétaire fait réaliser un repérage des matériaux de la liste C (ministère de la Transition écologique). Il peut passer par des sondages destructifs. Le repérage avant travaux du code du travail s’applique aussi. L’ordre des étapes, jusqu’au retrait, est dans notre guide <a href="/demolition-amiante">démolition et amiante</a>.</p>
+
+  <h2>Dans quels cas n’est-il pas obligatoire ?</h2>
+  <ul>
+    <li><strong>Vous vendez un logement dont le permis a été délivré à partir du 1er juillet 1997 :</strong> l’état amiante n’est pas demandé.</li>
+    <li><strong>Vous habitez votre maison individuelle sans projet :</strong> ni vente, ni démolition, ni travaux, aucun repérage n’est à prévoir.</li>
+    <li><strong>Vous avez déjà le bon document :</strong> un état de vente encore valable, ou un repérage avant travaux qui couvre la zone concernée.</li>
+  </ul>
+  <p>L’absence d’obligation ne prouve pas l’absence d’amiante. Si un matériau vous intrigue, ne le percez pas et ne le cassez pas : notre tour d’horizon de <a href="/amiante-maison">l’amiante dans une maison</a> indique où il se cache, et une <a href="/analyse-amiante">analyse en laboratoire</a> permet de trancher.</p>
+
+  <h2>Que risque-t-on sans diagnostic, ou avec un diagnostiqueur non certifié ?</h2>
+  <ul>
+    <li><strong>À la vente :</strong> pas d’exonération de la garantie des vices cachés, et l’acheteur peut demander des dommages et intérêts. Recourir à un diagnostiqueur non certifié expose à une amende de 1 500 €, 3 000 € en cas de récidive (service-public.fr, fiche F742).</li>
+    <li><strong>Pour un immeuble sans vérification :</strong> le propriétaire ou le syndicat des copropriétaires encourt une amende pouvant atteindre 1 500 €, et jusqu’à 3 000 € en cas de récidive (fiche F288).</li>
+    <li><strong>Avant des travaux :</strong> le donneur d’ordre, le maître d’ouvrage ou le propriétaire qui ne fait pas la recherche d’amiante encourt une amende administrative de 9 000 € au plus (code du travail, art. L4754-1).</li>
+  </ul>
+
+  <h2>Que faire une fois le rapport en main ?</h2>
+  <p>Lisez la conclusion, la localisation des matériaux et les parties non visitées. Selon son état, un matériau amianté peut rester en place sous évaluation périodique (service-public.fr, fiches F742 et F288). S’il faut le retirer ou le confiner, le chantier revient à un pro certifié : voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>. Pour le budget, consultez nos repères sur le <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+</Guide>
