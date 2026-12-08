@@ -1,0 +1,135 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Requête principale « amiante lié » (70/mois, informationnelle, OpenSEO, revérifiée le 8 déc. 2026), groupe de 120 avec
+// « amiante friable » (40) et « amiante non friable » (10). Page 1 mobile du 8 déc. 2026 : SBA 63, DREAL Grand Est,
+// Genovexpert, Cyclad, INRS, Futura, ADEME, collectivités.
+// Relu le 8 déc. 2026 : INRS ED 6091 (2e éd., déc. 2012 : définition du friable), INRS ED 6028 (4e éd., mars 2019 :
+// déchets libres et liés, tableau 1), INRS « historique » (6 oct. 2022), page INRS sur les déchets du BTP (17 oct. 2022),
+// brochure « Bricolage dans votre logement » (mars 2016), articles R4412-98 et R4412-129 sur code.travail.gouv.fr.
+// Arrêté du 15 février 2016 : article 1 lu sur AIDA (Ineris). Arrêté du 21 décembre 2012 et règles des listes A et B :
+// repris des guides publiés ; le point 4 de l’annexe I de l’arrêté de 2012
+// a été relu sur Légifrance par la critique le 8 déc. 2026.
+// Détail de la critique écarté en partie : « autant de poussière » est gardé, la page INRS « historique » le dit.
+// Points incertains :
+// - les listes de matériaux friables du guide ED 6091 datent d’avant l’abandon de la distinction par le code du travail :
+//   la page les donne comme repère de vocabulaire, pas comme règle en vigueur ;
+// - ED 6091 classe les enduits selon leur densité, ED 6028 range « enduits, mortiers et plâtres » en déchets libres et la
+//   paroi de plâtre dense en déchets liés : la page ne tranche pas pour les enduits et renvoie à leur guide ;
+// - le guide du ministère de la Santé pour les particuliers (copie ARS) n’a pas pu être rouvert (page introuvable).
+const sources = [
+  { titre: 'INRS, « Travaux de retrait ou d’encapsulage de matériaux contenant de l’amiante : guide de prévention » (ED 6091), définition du matériau friable', url: 'https://inrs.fr/dam/jcr:28c209f9-e23a-4cc6-af65-187be36fabe0/ed6091.pdf', date: '2e édition, décembre 2012' },
+  { titre: 'INRS, « Exposition à l’amiante lors du traitement des déchets » (ED 6028)', url: 'https://inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-6028.pdf', date: '4e édition, mars 2019' },
+  { titre: 'INRS, « Déchets amiantés issus du BTP »', url: 'https://www.inrs.fr/metiers/environnement/filieres-dechets/dechet-amiante.html', date: 'mis à jour le 17 octobre 2022' },
+  { titre: 'INRS, dossier « Amiante », historique de la problématique', url: 'https://www.inrs.fr/risques/amiante/historique-problematique-amiante.html', date: 'mis à jour le 6 octobre 2022' },
+  { titre: 'Code du travail, article R4412-98 (niveaux d’empoussièrement)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-98', date: 'page mise à jour le 2 juillet 2015' },
+  { titre: 'Code du travail, article R4412-129 (recours à une entreprise certifiée)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-129', date: 'page mise à jour le 1er juillet 2013' },
+  { titre: 'Ministères de la Transition écologique et de la Cohésion des territoires, brochure « Bricolage dans votre logement : attention à l’amiante ! »', url: 'https://www.notre-environnement.gouv.fr/IMG/pdf/dgaln_plaque8f26.pdf', date: 'mars 2016' },
+  { titre: 'Arrêté du 21 décembre 2012 relatif aux recommandations générales de sécurité du dossier technique amiante, annexe I, point 4 (déchèteries)', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000043239620', date: 'version en vigueur depuis le 1er avril 2021' },
+  { titre: 'Arrêté du 15 février 2016 relatif aux installations de stockage de déchets non dangereux (texte publié par l’Ineris)', url: 'https://aida.ineris.fr/reglementation/arrete-150216-relatif-installations-stockage-dechets-non-dangereux', date: 'modifié par l’arrêté du 7 août 2023' },
+  { titre: 'Code de la santé publique, annexe 13-9 (listes A, B et C), texte publié par la préfecture d’Île-de-France', url: 'https://www.prefectures-regions.gouv.fr/ile-de-france/content/download/12496/85985/file/listes%20A%20B%20et%20C.pdf', date: 'non datée, consultée le 4 décembre 2026' },
+]
+
+const faq = [
+  { question: 'Qu’est-ce que l’amiante libre ?', reponse: 'C’est le terme employé pour les déchets. L’INRS y range les matériaux dont les fibres se dispersent aisément sous l’effet de chocs ou de vibrations, comme les flocages et les calorifugeages, mais aussi les protections jetables, les filtres, les poussières et les débris d’un chantier de retrait (ED 6028, 2019).' },
+  { question: 'Le fibrociment est-il de l’amiante lié ?', reponse: 'Oui, quand il contient de l’amiante : les fibres sont prises dans du ciment. Il cesse d’être traité comme tel quand il est réduit en fins débris, et l’INRS compte comme friable une plaque fortement dégradée ou sinistrée avant travaux (ED 6091 et ED 6028).' },
+  { question: 'Les dalles de sol en vinyle-amiante sont-elles friables ?', reponse: 'Elles ne figurent pas dans la liste des matériaux friables de l’INRS. Leur amiante est lié, mais pas à un matériau inerte : comme déchet, elles ne suivent donc pas les mêmes règles que le fibrociment (ED 6028). La règle nationale ne les admet pas en déchèterie, même si quelques collectivités les collectent.' },
+  { question: 'La distinction friable ou non friable existe-t-elle encore ?', reponse: 'Plus dans les règles de travail : les deux notions ont été supprimées en 2012, au profit d’un classement selon la poussière émise par la méthode employée (INRS). On les rencontre encore dans des guides techniques et des guides de prix.' },
+]
+---
+<Guide
+  titre="Amiante lié ou friable : différence, travaux, déchets"
+  description="Amiante lié ou friable ? Fibrociment, flocage, dalles : comment les distinguer et ce qui change depuis 2012 pour les travaux et la déchèterie. Sources INRS."
+  chemin="/amiante-lie-friable"
+  rubrique="Matériaux"
+  h1="Amiante lié ou friable : quelle différence pour vos travaux et vos déchets ?"
+  chapo="L’amiante lié est pris dans un matériau qui tient, comme le fibrociment ; l’amiante friable peut lâcher des fibres sous l’effet d’un choc, d’une vibration ou d’un courant d’air, comme un flocage, et un matériau lié très abîmé peut le devenir. Pour les travaux, cela ne change pas l’exigence de certification : faire retirer l’un ou l’autre demande un pro certifié. Pour les déchets, cela change beaucoup : la déchèterie ne peut recevoir que l’amiante lié à un matériau de construction inerte et resté intact."
+  publie="2026-12-08"
+  misAJour="2026-12-08"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Quelle différence entre amiante lié et amiante friable ?</h2>
+  <p>La différence tient à la façon dont les fibres sont retenues. Dans un matériau dit lié, elles sont prises dans un liant : du ciment, une résine, un bitume. Dans un matériau friable, elles se détachent facilement.</p>
+  <p>L’INRS, l’institut de prévention des risques au travail, définit le friable en deux cas (guide ED 6091, 2012) :</p>
+  <ul>
+    <li>un matériau qui, <strong>par sa nature</strong>, peut émettre des fibres sous l’effet de chocs, de vibrations ou de mouvements d’air ;</li>
+    <li>un matériau qui n’en émet pas par nature, mais dont <strong>la cohésion n’est plus assurée</strong> avant les travaux, et qui peut alors en émettre dans les mêmes conditions.</li>
+  </ul>
+  <p>Vous croiserez quatre mots. « Friable » et « non friable » viennent des travaux. « Libre » et « lié » viennent du traitement des déchets. Ils se recoupent, sans être des synonymes parfaits : une poussière tombée d’une plaque de fibrociment est un déchet libre, alors que la plaque entière est un déchet lié.</p>
+
+  <h2>Quels matériaux sont friables, lesquels sont liés ?</h2>
+  <div class="tableau">
+    <table>
+      <caption>Exemples tirés des guides INRS ED 6091 (2012) et ED 6028 (2019) et de la brochure des ministères « Bricolage dans votre logement » (2016). Liste non complète.</caption>
+      <thead><tr><th scope="col">Matériau</th><th scope="col">Famille</th><th scope="col">Où on le rencontre</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Flocage (isolant projeté)</th><td>Friable</td><td>Plafonds, parois, conduits, souvent en sous-sol et dans les garages</td></tr>
+        <tr><th scope="row">Calorifugeage (enveloppe des tuyaux)</th><td>Friable</td><td>Tuyauteries de chauffage et d’eau chaude</td></tr>
+        <tr><th scope="row">Cartons, tresses, bourrelets, textiles, bourre en vrac, feutres, filtres</th><td>Friable</td><td>Isolation, étanchéité, équipements</td></tr>
+        <tr><th scope="row">Plaques et ardoises en amiante-ciment (fibrociment)</th><td>Lié à un matériau inerte, tant qu’elles sont intactes</td><td>Toitures, bardages, panneaux</td></tr>
+        <tr><th scope="row">Tuyaux et conduits en amiante-ciment</th><td>Lié à un matériau inerte, tant qu’ils sont intacts</td><td>Eaux pluviales et usées, ventilation</td></tr>
+        <tr><th scope="row">Dalles vinyle-amiante</th><td>Lié, mais pas à un matériau inerte</td><td>Sols des logements et des parties communes</td></tr>
+        <tr><th scope="row">Produits bitumineux d’étanchéité</th><td>Lié, mais pas à un matériau inerte</td><td>Étanchéité, notamment en toiture</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Trois cas demandent de la prudence. Un panneau rigide qui enferme un matériau friable est lui aussi considéré comme friable quand sa face sans amiante est abîmée. L’INRS classe aussi comme friables les plaques de faux plafond revêtues sur une seule face. Pour les enduits, la densité et l’état comptent : voyez notre guide sur l’<a href="/amiante-murs-platre-enduit">amiante dans les murs et les enduits</a>.</p>
+  <p>Ce tableau ne dit pas si votre matériau contient de l’amiante. Une plaque ou une dalle avec et sans amiante peuvent se ressembler : pour trancher, il faut une <a href="/analyse-amiante">analyse amiante en laboratoire</a>.</p>
+
+  <h2>Un matériau lié peut-il devenir friable ?</h2>
+  <p>Oui, et c’est le point à retenir. L’étiquette « lié » décrit un matériau en état de tenir ses fibres, pas une garantie acquise pour toujours. Le guide ED 6091 range par exemple parmi les friables :</p>
+  <ul>
+    <li>les matériaux en amiante-ciment <strong>fortement dégradés ou sinistrés</strong> avant les travaux, par un incendie ou une explosion notamment ;</li>
+    <li>les enduits plâtreux denses dégradés avant les travaux.</li>
+  </ul>
+  <p>Côté déchets, la règle va dans le même sens : un matériau lié réduit en fins débris peut devenir un déchet d’amiante libre, et les poussières et débris ne comptent plus comme de l’amiante lié à un matériau inerte (INRS, ED 6028). Une plaque cassée en dix morceaux ne se gère donc pas comme une plaque déposée entière.</p>
+
+  <h2>L’amiante lié est-il sans risque ?</h2>
+  <p>Non. Un matériau non friable peut libérer beaucoup de fibres lors de sa dépose, selon sa vétusté, son état ou la technique employée, et demander alors des protections aussi fortes que pour un friable (INRS, ED 6091). La brochure des ministères cite l’usure anormale et les gestes qui dégradent le matériau : percer, poncer, découper, frotter.</p>
+  <p>En pratique, un fibrociment en bon état que personne ne touche et un fibrociment qu’on s’apprête à découper ne posent pas la même question. Les mêmes ministères précisent que l’intervention d’un particulier sur un matériau amianté doit rester exceptionnelle et limitée, et que toute intervention directe est fortement déconseillée, notamment sur les flocages et les calorifugeages.</p>
+  <p>Pour une toiture ou un appentis, notre guide des <a href="/plaque-fibrociment-amiante">plaques en fibrociment amianté</a> détaille les choix possibles : garder, démonter, évacuer. Pour des tuyaux isolés ou un plafond floqué, voyez le guide du <a href="/flocage-calorifugeage-amiante">flocage et du calorifugeage amiante</a>.</p>
+
+  <EncartDevis accroche="Un matériau amianté cassé, usé ou à déposer ? L’un de nos pros certifiés vient le voir avant de chiffrer le retrait." />
+
+  <h2>Qu’est-ce que ça change pour les travaux ?</h2>
+  <p>Moins qu’on ne le croit. Jusqu’en 2012, les règles de travail séparaient l’amiante friable et l’amiante non friable. Les deux notions ont été supprimées cette année-là (INRS, historique). Des mesures avaient montré que des travaux sur des matériaux non friables pouvaient émettre autant de poussière que des travaux sur des friables (même source).</p>
+  <p>Depuis, le pro évalue la poussière émise par chacune de ses méthodes de travail et la classe sur trois niveaux (code du travail, art. R4412-98) :</p>
+  <ul>
+    <li><strong>niveau 1 :</strong> moins de 100 fibres par litre d’air ;</li>
+    <li><strong>niveau 2 :</strong> de 100 à moins de 6 000 fibres par litre ;</li>
+    <li><strong>niveau 3 :</strong> de 6 000 à moins de 25 000 fibres par litre.</li>
+  </ul>
+  <p>Ces niveaux guident les protections du chantier. Le même matériau peut changer de niveau selon qu’on le dévisse ou qu’on le casse : c’est la méthode qui compte, plus seulement la famille.</p>
+  <p>Pour retirer ou encapsuler de l’amiante, le donneur d’ordre, donc vous si vous commandez les travaux, fait appel à un pro certifié (art. R4412-129), pour du fibrociment comme pour un flocage. C’est la <a href="/certification-sous-section-3">certification sous-section 3</a>, et tous nos pros l’ont. D’autres interventions, comme certaines réparations, relèvent d’un autre régime : la <a href="/sous-section-4-amiante">sous-section 4</a>.</p>
+  <p>La famille du matériau pèse en revanche sur le devis, parce que les protections et les déchets diffèrent. Nos repères sont sur la page du <a href="/prix-desamiantage">prix du désamiantage</a>. Seul un devis après visite donne le prix de votre chantier.</p>
+
+  <h2>Et pour le diagnostic : parle-t-on aussi de friable ?</h2>
+  <p>Pas dans le repérage. Le code de la santé publique ne trie pas les matériaux en liés et friables, mais en <a href="/liste-a-b-c-amiante">listes A, B et C</a> (annexe 13-9). La liste A réunit les flocages, les calorifugeages et les faux plafonds ; les plaques de toiture et les conduits en fibrociment, par exemple, sont dans la liste B.</p>
+  <p>Si votre rapport de repérage mentionne une liste et un état de conservation, ce sont eux qui disent quoi faire ensuite. Ne déduisez pas une obligation du seul mot « friable ». Avant des travaux, un <a href="/diagnostic-amiante-avant-travaux">repérage amiante avant travaux</a> peut aussi être exigé, quelle que soit la famille du matériau.</p>
+
+  <h2>Qu’est-ce que ça change pour les déchets ?</h2>
+  <p>Tous les déchets d’amiante sont des déchets dangereux, même quand l’amiante est lié à un matériau inerte (INRS, ED 6028). La famille change ensuite l’endroit où ils peuvent aller et la façon de les emballer.</p>
+  <div class="tableau">
+    <table>
+      <caption>D’après le guide INRS ED 6028 (2019), l’arrêté du 21 décembre 2012 (annexe I) et l’arrêté du 15 février 2016, et la page INRS sur les déchets du BTP (2022).</caption>
+      <thead><tr><th scope="col">Déchet</th><th scope="col">Déchèterie</th><th scope="col">Élimination</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Amiante lié à un matériau de construction inerte, resté intact</th><td>Possible, si le site l’accepte</td><td>Casier dédié d’une installation de déchets non dangereux autorisée, installation de déchets dangereux ou vitrification</td></tr>
+        <tr><th scope="row">Matériaux de construction friables, comme un flocage</th><td>Non</td><td>Installation autorisée, choisie par le pro selon le déchet</td></tr>
+        <tr><th scope="row">Protections jetables, films, filtres de chantier</th><td>Non</td><td>Installation de déchets dangereux ou vitrification</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Le particulier qui apporte du fibrociment intact en déchèterie n’a pas de bordereau de suivi à produire, mais il respecte les conditions d’emballage du site (ED 6028). Toutes les déchèteries ne prennent pas l’amiante : appelez avant de vous déplacer. Notre page sur la <a href="/dechetterie-amiante">déchèterie et l’amiante</a> explique comment trouver un site et préparer le dépôt.</p>
+  <p>Quand un pro retire le matériau, c’est lui qui conditionne les déchets et organise leur élimination.</p>
+
+  <h2>Comment savoir quoi faire chez vous ?</h2>
+  <ol>
+    <li><strong>Cherchez les documents.</strong> Le diagnostic remis à l’achat peut déjà signaler le matériau et son état (pour un logement acheté après le 1er septembre 2002, selon la brochure des ministères).</li>
+    <li><strong>En cas de doute, faites analyser</strong> avant de percer, casser ou jeter.</li>
+    <li><strong>Regardez l’état.</strong> Fissures, morceaux au sol, effritement, trace d’incendie : ne manipulez pas, et ne balayez pas les débris. N’utilisez pas non plus votre aspirateur, qui ne retient pas les fibres.</li>
+    <li><strong>Faites chiffrer le retrait</strong> par un pro certifié si le matériau est friable, abîmé, ou s’il doit être déposé.</li>
+  </ol>
+</Guide>

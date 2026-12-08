@@ -133,3 +133,5 @@ une ligne dès qu'une même catégorie de défaut revient sur deux guides.
   dans 4 guides (elle est signée Transition écologique et Cohésion des territoires). Lis la couverture et la dernière page avant de
   nommer l’auteur d’un document.
 - **Chapo qui ne répond pas à toute la promesse du titre** : prix et délai annoncés par le titre mais absents du chapo (analyse), option « recouvrir » du H1 absente du chapo (bardage), peinture absente (nettoyage). Chaque mot du H1 et du titre doit trouver sa réponse dans le chapo.
+- **Espaces insécables oubliées hors du corps** : description (bardage, plan de retrait), titres de sources (« amiante : guide », amiante lié). Contrôle aussi `description`, `sources` et les légendes.
+- **Retouche incomplète d’un ancien guide** : date de mise à jour non reportée (plaques en fibrociment), légende de tableau restée à l’ancienne date (déchèterie). Relis légende, date de relevé, sources et `misAJour` du guide retouché.

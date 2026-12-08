@@ -23,8 +23,9 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 21 | `/amiante-lie-friable` | amiante lié (70, informationnelle), vérifiée le 4 déc. 2026 | amiante friable (40), amiante non friable (10) | Mon amiante est-il lié ou friable, et qu’est-ce que ça change pour les travaux et les déchets ? (page 1 mobile du 4 déc. 2026 : guide SBA 63, DREAL Grand Est, INRS, Cyclad, Genovexpert, Futura ; à distinguer de `/dechetterie-amiante`, `/liste-a-b-c-amiante` et `/flocage-calorifugeage-amiante`) | à faire |
 | 22 | `/bsda-amiante` | bsda amiante (170, informationnelle), vérifiée le 4 déc. 2026 | trackdéchets amiante (10) | Qu’est-ce que le BSDA, qui le crée et le signe, et que dois-je recevoir une fois mon amiante évacué ? (page 1 mobile du 4 déc. 2026 : FAQ Trackdéchets, OPPBTP, service-public, DREAL Hauts-de-France ; à distinguer de `/dechetterie-amiante`, vers laquelle renvoyer pour les filières) | à faire |
+| 23 | `/evaluation-periodique-amiante` | évaluation périodique amiante (90, informationnelle), vérifiée le 8 déc. 2026 |  | Qu’est-ce que l’évaluation périodique, qui doit la faire faire, à quelle fréquence, et que se passe-t-il si le matériau s’est dégradé ? (page 1 mobile du 8 déc. 2026 : diagnostiqueurs, Légifrance, Foncia ; à distinguer de `/liste-a-b-c-amiante`, `/flocage-calorifugeage-amiante` et `/dossier-technique-amiante`) | à faire |
+| 24 | `/shingle-amiante` | shingle amiante (50, informationnelle), vérifiée le 8 déc. 2026 |  | Mon toit en shingle (bardeaux bitumés) contient-il de l’amiante, et que faire avant de le retirer ? (page 1 mobile du 8 déc. 2026 : prevention-amiante.fr, forums, PréventionBTP, guides de prix ; à distinguer de `/reconnaitre-toiture-amiante`) | à faire |
 
 ## Publiés
 
@@ -62,6 +63,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/validite-diagnostic-amiante` | durée validité diagnostic amiante (480, informationnelle), groupe avec validité diagnostic amiante (1 600), revérifiés le 4 déc. 2026 | 4 déc. 2026 (PUBLIER au tour 1) |
 | `/diagnostic-amiante-obligatoire` | diagnostic amiante obligatoire (320, informationnelle), groupe de 430 avec obligation diagnostic amiante (110), revérifiés le 7 déc. 2026 | 7 déc. 2026 (PUBLIER au tour 1) |
 | `/mastic-fenetre-amiante` | mastic amiante (50, informationnelle), revérifié le 8 déc. 2026 | 8 déc. 2026 (PUBLIER au tour 1) |
+| `/amiante-lie-friable` | amiante lié (70, informationnelle), groupe de 120 avec amiante friable (40) et amiante non friable (10), revérifiés le 8 déc. 2026 | 8 déc. 2026 (PUBLIER au tour 1) |
 
 ## Écartés
 
@@ -88,4 +90,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | enrobé amiante (140), porte coupe feu amiante (110) | Intention transactionnelle (OpenSEO, 2 déc. 2026) et chantiers de pros ou de collectivités, pas de particuliers ; page 1 non lue (budget) |
 | toit garage amiante (20), seuil amiante (10), quand faire un diagnostic amiante (10), repérage amiante (70, déjà couvert par `/diagnostic-amiante-avant-travaux`) | Vérifiés le 2 déc. 2026 : sous le seuil, ou doublon |
 | ragréage amiante (70), lino amiante (140), moquette amiante (210), amiante plafond (390), enduit amiante (110) | Vérifiés le 4 déc. 2026 : intention transactionnelle (OpenSEO), sauf ragréage dont la page 1 mobile mêle forums et fabricants ; sols, plafonds et enduits sont déjà couverts par les guides existants |
+| vermiculite amiante (90) | Page 1 mobile du 8 déc. 2026 : surtout des sources canadiennes et suisses, forums ; sources françaises insuffisantes |
+| devis désamiantage (110), diagnostic amiante vente (90), laine de verre amiante (170) | Vérifiés le 8 déc. 2026 : doublon de `/prix-desamiantage`, doublon de `/vendre-maison-toiture-amiante` et `/diagnostic-amiante-obligatoire`, intention transactionnelle |
 | désamiantage soi-même | Attire des personnes qui veulent justement ne pas faire appel à un pro |

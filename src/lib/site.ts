@@ -31,6 +31,7 @@ export const PAGES_GUIDE = [
   { chemin: '/demolition-amiante', titreCourt: 'Démolition et amiante' },
   { chemin: '/certification-sous-section-3', titreCourt: 'Certification sous-section 3' },
   { chemin: '/sous-section-4-amiante', titreCourt: 'Sous-section 4 amiante' },
+  { chemin: '/amiante-lie-friable', titreCourt: 'Amiante lié ou friable' },
   { chemin: '/liste-a-b-c-amiante', titreCourt: 'Listes A, B et C de l’amiante' },
   { chemin: '/validite-diagnostic-amiante', titreCourt: 'Validité du diagnostic amiante' },
   { chemin: '/dossier-technique-amiante', titreCourt: 'Dossier technique amiante (DTA)' },
