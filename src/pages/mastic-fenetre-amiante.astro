@@ -1,0 +1,98 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Requête principale « mastic amiante » (50/mois, informationnelle, OpenSEO, revérifiée le 8 déc. 2026). Page 1 mobile du
+// 8 déc. 2026 : Suva et polludoc (Suisse, non transposés), INRS, OPPBTP, Union des miroitiers, AMF, prevention-amiante.fr.
+// Relu le 8 déc. 2026 : flash OPPBTP (oct. 2023), page CAPEB sur les 8 fiches OPPBTP (23 juil. 2025), fiche n° 5 de cet
+// outil (sans date), note de l’AMF (6 févr. 2025), guide « Se protéger de l’amiante lors des travaux » (ministère de la
+// Santé, 2023). Articles L4412-2, R4412-97 et R4412-97-3 : repris des guides déjà publiés, pas relus sur Légifrance
+// (refus des lectures automatiques). Les fiches OPPBTP numérotées 1 à 8 n’ont pas pu être ouvertes : la page ne cite d’elles
+// que leur objet. Les consignes de la Suva et de polludoc (Suisse) ne sont pas reprises.
+// Points incertains :
+// - aucune source française lue ne chiffre la part des fenêtres anciennes dont le mastic est amianté ; seul l’AMF écrit
+//   « moins de 10 % des fenêtres collectées » en déchèterie, ce qui ne dit rien du parc posé ;
+// - le classement sous-section 3 ou 4 d’un chantier de fenêtres : lu dans /sous-section-4-amiante (DGT 2013, FFB 2024),
+//   non revérifié à la source ici.
+const sources = [
+  { titre: 'OPPBTP, « Flash solution : menuiseries amiantées »', url: 'https://www.oppbtp.com/app/uploads/2023/10/OPPBTP_FLASH-SOLUTION-MENUISERIES-AMIANTEES_OCTOBRE-2023.pdf', date: 'octobre 2023' },
+  { titre: 'CAPEB, « Amiante et rénovation de menuiseries : 8 fiches d’aide à la décision pour travailler en sécurité »', url: 'https://www.capeb.fr/actualites/amiante-et-renovation-de-menuiseries-8-fiches-d-aide-a-la-decision-pour-travailler-en-securite', date: '23 juillet 2025' },
+  { titre: 'CAPEB, fiche d’aide à la décision n° 5 (outil OPPBTP) sur la dépose d’un dormant et la pose d’ouvrants neufs', url: 'https://www.capeb.fr/www/capeb/media//var/document/Fiche%205.pdf', date: 'sans date, consultée le 8 décembre 2026' },
+  { titre: 'Association des maires de France, « De l’amiante dans les fenêtres »', url: 'https://www.amf.asso.fr/documents-de-amiante-dans-les-fenetres/42482', date: '6 février 2025' },
+  { titre: 'Ministère de la Santé, direction générale de la santé, « Se protéger de l’amiante lors des travaux : guide pour les particuliers » (copie publiée par l’ARS Auvergne-Rhône-Alpes)', url: 'https://www.auvergne-rhone-alpes.ars.sante.fr/media/129714/download', date: '2023' },
+  { titre: 'Code du travail, article L4412-2 (recherche d’amiante avant travaux)', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033013763', date: 'version en vigueur depuis le 10 août 2016' },
+  { titre: 'Code du travail, article R4412-97 (champ du repérage avant travaux)', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038322515', date: 'version en vigueur depuis le 31 mars 2019' },
+  { titre: 'Code du travail, article R4412-97-3 (cas d’exemption du repérage)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-97-3', date: 'version en vigueur depuis le 1er octobre 2018' },
+  { titre: 'Direction générale du travail, « Distinction sous-section 3 / sous-section 4 pour les opérations sur des immeubles » (copie publiée par la DREAL Normandie)', url: 'https://www.normandie.developpement-durable.gouv.fr/IMG/pdf/logigramme_amiante_SS3_SS4_immeubles_DGT_04122013.pdf', date: '4 décembre 2013' },
+  { titre: 'FFB, « Amiante : quels travaux relèvent des sous-sections 3 et 4 ? »', url: 'https://www.ffbatiment.fr/techniques-batiment/reglementation-construction/reglementation-amiante-plomb-silice/dossier/amiante-sous-section-3-ou-4', date: 'publié le 12 janvier 2024' },
+]
+
+const faq = [
+  { question: 'Tous les mastics de vitrage anciens contiennent-ils de l’amiante ?', reponse: 'Non. L’amiante est présent dans certains mastics qui fixent les vitres aux cadres en bois (Association des maires de France, février 2025). Seule une analyse en laboratoire permet de savoir si le vôtre en contient.' },
+  { question: 'Le mastic de mes fenêtres est-il dangereux s’il n’est pas abîmé ?', reponse: 'L’amiante reste stable tant que la vitre est intacte (Association des maires de France, février 2025). Le sujet se pose quand on découpe, gratte ou démonte le mastic, par exemple pour changer une vitre ou la fenêtre.' },
+  { question: 'Puis-je changer une vitre cassée moi-même ?', reponse: 'Le remplacement d’une vitre cassée tenue par un mastic fait partie des petites réparations dispensées de repérage, selon la direction générale du Travail, mais les travaux se font comme si l’amiante était présent. Si le repérage ou le doute indique de l’amiante, le ministère de la Santé recommande fortement de confier les travaux à des professionnels.' },
+  { question: 'Peut-on jeter de vieilles fenêtres en déchèterie ?', reponse: 'Les éco-organismes ont demandé aux déchèteries de cesser de reprendre les fenêtres posées avant 1997 (Association des maires de France, février 2025). Renseignez-vous auprès de la vôtre avant de vous déplacer.' },
+  { question: 'Les fenêtres en PVC ou en aluminium sont-elles concernées ?', reponse: 'Les données de l’Association des maires de France ne mentionnent l’amiante que pour les fenêtres en bois. Pour une menuiserie d’un bâtiment livré avant 1997, quelle que soit sa matière, le repérage avant travaux reste à faire (OPPBTP).' },
+]
+---
+<Guide
+  titre="Mastic de fenêtre amianté : comment le savoir ?"
+  description="Le mastic de vos vieilles fenêtres contient-il de l’amiante ? Dates à retenir, analyse avant de changer une vitre, déchets : sources OPPBTP et AMF."
+  chemin="/mastic-fenetre-amiante"
+  rubrique="Fenêtres et menuiseries"
+  h1="Mastic de fenêtre amianté : comment savoir et que faire avant de changer une vitre ?"
+  chapo="Certains mastics qui fixent les vitres aux cadres en bois contiennent de l’amiante, surtout sur les menuiseries d’avant 1997. Tant que la vitre est intacte, il reste stable. Avant de découper ce mastic pour changer une vitre ou une fenêtre, faites vérifier sa composition par une analyse en laboratoire : seule elle tranche, et c’est elle qui décide du pro à appeler."
+  publie="2026-12-08"
+  misAJour="2026-12-08"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Quels mastics de fenêtre peuvent contenir de l’amiante ?</h2>
+  <p>Il ne s’agit pas que du mastic visible autour de la vitre. D’après la fiche d’aide à la décision n° 5 de l’outil OPPBTP, relayée par la CAPEB, plusieurs produits d’une menuiserie sont à examiner :</p>
+  <ul>
+    <li>le <strong>mastic obturateur</strong>, entre le vitrage et le cadre ;</li>
+    <li>le <strong>mastic de calfeutrement</strong>, à la jonction entre le mur et le dormant ;</li>
+    <li>le <strong>mastic de scellement du vitrage isolant</strong> et le <strong>mastic d’assemblage</strong> du cadre ;</li>
+    <li>la <strong>peinture décorative</strong> de la menuiserie et les éléments de la façade autour.</li>
+  </ul>
+  <p>Les données réunies par l’Association des maires de France (AMF) en février 2025 ne parlent d’amiante que pour les fenêtres en bois, avec une précision : moins de 10 % des fenêtres collectées en déchèterie seraient concernées. Ce chiffre porte sur les fenêtres collectées, pas sur celles qui sont posées : il ne dit rien de la vôtre.</p>
+
+  <h2>À partir de quelle date faut-il se méfier ?</h2>
+  <p>L’amiante est interdit en France depuis 1997. Le repère de l’OPPBTP est le <strong>1er janvier 1997</strong> : le repérage amiante avant travaux est obligatoire pour les chantiers de rénovation d’un immeuble livré avant cette date, sous la responsabilité du donneur d’ordre (OPPBTP, octobre 2023 ; code du travail, art. R4412-97). Le ministère de la Santé dit la même chose aux particuliers : si le bâtiment a été construit avant 1997, un repérage est à faire dans tous les cas.</p>
+  <p>La fiche n° 5 va plus loin sur la fenêtre elle-même : si un marquage de date de fabrication est visible sur l’ouvrant, le dormant ou le vitrage, une date comprise entre 1970 et 1997 rend l’amiante possible. Pour des fenêtres du même lot, ce marquage peut être pris en compte pour l’ensemble. Pour comprendre d’où viennent ces dates, lisez notre page sur la <a href="/date-interdiction-amiante">date d’interdiction de l’amiante</a>.</p>
+
+  <h2>Comment savoir si mon mastic contient de l’amiante ?</h2>
+  <p>On ne le voit pas à l’œil nu. Trois voies existent :</p>
+  <ul>
+    <li><strong>Un repérage amiante avant travaux</strong>, si vous faites faire des travaux par un pro : le donneur d’ordre doit en établir un ou justifier de l’absence d’amiante dans le bâtiment (fiche n° 5 ; code du travail, art. L4412-2). Un cas dispensé de repérage est décrit plus bas.</li>
+    <li><strong>Une analyse d’échantillon</strong> prélevé dans les règles : voyez qui prélève et quel laboratoire choisir dans notre guide sur l’<a href="/analyse-amiante">analyse amiante</a>.</li>
+    <li><strong>Un diagnostic existant</strong> (vente, dossier technique) : vérifiez qu’il porte bien sur les mastics de vos fenêtres avant de vous y fier. Notre guide sur le <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a> détaille ce que le repérage doit couvrir.</li>
+  </ul>
+  <p>La fiche n° 5 en tire une règle utile : si les constituants d’origine de la menuiserie ne contiennent pas d’amiante (hors peinture décorative), les travaux sont hors champ amiante. Tout dépend donc du résultat de la recherche, pas de l’âge supposé.</p>
+
+  <h2>Que faire si je dois changer une vitre cassée ?</h2>
+  <p>Le remplacement d’une vitre cassée tenue par un mastic est l’un des cas où la loi dispense de repérage : une petite réparation peu émettrice de fibres, qui ne retire pas l’amiante (code du travail, art. R4412-97-3, illustré par la direction générale du Travail). Dans ce cas, les travaux se font comme si l’amiante était présent, avec les protections correspondantes. L’OPPBTP a d’ailleurs consacré une fiche entière de son outil à la découpe d’un mastic obturateur pour remplacer ponctuellement un vitrage cassé : le geste n’est pas anodin.</p>
+  <p>Si vous êtes un particulier, le ministère de la Santé pose le cadre : lorsque le repérage est positif ou en cas de doute, il est « fortement recommandé de confier ses travaux à des professionnels ». Si malgré cela vous intervenez vous-même, son guide demande une combinaison à usage unique, des gants jetables, un masque au moins FFP3, d’humidifier le matériau et de préférer les outils manuels. Pour savoir si le repérage s’impose à vous, voyez notre guide du <a href="/diagnostic-amiante-obligatoire">diagnostic amiante obligatoire</a>, qui expose les positions du ministère de la Transition écologique et de la DREETS Auvergne-Rhône-Alpes sur le particulier qui travaille seul.</p>
+
+  <h2>Et pour changer toutes mes fenêtres ?</h2>
+  <p>Là, le chantier change de nature. Avec des mastics ou des joints amiantés, déposer les fenêtres est une intervention encadrée par le code du travail, et le classement dépend de la méthode. D’après la direction générale du Travail et la FFB (2024), déposer des fenêtres à joints amiantés envoyées entières dans une installation fixe de désamiantage relève de la sous-section 4, ou de la sous-section 3 si elles sont nombreuses dans une réhabilitation globale. Les déposer sans les envoyer dans une telle installation relève de la sous-section 3 (FFB). Notre guide sur la <a href="/sous-section-4-amiante">sous-section 4</a> explique la différence, et celui sur la <a href="/certification-sous-section-3">certification sous-section 3</a> montre comment vérifier un pro certifié.</p>
+  <p>Votre menuisier ou votre vitrier doit donc savoir, avant de commencer, si un repérage a été fait et ce qu’il dit. Demandez-le-lui par écrit avec le devis. L’OPPBTP précise que chaque fiche de son outil distingue les responsabilités du donneur d’ordre, de l’opérateur de repérage et de l’entreprise qui intervient.</p>
+
+  <EncartDevis accroche="Votre analyse conclut à de l’amiante dans les mastics : l’un de nos pros certifiés vient voir le chantier." />
+
+  <h2>Qui doit demander la recherche d’amiante : moi ou l’artisan ?</h2>
+  <p>C’est le donneur d’ordre, donc vous si vous commandez les travaux. Le code du travail lui demande de faire rechercher l’amiante avant l’opération et de joindre le résultat aux documents remis aux pros consultés (art. L4412-2). L’OPPBTP le dit pour les menuiseries : le repérage avant travaux est « sous la responsabilité du donneur d’ordre ». L’artisan, lui, adapte sa méthode au résultat : selon la CAPEB, l’outil de l’OPPBTP aide le donneur d’ordre à qualifier les travaux (sous-section 3, sous-section 4 ou hors champ amiante) et les entreprises à définir les conditions d’intervention. L’outil vise des interventions ponctuelles de rénovation, pas les rénovations massives.</p>
+  <p>Avant de signer un devis de fenêtres, demandez donc au professionnel s’il a le résultat d’un repérage ou d’une analyse du mastic, et lequel. Un devis qui n’en parle jamais est une raison de poser la question.</p>
+
+  <h2>Que faire des fenêtres et des déchets de mastic ?</h2>
+  <p>Les déchets amiantés sont toujours considérés comme dangereux (ministère de la Santé). Pour les fenêtres entières, l’AMF rapporte que les éco-organismes ont demandé aux déchèteries de cesser de reprendre celles posées avant 1997, et que l’inspection du travail a détecté des fibres d’amiante dans une installation de démontage de fenêtres en novembre 2024. Appelez donc avant de charger une camionnette. L’OPPBTP prévoit pour les éléments déposés une orientation vers une installation de traitement adaptée, une installation de stockage de déchets dangereux ou un démantèlement en centre spécialisé : c’est le sujet de la 8e fiche de son outil.</p>
+  <p>Notre guide sur l’<a href="/dechetterie-amiante">amiante en déchèterie</a> détaille ce qu’un particulier peut apporter et quand le pro prend l’évacuation en charge.</p>
+
+  <h2>Quand faut-il appeler un pro ?</h2>
+  <ul>
+    <li><strong>L’analyse est positive</strong>, ou vous hésitez et les fenêtres sont d’avant 1997 : ne découpez pas le mastic vous-même.</li>
+    <li><strong>Vous remplacez toutes les fenêtres</strong>, ou vous touchez aux joints entre cadre et maçonnerie.</li>
+    <li><strong>Vous ne savez pas où mettre les fenêtres déposées.</strong></li>
+  </ul>
+  <p>Nos pros retirent l’amiante, ils ne réalisent pas les diagnostics. Pour un projet qui mêle fenêtres, joints et façade, l’un de nos pros certifiés sous-section 3 fait le point sur le chantier et vous remet un devis. Pour situer le budget, consultez le <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+</Guide>

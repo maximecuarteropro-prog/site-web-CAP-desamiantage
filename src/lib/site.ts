@@ -40,6 +40,7 @@ export const PAGES_GUIDE = [
   { chemin: '/tuyau-conduit-amiante', titreCourt: 'Tuyau et conduit en amiante' },
   { chemin: '/amiante-location', titreCourt: 'Amiante en location' },
   { chemin: '/toiture-amiante-voisin', titreCourt: 'Toiture en amiante du voisin : recours' },
+  { chemin: '/mastic-fenetre-amiante', titreCourt: 'Mastic de fenêtre amianté' },
   { chemin: '/dechetterie-amiante', titreCourt: 'Déchetterie et amiante' },
 ] as const
 

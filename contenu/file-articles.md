@@ -23,7 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 20 | `/mastic-fenetre-amiante` | mastic amiante (50, informationnelle), vérifiée le 2 déc. 2026 | — | Le mastic de mes vieilles fenêtres contient-il de l’amiante, et que faire avant de changer une vitre ou les fenêtres ? (page 1 mobile du 2 déc. 2026 : Suva, INRS, OPPBTP, Union des miroitiers, AMF, prevention-amiante.fr ; sources suisses à ne pas transposer telles quelles) | à faire |
 | 21 | `/amiante-lie-friable` | amiante lié (70, informationnelle), vérifiée le 4 déc. 2026 | amiante friable (40), amiante non friable (10) | Mon amiante est-il lié ou friable, et qu’est-ce que ça change pour les travaux et les déchets ? (page 1 mobile du 4 déc. 2026 : guide SBA 63, DREAL Grand Est, INRS, Cyclad, Genovexpert, Futura ; à distinguer de `/dechetterie-amiante`, `/liste-a-b-c-amiante` et `/flocage-calorifugeage-amiante`) | à faire |
 | 22 | `/bsda-amiante` | bsda amiante (170, informationnelle), vérifiée le 4 déc. 2026 | trackdéchets amiante (10) | Qu’est-ce que le BSDA, qui le crée et le signe, et que dois-je recevoir une fois mon amiante évacué ? (page 1 mobile du 4 déc. 2026 : FAQ Trackdéchets, OPPBTP, service-public, DREAL Hauts-de-France ; à distinguer de `/dechetterie-amiante`, vers laquelle renvoyer pour les filières) | à faire |
 
@@ -62,6 +61,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/liste-a-b-c-amiante` | amiante liste b (320, informationnelle), groupe de 490 avec amiante liste a (170), revérifiés le 4 déc. 2026 | 4 déc. 2026 (PUBLIER au tour 2) |
 | `/validite-diagnostic-amiante` | durée validité diagnostic amiante (480, informationnelle), groupe avec validité diagnostic amiante (1 600), revérifiés le 4 déc. 2026 | 4 déc. 2026 (PUBLIER au tour 1) |
 | `/diagnostic-amiante-obligatoire` | diagnostic amiante obligatoire (320, informationnelle), groupe de 430 avec obligation diagnostic amiante (110), revérifiés le 7 déc. 2026 | 7 déc. 2026 (PUBLIER au tour 1) |
+| `/mastic-fenetre-amiante` | mastic amiante (50, informationnelle), revérifié le 8 déc. 2026 | 8 déc. 2026 (PUBLIER au tour 1) |
 
 ## Écartés
 
