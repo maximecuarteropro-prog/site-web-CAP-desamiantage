@@ -1,0 +1,128 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Relu le 9 déc. 2026 sur Légifrance (versions en vigueur au 9 décembre 2026) : code de la santé publique, art. R1334-14 à
+// R1334-29-5 et R1337-2 à R1337-5 ; arrêtés du 12 décembre 2012 « liste A » (art. 1 à 9, annexes I à IV) et « liste B »
+// (art. 1 à 9). Relues le même jour : fiches service-public.fr F288 (vérifiée le 13 octobre 2026) et F742 (vérifiée le
+// 16 octobre 2026).
+// Points incertains :
+// - Les grilles de score de la liste A sont des images au Journal officiel : seuls les tableaux de conclusion
+//   (résultat 1, 2 ou 3) ont été lus. Les critères de chaque grille ne sont donc pas décrits.
+// - Liste B : l’arrêté définit l’« évaluation périodique » sans fixer de délai ni dire qui la réalise ; la fiche F742 écrit
+//   que la réglementation ne fixe pas de périodicité. La page le dit tel quel, sans conseiller de fréquence.
+// - Écart entre sources officielles : pour les mesures conservatoires, l’article R1334-29 demande un niveau « inférieur à »
+//   5 fibres par litre, la fiche F288 « inférieur ou égal ». La page suit le code.
+// - Montant de l’amende (1 500 €, 3 000 € en récidive) cité d’après la fiche F288 ; le code pénal n’a pas été relu ce jour.
+// - Prix d’une évaluation périodique : aucun guide de prix publié et daté trouvé, la page n’en donne pas.
+// Critique du 9 déc. 2026 (tour 1), verdict PUBLIER. Détails appliqués, espace insécable de la description, cas de la maison
+// dont le rapport de vente recommande une évaluation périodique, phrase sur le prix (sur devis). Écarté, les exposants
+// (« 5e », « 1er »), que les autres guides n’utilisent pas.
+// Relire les textes au moins une fois par an.
+const sources = [
+  { titre: 'Code de la santé publique, articles R1334-14 à R1334-29-9 (repérages, évaluation périodique, obligations, DAPP et DTA)', url: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000006191045/', date: 'version en vigueur au 9 décembre 2026' },
+  { titre: 'Arrêté du 12 décembre 2012 relatif aux critères d’évaluation de l’état de conservation des matériaux et produits de la liste A contenant de l’amiante et au contenu du rapport de repérage', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000026843891', date: 'version en vigueur au 9 décembre 2026' },
+  { titre: 'Arrêté du 12 décembre 2012 relatif aux critères d’évaluation de l’état de conservation des matériaux et produits de la liste B contenant de l’amiante et du risque de dégradation lié à l’environnement ainsi que le contenu du rapport de repérage', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000026843927', date: 'version en vigueur au 9 décembre 2026' },
+  { titre: 'Code de la santé publique, articles R1337-2 à R1337-5 (sanctions)', url: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000006190345/', date: 'version en vigueur au 9 décembre 2026' },
+  { titre: 'Service-public.fr, fiche F288 « Habitat contenant de l’amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F288', date: 'vérifiée le 13 octobre 2026' },
+  { titre: 'Service-public.fr, fiche F742 « Diagnostic immobilier : état d’amiante ou diagnostic amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F742', date: 'vérifiée le 16 octobre 2026' },
+]
+
+const faq = [
+  { question: 'L’évaluation périodique concerne-t-elle une maison individuelle ?', reponse: 'Non. Les obligations qui suivent un repérage, dont l’évaluation périodique, s’appliquent aux appartements, aux parties communes des immeubles collectifs et aux autres bâtiments (code de la santé publique, art. R1334-26). Pour une maison, le repérage n’est demandé qu’à la vente (art. R1334-15). Si l’état amiante remis à la vente de votre maison recommande une évaluation périodique, c’est une recommandation du rapport, sans délai fixé par les textes (service-public.fr, fiche F742).' },
+  { question: 'Faut-il parfois refaire l’évaluation avant trois ans ?', reponse: 'Oui. Trois ans est un délai maximal. L’évaluation d’un matériau de la liste A est aussi à refaire à l’occasion de toute modification substantielle de l’ouvrage ou de son usage (code de la santé publique, art. R1334-27).' },
+  { question: 'Une toiture en fibrociment doit-elle être réévaluée tous les trois ans ?', reponse: 'Non. Une toiture relève de la liste B, et le délai de trois ans vise la liste A. Pour la liste B, la réglementation ne fixe pas de périodicité obligatoire (service-public.fr, fiche F742). Quand le rapport recommande une évaluation périodique, elle consiste à contrôler périodiquement que l’état du matériau ne s’aggrave pas (arrêté du 12 décembre 2012, liste B, art. 5).' },
+  { question: 'En copropriété, qui commande l’évaluation périodique ?', reponse: 'Le syndicat des copropriétaires pour les parties communes, et chaque copropriétaire pour les parties privatives de son lot (code de la santé publique, art. R1334-14).' },
+  { question: 'Où sont conservés les résultats de l’évaluation périodique ?', reponse: 'Dans le dossier technique amiante pour les parties communes et les autres bâtiments, et dans le dossier amiante – parties privatives pour un appartement. Les deux dossiers consignent la date, la nature, la localisation et les résultats des évaluations périodiques (code de la santé publique, art. R1334-29-4 et R1334-29-5).' },
+]
+---
+<Guide
+  titre="Évaluation périodique amiante : qui, quand, que faire"
+  description="Évaluation périodique amiante : pour la liste A, un diagnostiqueur certifié revoit le matériau au plus tard tous les 3 ans. Qui est concerné, délais et suites."
+  chemin="/evaluation-periodique-amiante"
+  rubrique="Comprendre le diagnostic"
+  h1="Évaluation périodique amiante : qui doit la faire, et quand ?"
+  chapo="L’évaluation périodique est le contrôle régulier de l’état de conservation d’un matériau amianté laissé en place. Pour les flocages, calorifugeages et faux plafonds (liste A), le propriétaire d’un appartement, de parties communes ou d’un autre bâtiment la fait réaliser par un diagnostiqueur certifié, au plus tard tous les trois ans ; pour les autres matériaux (liste B), les textes ne fixent pas de délai. Si le matériau s’est dégradé, la suite est une mesure de l’air sous trois mois ou des travaux de retrait ou de confinement à achever sous 36 mois."
+  publie="2026-12-09"
+  misAJour="2026-12-09"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Qu’est-ce que l’évaluation périodique de l’amiante ?</h2>
+  <p>C’est l’une des trois suites possibles d’un repérage amiante. Quand un flocage, un calorifugeage ou un faux plafond contient de l’amiante, le rapport préconise, selon son état de conservation, une évaluation périodique, une mesure d’empoussièrement dans l’air ou des travaux de confinement ou de retrait (code de la santé publique, art. R1334-20).</p>
+  <p>L’évaluation périodique est la suite la plus légère : le matériau reste en place, et son état est revu à intervalles réguliers pour vérifier qu’il ne s’est pas dégradé. Elle vaut aussi pour les matériaux de la liste B, comme une toiture ou des conduits, avec des règles différentes, détaillées plus bas. Notre guide des <a href="/liste-a-b-c-amiante">listes A, B et C de l’amiante</a> dit quels matériaux relèvent de chaque liste.</p>
+
+  <h2>Qui doit faire réaliser l’évaluation périodique ?</h2>
+  <p>Le propriétaire, pour un immeuble dont le permis de construire a été délivré avant le 1er juillet 1997 (art. R1334-14). L’obligation vise trois cas (art. R1334-26) :</p>
+  <ul>
+    <li><strong>un appartement</strong> (parties privatives d’un immeuble collectif d’habitation) : le ou les propriétaires du lot, pour la liste A ;</li>
+    <li><strong>les parties communes d’un immeuble collectif d’habitation</strong> : le propriétaire de l’immeuble ou, en copropriété, le syndicat des copropriétaires ;</li>
+    <li><strong>les autres immeubles bâtis</strong>, par exemple des bureaux ou des commerces : le propriétaire ou le syndicat des copropriétaires et, s’ils n’ont pas pu être identifiés, l’exploitant.</li>
+  </ul>
+  <p>La maison individuelle n’est pas concernée : son repérage n’est demandé qu’à la vente (art. R1334-15), et les obligations de suivi ne s’y appliquent pas (art. R1334-26).</p>
+
+  <h2>À quelle fréquence faut-il la refaire ?</h2>
+  <p>Pour la liste A, dans un délai maximal de trois ans. Le point de départ change selon la situation, et une modification substantielle de l’ouvrage ou de son usage oblige à la refaire sans attendre.</p>
+  <div class="tableau">
+    <table>
+      <caption>Délai de l’évaluation périodique d’un matériau de la liste A, d’après le code de la santé publique (art. R1334-27, R1334-28 et R1334-29-3, version en vigueur au 9 décembre 2026).</caption>
+      <thead><tr><th scope="col">Situation</th><th scope="col">Évaluation à faire</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Le rapport de repérage préconise une évaluation périodique</th><td>3 ans au plus après la remise du rapport au propriétaire</td></tr>
+        <tr><th scope="row">Une évaluation périodique a déjà eu lieu</th><td>3 ans au plus après la remise de ses résultats</td></tr>
+        <tr><th scope="row">La mesure de l’air donne 5 fibres par litre ou moins</th><td>3 ans au plus après la remise des résultats de la mesure</td></tr>
+        <tr><th scope="row">Des travaux n’ont pas retiré tout le matériau</th><td>3 ans au plus après la remise des résultats du contrôle de fin de travaux</td></tr>
+        <tr><th scope="row">L’ouvrage ou son usage est modifié de façon substantielle</th><td>À cette occasion, sans attendre l’échéance</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Pour la liste B, il n’y a pas de délai : la réglementation ne fixe pas de périodicité obligatoire (service-public.fr, fiche F742).</p>
+
+  <h2>Qui réalise l’évaluation, et comment ?</h2>
+  <p>Pour la liste A, l’évaluation périodique est réalisée par une personne qui remplit les conditions de l’article L271-6 du code de la construction et de l’habitation, c’est-à-dire un diagnostiqueur certifié (code de la santé publique, art. R1334-23 ; fiche F288). Le propriétaire ne peut donc pas la faire lui-même.</p>
+  <p>Le diagnostiqueur évalue l’état de conservation de chaque matériau amianté, zone par zone. Il lui attribue un score de 1, 2 ou 3, avec une grille propre aux flocages, aux calorifugeages et aux faux plafonds : c’est la même grille que lors du premier repérage (arrêté du 12 décembre 2012, liste A, art. 5 et 8). Il remet ensuite les résultats au propriétaire contre accusé de réception (art. R1334-27). Ces textes ne fixent pas le prix de l’évaluation : il se demande sur devis au diagnostiqueur.</p>
+  <p>Nos pros ne réalisent pas ces évaluations : ils interviennent ensuite, si le résultat conduit à retirer ou à confiner le matériau.</p>
+
+  <h2>Que se passe-t-il selon le résultat ?</h2>
+  <p>Le résultat de la grille dicte la suite : ce n’est pas un choix du propriétaire.</p>
+  <div class="tableau">
+    <table>
+      <caption>Suites de l’évaluation d’un matériau de la liste A, d’après l’arrêté du 12 décembre 2012 (annexes I à III) et le code de la santé publique (art. R1334-27 à R1334-29).</caption>
+      <thead><tr><th scope="col">Résultat</th><th scope="col">Conclusion du rapport</th><th scope="col">Délai</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>Faire réaliser une évaluation périodique de l’état de conservation</td><td>3 ans au plus</td></tr>
+        <tr><th scope="row">2</th><td>Faire réaliser une surveillance du niveau d’empoussièrement</td><td>Mesure de l’air sous 3 mois</td></tr>
+        <tr><th scope="row">3</th><td>Faire réaliser des travaux de retrait ou de confinement</td><td>Travaux achevés sous 36 mois</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Avec un résultat de 1, rien ne change jusqu’à la prochaine échéance. Les deux autres résultats sont détaillés ci-dessous.</p>
+
+  <h2>Et si le matériau s’est dégradé ?</h2>
+  <p>Avec un résultat de 2, le propriétaire fait mesurer l’air par un organisme accrédité, dans les trois mois qui suivent la remise des résultats (art. R1334-25 et R1334-27). À 5 fibres par litre ou moins, il revient à l’évaluation périodique. Au-dessus, il fait procéder à des travaux de confinement ou de retrait (art. R1334-28). Notre guide de la <a href="/mesure-empoussierement-amiante">mesure d’empoussièrement amiante</a> explique comment elle se déroule.</p>
+  <p>Avec un résultat de 3, ou après une mesure supérieure à 5 fibres par litre, les travaux sont achevés dans un délai de 36 mois à compter de la remise des résultats. D’ici là, le propriétaire met en œuvre des mesures conservatoires qui maintiennent l’exposition des occupants au niveau le plus bas possible, et dans tous les cas sous 5 fibres par litre, sans solliciter le matériau. Il en informe le préfet dans les deux mois, puis lui indique dans les douze mois les travaux à réaliser et l’échéancier proposé (art. R1334-29).</p>
+  <p>Le retrait et le confinement sont confiés à un pro certifié (fiche F288) : voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>. Les étapes du chantier et les prix sont dans notre guide sur le <a href="/flocage-calorifugeage-amiante">flocage et le calorifugeage amiantés</a>. Si le confinement laisse de l’amiante en place, l’évaluation périodique reprend, dans les trois ans qui suivent le contrôle de fin de travaux (art. R1334-29-3).</p>
+
+  <EncartDevis accroche="Votre évaluation conclut à un retrait ou à un confinement ? Faites chiffrer les travaux par l’un de nos pros certifiés sous-section 3." />
+
+  <h2>L’évaluation périodique existe-t-elle aussi pour la liste B ?</h2>
+  <p>Oui, mais ce n’est pas la même. Pour une toiture, des cloisons, des dalles de sol ou des conduits, le rapport de repérage émet une recommandation parmi trois (arrêté du 12 décembre 2012, liste B, art. 5 et annexe I) :</p>
+  <ul>
+    <li><strong>une évaluation périodique (EP)</strong>, quand rien n’impose une action de protection immédiate ;</li>
+    <li><strong>une action corrective de premier niveau (AC1)</strong> : remplacer, recouvrir ou protéger les seuls éléments dégradés ;</li>
+    <li><strong>une action corrective de second niveau (AC2)</strong>, sur toute une zone, avec des mesures conservatoires et une analyse de risque complémentaire.</li>
+  </ul>
+  <p>Pour la liste B, l’évaluation périodique consiste à contrôler périodiquement que l’état de dégradation du matériau ne s’aggrave pas et, s’il est protégé, que sa protection reste en bon état, puis à rechercher les causes de dégradation pour les supprimer (même article). Le résultat n’est pas un score de 1 à 3, mais l’une des trois recommandations ci-dessus. L’arrêté ne fixe pas de délai et ne dit pas qui effectue ce contrôle.</p>
+  <p>Cette recommandation concerne surtout les parties communes et les autres bâtiments, où le repérage de la liste B est obligatoire (art. R1334-17 et R1334-18). Elle figure aussi dans l’état amiante fourni à la vente d’une maison ou d’un appartement (art. R1334-15 et R1334-16). Pour une toiture, les options sont dans notre guide <a href="/toiture-amiante-que-faire">toiture en amiante : que faire ?</a></p>
+
+  <h2>Où sont notés les résultats ?</h2>
+  <p>Dans le dossier amiante du bâtiment. Pour les parties communes et les autres bâtiments, c’est le <a href="/dossier-technique-amiante">dossier technique amiante</a>, qui consigne la date, la nature, la localisation et les résultats de chaque évaluation périodique. Sa fiche récapitulative est communiquée aux occupants dans le mois qui suit sa mise à jour (art. R1334-29-5). Pour un appartement, c’est le dossier amiante – parties privatives, tenu à la disposition des occupants (art. R1334-29-4).</p>
+  <p>Si vous louez ou achetez, la date de la dernière évaluation dit si le suivi est à jour : voyez notre guide sur <a href="/amiante-location">l’amiante en location</a> et celui sur la <a href="/validite-diagnostic-amiante">validité du diagnostic amiante</a>.</p>
+
+  <h2>Que risque le propriétaire qui ne la fait pas ?</h2>
+  <p>Ne pas faire réaliser l’évaluation périodique d’un matériau de la liste A dans les délais est une contravention de la 5e classe, pour le propriétaire d’un appartement (art. R1337-3-1) comme pour celui des parties communes ou d’un autre bâtiment (art. R1337-3-2). L’amende peut atteindre 1 500 €, et jusqu’à 3 000 € en cas de récidive (fiche F288).</p>
+  <p>Le préfet peut aussi mettre le propriétaire ou le syndicat des copropriétaires en demeure de réaliser les mesures nécessaires dans un délai qu’il fixe, ou imposer une expertise (fiche F288).</p>
+
+  <h2>L’évaluation périodique suffit-elle avant des travaux ?</h2>
+  <p>Non. Elle porte sur l’état de matériaux déjà repérés, sans travaux destructifs. Avant des travaux confiés à un pro, c’est un repérage avant travaux qu’il faut : le détail est dans notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>. Dans tous les cas, le rapport rappelle d’avertir de la présence d’amiante toute personne qui peut intervenir sur ces matériaux ou à proximité (arrêtés du 12 décembre 2012, art. 6).</p>
+</Guide>

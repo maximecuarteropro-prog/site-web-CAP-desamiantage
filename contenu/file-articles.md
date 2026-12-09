@@ -23,8 +23,11 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 23 | `/evaluation-periodique-amiante` | évaluation périodique amiante (90, informationnelle), vérifiée le 8 déc. 2026 |  | Qu’est-ce que l’évaluation périodique, qui doit la faire faire, à quelle fréquence, et que se passe-t-il si le matériau s’est dégradé ? (page 1 mobile du 8 déc. 2026 : diagnostiqueurs, Légifrance, Foncia ; à distinguer de `/liste-a-b-c-amiante`, `/flocage-calorifugeage-amiante` et `/dossier-technique-amiante`) | à faire |
 | 24 | `/shingle-amiante` | shingle amiante (50, informationnelle), vérifiée le 8 déc. 2026 |  | Mon toit en shingle (bardeaux bitumés) contient-il de l’amiante, et que faire avant de le retirer ? (page 1 mobile du 8 déc. 2026 : prevention-amiante.fr, forums, PréventionBTP, guides de prix ; à distinguer de `/reconnaitre-toiture-amiante`) | à faire |
+| 25 | `/dapp-amiante` | dapp amiante (90, informationnelle), vérifiée le 9 déc. 2026 | dossier amiante parties privatives (10) | Qu’est-ce que le DAPP, mon appartement est-il concerné, que doit-il contenir et à qui le remettre ? (page 1 mobile du 9 déc. 2026 : diagnostiqueurs, PréventionBTP, Socotec, gererseul.com ; à distinguer de `/dossier-technique-amiante`, `/amiante-location` et `/evaluation-periodique-amiante`) | à faire |
+| 26 | `/transport-amiante` | transport amiante (70, commerciale), vérifiée le 9 déc. 2026 |  | Puis-je transporter moi-même mes déchets d’amiante, avec quel emballage, et quand faut-il un transporteur ? (page 1 mobile du 9 déc. 2026 : DREAL Grand Est, PréventionBTP, INRS, pages sur l’ADR ; à distinguer de `/dechetterie-amiante` et `/bsda-amiante`) | à faire |
+| 27 | `/desamiantage-maison` | désamiantage maison (50, informationnelle), vérifiée le 9 déc. 2026 |  | Comment se passe le désamiantage d’une maison, étape par étape, et qui fait quoi ? (page 1 mobile du 9 déc. 2026 : guides de prix, Qualitel « étapes, prix et précautions », Wikipédia ; à distinguer de `/prix-desamiantage`, `/amiante-maison` et `/desamiantage-toiture-amiante`) | à faire |
+| 28 | `/dechets-amiante` | déchets amiante (320, informationnelle), vérifiée le 9 déc. 2026 |  | Que faire de mes déchets d’amiante : qui les prend, quelles filières, et qu’est-ce qui est interdit ? (page 1 mobile du 9 déc. 2026 : ADEME, INRS, DREAL Grand Est, guides de collectivités ; risque de doublon à trancher à la rédaction avec `/dechetterie-amiante` et `/bsda-amiante` : ne garder que si l’angle « filières et interdits » tient sans redire ces deux guides) | à faire |
 
 ## Publiés
 
@@ -64,6 +67,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/mastic-fenetre-amiante` | mastic amiante (50, informationnelle), revérifié le 8 déc. 2026 | 8 déc. 2026 (PUBLIER au tour 1) |
 | `/amiante-lie-friable` | amiante lié (70, informationnelle), groupe de 120 avec amiante friable (40) et amiante non friable (10), revérifiés le 8 déc. 2026 | 8 déc. 2026 (PUBLIER au tour 1) |
 | `/bsda-amiante` | bsda amiante (170, informationnelle), groupe avec trackdéchets amiante (10), revérifiés le 9 déc. 2026 | 9 déc. 2026 (PUBLIER au tour 1) |
+| `/evaluation-periodique-amiante` | évaluation périodique amiante (90, informationnelle), revérifiée le 9 déc. 2026 | 9 déc. 2026 (PUBLIER au tour 1) |
 
 ## Écartés
 
@@ -92,4 +96,9 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | ragréage amiante (70), lino amiante (140), moquette amiante (210), amiante plafond (390), enduit amiante (110) | Vérifiés le 4 déc. 2026 : intention transactionnelle (OpenSEO), sauf ragréage dont la page 1 mobile mêle forums et fabricants ; sols, plafonds et enduits sont déjà couverts par les guides existants |
 | vermiculite amiante (90) | Page 1 mobile du 8 déc. 2026 : surtout des sources canadiennes et suisses, forums ; sources françaises insuffisantes |
 | devis désamiantage (110), diagnostic amiante vente (90), laine de verre amiante (170) | Vérifiés le 8 déc. 2026 : doublon de `/prix-desamiantage`, doublon de `/vendre-maison-toiture-amiante` et `/diagnostic-amiante-obligatoire`, intention transactionnelle |
+| test amiante (320), comment reconnaître amiante (210), retrait amiante (90) | Vérifiés le 9 déc. 2026 : page 1 mobile de « test amiante » tenue par des kits (Amazon) et des laboratoires, sujet couvert par `/analyse-amiante` ; doublons de `/reconnaitre-toiture-amiante` et de l’accueil |
+| isolant amiante (590), tôle amiante (390), désamianteur (140), canalisation amiante (70), confinement amiante (70), amiante placo (50), papier peint amiante (50), vide ordure amiante (50) | Intention transactionnelle (OpenSEO, 9 déc. 2026) ; page 1 non lue (budget) |
+| mode opératoire amiante (110) | Vérifié le 9 déc. 2026 : sujet de pros en sous-section 4, pas de demande de chantier au bout ; couvert par `/sous-section-4-amiante` ; page 1 non lue |
+| enfouissement amiante (30), sous-section 3 ou 4 amiante (30), surtoiture amiante (30), laine de roche amiante (30), radiateur amiante (20), chaudière amiante (10), plancher amiante (10), amiante grenier (10), repérage amiante avant démolition (10) | Vérifiés le 9 déc. 2026 : sous le seuil de 50 |
+| amiante chrysotile (320) | Page 1 mobile du 9 déc. 2026 : Wikipédia, sources québécoises, santé et commerce international ; aucune demande de chantier au bout |
 | désamiantage soi-même | Attire des personnes qui veulent justement ne pas faire appel à un pro |

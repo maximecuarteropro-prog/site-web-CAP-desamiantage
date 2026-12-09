@@ -33,6 +33,7 @@ export const PAGES_GUIDE = [
   { chemin: '/sous-section-4-amiante', titreCourt: 'Sous-section 4 amiante' },
   { chemin: '/amiante-lie-friable', titreCourt: 'Amiante lié ou friable' },
   { chemin: '/liste-a-b-c-amiante', titreCourt: 'Listes A, B et C de l’amiante' },
+  { chemin: '/evaluation-periodique-amiante', titreCourt: 'Évaluation périodique amiante' },
   { chemin: '/validite-diagnostic-amiante', titreCourt: 'Validité du diagnostic amiante' },
   { chemin: '/dossier-technique-amiante', titreCourt: 'Dossier technique amiante (DTA)' },
   { chemin: '/retrait-dalles-sol-amiante', titreCourt: 'Dalles de sol en amiante' },
