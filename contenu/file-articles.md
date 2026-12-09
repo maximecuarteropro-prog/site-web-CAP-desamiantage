@@ -23,7 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 22 | `/bsda-amiante` | bsda amiante (170, informationnelle), vérifiée le 4 déc. 2026 | trackdéchets amiante (10) | Qu’est-ce que le BSDA, qui le crée et le signe, et que dois-je recevoir une fois mon amiante évacué ? (page 1 mobile du 4 déc. 2026 : FAQ Trackdéchets, OPPBTP, service-public, DREAL Hauts-de-France ; à distinguer de `/dechetterie-amiante`, vers laquelle renvoyer pour les filières) | à faire |
 | 23 | `/evaluation-periodique-amiante` | évaluation périodique amiante (90, informationnelle), vérifiée le 8 déc. 2026 |  | Qu’est-ce que l’évaluation périodique, qui doit la faire faire, à quelle fréquence, et que se passe-t-il si le matériau s’est dégradé ? (page 1 mobile du 8 déc. 2026 : diagnostiqueurs, Légifrance, Foncia ; à distinguer de `/liste-a-b-c-amiante`, `/flocage-calorifugeage-amiante` et `/dossier-technique-amiante`) | à faire |
 | 24 | `/shingle-amiante` | shingle amiante (50, informationnelle), vérifiée le 8 déc. 2026 |  | Mon toit en shingle (bardeaux bitumés) contient-il de l’amiante, et que faire avant de le retirer ? (page 1 mobile du 8 déc. 2026 : prevention-amiante.fr, forums, PréventionBTP, guides de prix ; à distinguer de `/reconnaitre-toiture-amiante`) | à faire |
 
@@ -64,6 +63,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/diagnostic-amiante-obligatoire` | diagnostic amiante obligatoire (320, informationnelle), groupe de 430 avec obligation diagnostic amiante (110), revérifiés le 7 déc. 2026 | 7 déc. 2026 (PUBLIER au tour 1) |
 | `/mastic-fenetre-amiante` | mastic amiante (50, informationnelle), revérifié le 8 déc. 2026 | 8 déc. 2026 (PUBLIER au tour 1) |
 | `/amiante-lie-friable` | amiante lié (70, informationnelle), groupe de 120 avec amiante friable (40) et amiante non friable (10), revérifiés le 8 déc. 2026 | 8 déc. 2026 (PUBLIER au tour 1) |
+| `/bsda-amiante` | bsda amiante (170, informationnelle), groupe avec trackdéchets amiante (10), revérifiés le 9 déc. 2026 | 9 déc. 2026 (PUBLIER au tour 1) |
 
 ## Écartés
 

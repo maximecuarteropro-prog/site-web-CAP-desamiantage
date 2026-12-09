@@ -42,6 +42,7 @@ export const PAGES_GUIDE = [
   { chemin: '/amiante-location', titreCourt: 'Amiante en location' },
   { chemin: '/toiture-amiante-voisin', titreCourt: 'Toiture en amiante du voisin : recours' },
   { chemin: '/mastic-fenetre-amiante', titreCourt: 'Mastic de fenêtre amianté' },
+  { chemin: '/bsda-amiante', titreCourt: 'BSDA amiante : le bordereau de suivi des déchets' },
   { chemin: '/dechetterie-amiante', titreCourt: 'Déchetterie et amiante' },
 ] as const
 

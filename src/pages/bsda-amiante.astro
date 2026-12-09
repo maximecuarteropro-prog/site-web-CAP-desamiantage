@@ -1,0 +1,111 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Requête principale « bsda amiante » (170/mois, informationnelle, OpenSEO, vérifiée le 4 et le 9 déc. 2026), secondaire
+// « trackdéchets amiante » (10). Page 1 mobile du 4 déc. 2026 : FAQ Trackdéchets, PréventionBTP, service-public,
+// DREAL Hauts-de-France, sites de benne et de formulaires.
+// Relu le 9 déc. 2026 : FAQ Trackdéchets (créer un BSDA, particuliers, notice et récépissé, non datées), service-public.fr
+// (R14334, vérifiée le 1er juillet 2025), INRS « Déchets amiantés issus du BTP » (17 oct. 2022), plaquette DREAL
+// Auvergne-Rhône-Alpes (juin 2024 d’après le nom du fichier), présentation DREETS Auvergne-Rhône-Alpes sur Trackdéchets
+// (non datée, lue en copie).
+// Arrêté du 21 décembre 2021, articles 2, 3 et 5 : lus dans la copie de l’Ineris (AIDA), pas sur Légifrance, non rouvert ce jour.
+// Points incertains :
+// - l’ordre exact des signatures d’un BSDA de chantier n’est pas détaillé par la FAQ Trackdéchets lue : la page ne le donne pas ;
+// - aucune source lue ne donne la durée de conservation du bordereau : la page n’en cite pas ;
+// - la FAQ ne dit pas qui reçoit le récépissé : la page conseille de le demander, sans dire que la règle l’impose.
+const sources = [
+  { titre: 'Arrêté du 21 décembre 2021 définissant le contenu des déclarations au système de gestion électronique des bordereaux de suivi de déchets pour les déchets contenant de l’amiante, articles 2, 3 et 5 (texte publié par l’Ineris)', url: 'https://aida.ineris.fr/reglementation/arrete-211221-definissant-contenu-declarations-systeme-gestion-electronique-0', date: 'publié au Journal officiel le 28 décembre 2021, en vigueur depuis le 1er janvier 2022' },
+  { titre: 'Trackdéchets (service de l’État), « Créer un BSDA »', url: 'https://faq.trackdechets.fr/amiante/informations-generales/le-parcours-du-bsda-initial/creer-un-bsda', date: 'non datée, consultée le 9 décembre 2026' },
+  { titre: 'Trackdéchets (service de l’État), « Questions fréquentes » (BSDA)', url: 'https://faq.trackdechets.fr/amiante/informations-generales/questions-frequentes', date: 'non datée, consultée le 9 décembre 2026' },
+  { titre: 'Trackdéchets (service de l’État), « Particuliers »', url: 'https://faq.trackdechets.fr/amiante/page-a-venir-avec-plus-dinformations/particuliers', date: 'non datée, consultée le 9 décembre 2026' },
+  { titre: 'Trackdéchets (service de l’État), « La notice et le récépissé »', url: 'https://faq.trackdechets.fr/amiante/la-notice-et-le-recepisse-bsda', date: 'non datée, consultée le 9 décembre 2026' },
+  { titre: 'Service-public.fr, « Gérer la traçabilité des déchets et de l’amiante (Trackdéchets) »', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/R14334', date: 'vérifiée le 1er juillet 2025' },
+  { titre: 'INRS, « Déchets amiantés issus du BTP »', url: 'https://www.inrs.fr/metiers/environnement/filieres-dechets/dechet-amiante.html', date: 'mis à jour le 17 octobre 2022' },
+  { titre: 'DREAL Auvergne-Rhône-Alpes, plaquette sur la collecte et le transit des déchets d’amiante', url: 'https://www.auvergne-rhone-alpes.developpement-durable.gouv.fr/IMG/pdf/202406-plaquette_collecte_transit_dechets_amiante_.pdf', date: 'juin 2024 d’après le nom du fichier' },
+  { titre: 'DREETS Auvergne-Rhône-Alpes, présentation « Trackdéchets »', url: 'https://auvergne-rhone-alpes.dreets.gouv.fr/sites/auvergne-rhone-alpes.dreets.gouv.fr/IMG/pdf/02_trackdechets.pdf', date: 'non datée' },
+]
+
+const faq = [
+  { question: 'Dois-je créer un compte Trackdéchets pour mon chantier ?', reponse: 'Non, pas si vous êtes un particulier. Trackdéchets précise qu’un particulier n’a pas besoin de s’inscrire ni de signer : le pro coche que le maître d’ouvrage est un particulier et renseigne ses coordonnées (Trackdéchets, « Particuliers »).' },
+  { question: 'Le BSDA est-il obligatoire depuis quand ?', reponse: 'Depuis le 1er janvier 2022 : l’arrêté du 21 décembre 2021 est en vigueur à cette date, et la DREETS Auvergne-Rhône-Alpes rappelle une tolérance de six mois, jusqu’au 1er juillet 2022. Service-public.fr indique que Trackdéchets est obligatoire pour tous les acteurs concernés par la traçabilité de l’amiante.' },
+  { question: 'Faut-il un BSDA pour déposer de l’amiante en déchèterie ?', reponse: 'Pas pour vous. La DREAL Auvergne-Rhône-Alpes écrit que les particuliers n’ont pas d’obligation de faire un BSDA, et Trackdéchets prévoit un bordereau « collecte en déchèterie » qu’une installation ayant le profil adéquat peut créer. Les conditions de dépôt sont dans notre page sur la déchèterie et l’amiante.' },
+  { question: 'Peut-on corriger une erreur sur un BSDA déjà signé ?', reponse: 'Oui, mais pas seul. Une fois signées, les informations sont verrouillées, sauf quelques champs comme le code du déchet, le tonnage réel ou le nombre de colis. Pour le reste, la personne qui voit l’erreur propose la correction et tous les signataires la confirment (arrêté du 21 décembre 2021, art. 2).' },
+  { question: 'Comment savoir que mes déchets ont bien été traités ?', reponse: 'Le bordereau enregistre la réception par l’installation, qui accepte ou refuse la livraison, puis, après traitement, le code de l’opération, un certificat qu’elle a bien eu lieu et sa date (arrêté du 21 décembre 2021, art. 3). Demandez au pro le récépissé du bordereau complet.' },
+]
+---
+<Guide
+  titre="BSDA amiante : qui le crée, qui le signe, que recevoir"
+  description="BSDA amiante : le bordereau qui suit vos déchets jusqu’à leur traitement. Qui le crée, qui le signe, que demander à votre pro. Sources Trackdéchets."
+  chemin="/bsda-amiante"
+  rubrique="Déchets"
+  h1="BSDA amiante : qui le crée, qui le signe et que devez-vous recevoir ?"
+  chapo="Le BSDA est le bordereau de suivi des déchets d’amiante : un document numérique, sur la plateforme Trackdéchets, qui suit chaque lot depuis le chantier jusqu’à l’installation qui le traite. Quand un pro retire l’amiante chez un particulier, c’est lui qui le crée et le signe : vous n’avez ni compte à ouvrir ni signature à donner. Il vous reste à demander au pro le récépissé du bordereau à la fin du chantier."
+  publie="2026-12-09"
+  misAJour="2026-12-09"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Qu’est-ce qu’un BSDA ?</h2>
+  <p>BSDA veut dire « bordereau de suivi des déchets d’amiante ». L’INRS écrit qu’il est dématérialisé sur la plateforme réglementaire Trackdéchets et qu’il accompagne chaque lot du lieu de production jusqu’à l’élimination finale ; il remplace l’ancien bordereau papier (DREAL Auvergne-Rhône-Alpes). Service-public.fr décrit Trackdéchets comme une plateforme numérique et gratuite.</p>
+  <p>À chaque étape, la personne concernée renseigne ses informations et les valide par une signature électronique. Une fois validées, elles sont verrouillées, et toutes les personnes nommées sur le bordereau peuvent en voir le contenu (arrêté du  21 décembre 2021, art. 2).</p>
+  <p>Le numéro du BSDA est généré automatiquement par Trackdéchets, et tous les collaborateurs d’un établissement cité sur le bordereau peuvent le consulter. Le véhicule du transporteur doit y être immatriculé au plus tard à la signature du transporteur (Trackdéchets, questions fréquentes).</p>
+  <p>Le BSDA ne remplace ni le <a href="/plan-de-retrait-amiante">plan de retrait</a> ni le <a href="/diagnostic-amiante-avant-travaux">repérage avant travaux</a> : il ne concerne que les déchets, une fois le chantier lancé.</p>
+
+  <h2>Le BSDA est-il obligatoire, et pour qui ?</h2>
+  <p>Oui, pour les entreprises et les collectivités. Le texte de référence est l’arrêté du 21 décembre 2021, en vigueur depuis le 1er janvier 2022. La DREETS Auvergne-Rhône-Alpes rappelle que le BSDA est obligatoire depuis cette date, avec une tolérance de six mois jusqu’au 1er juillet 2022, désormais écoulée.</p>
+  <p>La DREAL Auvergne-Rhône-Alpes précise que toute entreprise ou collectivité qui produit, collecte, transporte ou stocke des déchets d’amiante doit utiliser Trackdéchets, et que la plateforme remplace les BSDA papier. Elle ajoute que les particuliers n’ont pas d’obligation de faire un BSDA : selon les cas, c’est l’entreprise, le collecteur ou la plateforme de réception qui le fait pour leur compte.</p>
+
+  <h2>Qui crée le BSDA, et qui le signe ?</h2>
+  <p>Tout établissement présent sur le bordereau peut en préparer un brouillon : le maître d’ouvrage, le pro qui fait les travaux, le transporteur ou l’installation de destination (Trackdéchets). Mais l’émetteur, celui qui lance le bordereau, dépend de votre situation (arrêté du  21 décembre 2021, art. 3 ; Trackdéchets).</p>
+  <div class="tableau">
+    <table>
+      <caption>D’après l’arrêté du 21 décembre 2021, art. 3, et la FAQ Trackdéchets (consultée le 9 décembre 2026).</caption>
+      <thead><tr><th scope="col">Votre situation</th><th scope="col">Qui émet le BSDA</th><th scope="col">Ce que vous avez à faire</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vous êtes un particulier et un pro fait les travaux</th><td>Le pro</td><td>Rien à signer ni à créer. Le pro renseigne vos coordonnées sur le bordereau.</td></tr>
+        <tr><th scope="row">Le maître d’ouvrage est une entreprise ou une collectivité</th><td>Le maître d’ouvrage</td><td>Créer et signer le bordereau sur Trackdéchets, ou le faire préparer par le pro.</td></tr>
+        <tr><th scope="row">Vous apportez vos déchets à une déchèterie qui les accepte</th><td>La déchèterie</td><td>Rien à remplir. Elle crée un bordereau « collecte en déchèterie ».</td></tr>
+        <tr><th scope="row">Vous faites les travaux seul, sans aucun pro</th><td>Non précisé : le bordereau mentionne qu’il n’y a pas d’entreprise de travaux</td><td>Voir la section sur le retrait seul, plus bas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Pour un chantier chez un particulier, c’est donc le pro certifié qui ouvre le dossier. Le bordereau doit mentionner une entreprise de travaux certifiée sous-section 3 ou sous-section 4, selon les travaux (Trackdéchets) : vérifiez que votre pro est bien <a href="/certification-sous-section-3">certifié sous-section 3</a> pour un retrait.</p>
+
+  <h2>Que contient le BSDA, étape par étape ?</h2>
+  <p>La FAQ Trackdéchets décrit le remplissage dans cet ordre :</p>
+  <ol>
+    <li><strong>Le déchet :</strong> ses caractéristiques, son conditionnement, sa consistance et son poids total.</li>
+    <li><strong>Le producteur :</strong> les informations du maître d’ouvrage ou du détenteur.</li>
+    <li><strong>Le pro qui fait les travaux :</strong> son établissement, avec sa catégorie de certification.</li>
+    <li><strong>Le transporteur :</strong> son identification, son mode de transport et la plaque du véhicule.</li>
+    <li><strong>La destination :</strong> l’installation qui recevra les déchets, avec son certificat d’acceptation préalable et le code de l’opération prévue.</li>
+  </ol>
+  <p>Le certificat d’acceptation préalable, ou CAP, est l’accord de l’installation sur les déchets qu’elle recevra. L’INRS précise que l’entreprise doit l’obtenir avant le début des travaux, pour chaque catégorie de déchet amianté.</p>
+  <p>Ensuite, le bordereau circule de signature en signature : le transporteur, une éventuelle installation de transit, puis l’installation finale, qui accepte ou refuse la livraison. Après traitement, elle indique le code de l’opération, un certificat que l’opération a bien eu lieu et sa date (arrêté du  21 décembre 2021, art. 3).</p>
+
+  <EncartDevis accroche="Un retrait à faire chiffrer, avec les déchets tracés de bout en bout ? L’un de nos pros certifiés vient d’abord voir le matériau." />
+
+  <h2>Que devez-vous recevoir à la fin du chantier ?</h2>
+  <p>Trackdéchets associe un récépissé au bordereau dématérialisé, que l’on peut télécharger en PDF. Le récépissé reprend le numéro du bordereau et toutes les informations enregistrées à ce jour, signatures comprises (arrêté du  21 décembre 2021, art. 5). Les sources consultées ne disent pas que le pro doit vous le remettre, alors demandez-le : c’est le document qui garde la trace du parcours de vos déchets.</p>
+  <p>Notre conseil : demandez-le une fois l’installation finale arrivée à l’étape de traitement, car c’est là que figurent le certificat d’opération et sa date. Gardez-le avec votre rapport de repérage.</p>
+  <p>Regardez aussi l’installation de destination inscrite sur le bordereau. Les filières possibles sont expliquées dans notre page sur la <a href="/dechetterie-amiante">déchèterie et les déchets d’amiante</a>.</p>
+
+  <h2>Que se passe-t-il si vous apportez l’amiante vous-même ?</h2>
+  <p>Si vous déposez du fibrociment intact dans une déchèterie qui l’accepte, vous n’avez aucun BSDA à remplir : la déchèterie crée un bordereau « collecte en déchèterie », et seules les installations ayant le profil adéquat peuvent le faire (Trackdéchets). Les déchèteries n’acceptent que l’amiante lié à des matériaux inertes et resté intact, et toutes ne prennent pas l’amiante (DREAL Auvergne-Rhône-Alpes) : appelez avant de vous déplacer.</p>
+  <p>Si vous faites les travaux seul, sans aucun pro, le bordereau mentionne qu’il n’y a pas d’entreprise de travaux, et la signature se fait alors du transporteur à l’installation de destination (Trackdéchets). Cette possibilité n’existe que si aucun professionnel n’a participé au chantier, de quelque façon que ce soit. Ce guide ne recommande pas le retrait sans pro : pour une plaque abîmée, un flocage ou une colle, lisez plutôt notre page sur les <a href="/plaque-fibrociment-amiante">plaques en fibrociment amianté</a> et faites chiffrer le retrait.</p>
+
+  <h2>Que demander à votre pro avant de signer le devis ?</h2>
+  <p>Quatre questions suffisent à vérifier que le suivi des déchets est prévu :</p>
+  <ul>
+    <li><strong>Est-il certifié</strong> pour le retrait ? Le bordereau doit mentionner son certificat sous-section 3 ou 4 (Trackdéchets).</li>
+    <li><strong>Quelle installation recevra les déchets</strong>, et a-t-il son certificat d’acceptation préalable ? L’INRS le demande avant le début des travaux.</li>
+    <li><strong>Émet-il le BSDA lui-même</strong> ? Pour un chantier commandé par un particulier, c’est son rôle (arrêté du 21 décembre 2021, art. 3).</li>
+    <li><strong>Vous remettra-t-il le récépissé</strong> à la fin du chantier ?</li>
+  </ul>
+  <p>Le devis doit aussi chiffrer le transport et l’élimination des déchets : leur place dans le prix est détaillée sur la page du <a href="/prix-desamiantage">prix du désamiantage</a>. Pour voir un chantier de bout en bout, lisez le guide du <a href="/desamiantage-toiture-amiante">désamiantage d’une toiture</a>.</p>
+
+  <h2>Comment corriger une erreur sur un BSDA ?</h2>
+  <p>Une fois signé, le bordereau est verrouillé, sauf quelques champs comme le code du déchet, le tonnage réel ou le nombre de colis. Pour le reste, la personne qui repère l’erreur propose une correction, que tous les signataires doivent confirmer. Chaque étape est enregistrée (arrêté du  21 décembre 2021, art. 2).</p>
+  <p>Si vous constatez une erreur sur votre chantier, par exemple une adresse ou des coordonnées fausses, signalez-la au pro, qui a émis le bordereau.</p>
+</Guide>
