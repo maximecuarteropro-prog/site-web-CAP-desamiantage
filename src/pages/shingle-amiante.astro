@@ -1,0 +1,97 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Sources relues le 10 déc. 2026 : décret n° 96-1133 sur Légifrance (date d’entrée en vigueur, 1er janvier 1997), article R4412-129 du
+// code du travail (code.travail.gouv.fr, version du 1er juillet 2013), page de Prévention BTP sur le shingle (dernière mise à jour
+// 21 janv. 2020), page de prevention-amiante.fr (publiée le 11 févr. 2019, modifiée le 14 nov. 2023), liste INRS ED 1475 (4e édition,
+// nov. 2014), guide du ministère de la Santé pour les particuliers (édition 2023), note de la DGT du 24 août 2017 reprise par la DREETS
+// Pays de la Loire, page de la FFB (consultée le 10 déc. 2026).
+// Points incertains :
+// - Aucune source officielle trouvée sur la date à partir de laquelle les bardeaux bitumineux vendus en France sont sans amiante.
+//   La page ne l’affirme pas : elle donne le repère du 1er janvier 1997 pour l’amiante en général et dit que la date ne suffit pas.
+// - L’ED 1475 ne cite aucun bardeau bitumineux ; elle cite des produits d’étanchéité et de couverture bitumineux dont l’amiante
+//   s’arrête entre 1989 et décembre 1996. Ils servent seulement à montrer que la date varie selon le produit.
+// - La page de Prévention BTP (2020) cite l’annexe 13-9 et l’article R1334-21 du code de la santé publique : non rouverts ce jour,
+//   le classement en liste B est donc attribué à Prévention BTP.
+// - Les prix ne sont pas donnés : renvoi vers les guides de prix du site.
+// Relire les textes au moins une fois par an.
+const sources = [
+  { titre: 'Prévention BTP, « Le remplacement d’une toiture en shingle nécessite-t-il un diagnostic avant travaux ? »', url: 'https://www.preventionbtp.fr/ressources/questions/le-remplacement-d-une-toiture-en-shingle-necessite-t-il-un-diagnostic-avant-travaux_F7CQw3sBbaqg5bahrcqYaa', date: 'mise à jour le 21 janvier 2020' },
+  { titre: 'Fédération française du bâtiment, « Où risque-t-on de trouver de l’amiante lors de travaux de rénovation ? »', url: 'https://www.ffbatiment.fr/gestion-entreprise/organiser-mon-chantier/prevention-des-risques-chantier/dossier/renovation-amiante', date: 'consultée le 10 décembre 2026' },
+  { titre: 'prevention-amiante.fr, « De l’amiante dans les bardeaux bitumineux »', url: 'https://prevention-amiante.fr/de-lamiante-dans-les-bardeaux-bitumineux/', date: 'publié le 11 février 2019, modifié le 14 novembre 2023' },
+  { titre: 'Décret n° 96-1133 du 24 décembre 1996 relatif à l’interdiction de l’amiante', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000734637', date: 'version en vigueur au 10 décembre 2026' },
+  { titre: 'INRS, ED 1475, « Amiante : les produits, les fournisseurs »', url: 'https://www.inrs.fr/media.html?refINRS=ED%201475', date: '4e édition, novembre 2014' },
+  { titre: 'Code du travail, article R4412-129 (recours à une entreprise certifiée)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-129', date: 'version en vigueur depuis le 1er juillet 2013' },
+  { titre: 'Ministère de la Santé, « Se protéger de l’amiante lors des travaux : guide pour les particuliers » (diffusé par l’ARS Bretagne)', url: 'https://bretagne.ars.sante.fr/media/136167/download', date: 'édition 2023, mise en ligne en décembre 2024' },
+  { titre: 'DREETS Pays de la Loire, « Travaux de remplacement d’une couverture amiantée » (note de la DGT du 24 août 2017)', url: 'https://pays-de-la-loire.dreets.gouv.fr/sites/pays-de-la-loire.dreets.gouv.fr/IMG/pdf/travaux_de_remplacement_d_une_couverture_amiantee.pdf', date: 'texte daté de novembre 2018' },
+]
+
+const faq = [
+  { question: 'Tous les shingles contiennent-ils de l’amiante ?', reponse: 'Non. Certains bardeaux bitumineux en contiennent, sous forme de fibres de chrysotile (prevention-amiante.fr). Le matériau figure sur la liste des produits à repérer, mais seuls un repérage et l’analyse d’un prélèvement disent si votre toit en contient. Le shingle posé après 1997 ne devrait pas en contenir, l’amiante étant interdit en France depuis le 1er janvier 1997 (décret n° 96-1133), mais la date de pose n’est pas toujours certaine.' },
+  { question: 'Mon shingle date d’avant 1997 : faut-il l’enlever ?', reponse: 'Pas forcément. Aucun texte n’oblige un particulier à retirer une toiture amiantée en bon état. Le repérage et l’analyse s’imposent avant des travaux sur le toit, ou à la vente, pas avant une simple décision de le garder.' },
+  { question: 'Qui doit fournir le repérage avant de remplacer un toit en shingle ?', reponse: 'Le maître d’ouvrage, c’est-à-dire vous si vous commandez les travaux. Il remet au couvreur un rapport de repérage amiante avant travaux, adapté au périmètre des travaux (Prévention BTP). L’obligation vise les bâtiments dont le permis de construire date d’avant le 1er juillet 1997 (Fédération française du bâtiment).' },
+  { question: 'Un couvreur peut-il remplacer mon shingle sans certification ?', reponse: 'Si le shingle contient de l’amiante, non : le retrait de l’enveloppe extérieure du bâtiment relève d’un pro certifié (Prévention BTP, code du travail, art. R4412-129). Sans amiante, ces règles ne s’appliquent pas. C’est le rapport de repérage qui tranche.' },
+  { question: 'Que faire des vieux bardeaux amiantés ?', reponse: 'Les déchets amiantés restent des déchets dangereux, qui ne vont pas dans la poubelle. Certaines déchetteries acceptent les déchets d’amiante liés, bien conditionnés : renseignez-vous avant (ministère de la Santé, guide pour les particuliers). Quand un pro fait le retrait, il organise leur évacuation.' },
+]
+---
+<Guide
+  titre="Shingle amiante : bardeaux bitumineux, analyse et retrait"
+  description="Shingle amiante : un bardeau bitumineux posé avant 1997 peut en contenir, seule une analyse tranche. Comment le savoir et qui retire un toit en shingle."
+  chemin="/shingle-amiante"
+  rubrique="Reconnaître"
+  h1="Shingle et amiante : mon toit en bardeaux bitumineux est-il concerné ?"
+  chapo="Certains shingles, ces bardeaux bitumineux qui imitent l’ardoise, contiennent des fibres d’amiante. On ne le voit pas à l’œil nu : seule une analyse en laboratoire, après un repérage, le dit. Un toit posé avant 1997 est le premier à vérifier, mais la date ne suffit pas. Si le rapport conclut à la présence d’amiante, le retrait de la couverture se confie à un pro certifié sous-section 3, comme nos pros."
+  publie="2026-12-10"
+  misAJour="2026-12-10"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Un shingle peut-il contenir de l’amiante ?</h2>
+  <p>Oui, certains. Le shingle, ou bardeau bitumineux, est une feuille de feutre asphalté, souvent renforcée de fibres de verre et recouverte de granulés minéraux. Il se présente en bardeaux d’environ 300 mm sur 600 mm, découpés en « jupes » qui imitent des ardoises juxtaposées. Certains contiennent des fibres d’amiante de type chrysotile. On les trouve en toiture, et aussi en bardage de façade, sur des maisons, des dépendances et des immeubles collectifs (prevention-amiante.fr).</p>
+  <p>Le shingle est l’un des matériaux de toiture à repérer : Prévention BTP le classe dans la liste B de la réglementation. Cela ne prouve pas la présence d’amiante : elle dépend du produit posé. Notre guide pour <a href="/reconnaitre-toiture-amiante">reconnaître une toiture en amiante</a> compare le shingle aux autres matériaux de couverture.</p>
+
+  <h2>La date de pose suffit-elle à trancher ?</h2>
+  <p>La date est le premier tri. L’amiante est interdit en France depuis le 1er janvier 1997 : le décret n° 96-1133, qui l’interdit, entre en vigueur à cette date. Un shingle posé avant est donc le premier suspect. Un shingle posé après ne devrait pas en contenir.</p>
+  <p>Mais la date de pose n’est pas la date de fabrication, et celle-ci varie selon les produits. L’INRS ne cite pas de bardeau bitumineux dans sa liste des produits amiantés (ED 1475, 2014). Elle cite en revanche des produits d’étanchéité et de couverture bitumineux dont l’amiante s’arrête à des dates très différentes, de 1989 à décembre 1996. Pour le shingle de votre toit, aucune source officielle ne fixe une date. Un toit sans facture, ou refait par un précédent propriétaire, ne se date pas à coup sûr : c’est l’analyse qui tranche.</p>
+
+  <h2>Comment savoir si mon shingle est amianté ?</h2>
+  <p>Par un repérage, complété par l’analyse d’un prélèvement. Aucune méthode visuelle n’est fiable : le feutre asphalté d’un shingle amianté et celui d’un shingle sans amiante se ressemblent. Seul un repérage, réalisé par un professionnel certifié, complété par les résultats de l’analyse d’un prélèvement, permet de savoir avec certitude si on est en présence d’amiante (Fédération française du bâtiment).</p>
+  <ul>
+    <li><strong>Le professionnel prélève</strong> un échantillon de bardeau, qui part en laboratoire. Notre guide sur l’<a href="/analyse-amiante">analyse amiante, le prélèvement et le laboratoire</a> en détaille la marche.</li>
+    <li><strong>Le rapport dit</strong> si le shingle contient de l’amiante, et ce qu’il recommande selon son état.</li>
+  </ul>
+  <p>Nos pros ne réalisent pas les diagnostics : ils interviennent ensuite, si le shingle est à retirer.</p>
+
+  <h2>Où trouve-t-on du shingle amianté : toit, façade, abri de jardin ?</h2>
+  <p>Partout où il a servi de couverture ou de bardage. prevention-amiante.fr le situe sur l’étanchéité de toiture et sur le bardage de façades, pour des maisons individuelles, leurs dépendances (garage, abri de jardin) et des immeubles collectifs. Un repérage vise donc aussi les petites toitures, pas seulement celle de la maison.</p>
+  <p>Ne le confondez pas avec les rouleaux bitumineux d’étanchéité des toits-terrasses : la même page les distingue, car ils relèvent d’autres listes de repérage. Un bardeau posé sur un mur ne figure dans aucune des listes de repérage, mais l’opérateur doit tout de même signaler tout autre matériau contenant de l’amiante qu’il connaît (code de la santé publique, art. R1334-22, d’après prevention-amiante.fr).</p>
+
+  <h2>Que faire avant de remplacer un toit en shingle ?</h2>
+  <p>Faire faire le repérage avant le chantier, pas pendant. Le maître d’ouvrage fournit au couvreur un rapport de repérage amiante avant travaux, adapté au périmètre des travaux (Prévention BTP). Cette obligation vise les bâtiments dont le permis de construire date d’avant le 1er juillet 1997 (Fédération française du bâtiment). Le guide du ministère de la Santé précise aux particuliers qu’il faut un repérage avant travaux dans tous les cas pour un bâtiment construit avant 1997. Les détails sont dans notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>.</p>
+  <p>Un toit ne se démonte donc pas avant le résultat de l’analyse.</p>
+
+  <h2>Qui peut retirer un shingle amianté ?</h2>
+  <p>Un pro certifié sous-section 3. Selon Prévention BTP, si de l’amiante est détecté dans les bardeaux, les travaux de retrait sur l’enveloppe extérieure du bâtiment doivent être réalisés par des entreprises certifiées. Le code du travail le dit en général : pour ces travaux, le donneur d’ordre fait appel à une entreprise dont la capacité est prouvée par une certification délivrée par un organisme certificateur (art. R4412-129). Nos pros sont certifiés sous-section 3. Voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>.</p>
+  <p>Le chantier suit celui d’une toiture en fibrociment : plan de retrait déposé avant le début des travaux, protections, déchets tracés. Les étapes et leur calendrier sont dans notre guide du <a href="/desamiantage-toiture-amiante">désamiantage de toiture</a>, le plan de retrait est expliqué dans <a href="/plan-de-retrait-amiante">le guide du plan de retrait</a> et le prix dans le guide des <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+
+  <h2>Que vérifier avant de signer un devis de retrait ?</h2>
+  <p>Trois points, tirés des règles ci-dessus :</p>
+  <ul>
+    <li><strong>Un rapport de repérage</strong> couvrant le toit à retirer, qui conclut à la présence ou à l’absence d’amiante dans les bardeaux.</li>
+    <li><strong>Une certification</strong> du pro qui retire, vérifiable en quelques minutes.</li>
+    <li><strong>Un plan de retrait</strong> déposé par ce pro avant le début du chantier.</li>
+  </ul>
+  <p>Le devis se fait après visite du chantier : il n’existe pas de prix ferme au mètre carré pour un retrait de shingle.</p>
+
+  <EncartDevis accroche="Votre rapport conclut à de l’amiante dans votre toit en shingle ? Faites chiffrer le retrait par l’un de nos pros certifiés sous-section 3." />
+
+  <h2>Puis-je le retirer moi-même ?</h2>
+  <p>Le ministère de la Santé recommande fortement de confier les travaux à des professionnels quand le repérage est positif. Un particulier qui retire lui-même la couverture de son logement n’est pas soumis aux règles de protection des travailleurs, mais cette tolérance disparaît s’il pose aussi la nouvelle couverture : les travaux forment alors une seule opération, et le retrait doit être confié à un pro certifié (note de la DGT du 24 août 2017, reprise par la DREETS Pays de la Loire). Répartir les lots, désamiantage par le particulier puis pose par le couvreur, est jugé non conforme par cette note.</p>
+
+  <h2>Faut-il retirer un shingle amianté en bon état ?</h2>
+  <p>Non, aucun texte n’oblige un propriétaire à le faire. Tant que la toiture est saine et qu’on n’y touche pas, on peut la garder, comme pour le fibrociment : les options sont comparées dans notre guide <a href="/toiture-amiante-que-faire">toiture en amiante : que faire ?</a> Si vous vendez, les règles sont dans notre guide pour <a href="/vendre-maison-toiture-amiante">vendre une maison avec un toit en amiante</a>.</p>
+
+  <h2>Que deviennent les bardeaux retirés ?</h2>
+  <p>Les déchets amiantés restent des déchets dangereux. Certaines déchetteries acceptent les déchets amiantés liés, bien conditionnés, et il est conseillé de le vérifier avant de s’y rendre (ministère de la Santé, guide pour les particuliers). Quand nos pros font le retrait, ils organisent l’évacuation : voyez les guides sur la <a href="/dechetterie-amiante">déchetterie et l’amiante</a> et sur le <a href="/bsda-amiante">bordereau de suivi des déchets d’amiante</a>.</p>
+</Guide>

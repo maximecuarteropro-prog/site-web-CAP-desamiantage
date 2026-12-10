@@ -23,7 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 24 | `/shingle-amiante` | shingle amiante (50, informationnelle), vérifiée le 8 déc. 2026 |  | Mon toit en shingle (bardeaux bitumés) contient-il de l’amiante, et que faire avant de le retirer ? (page 1 mobile du 8 déc. 2026 : prevention-amiante.fr, forums, PréventionBTP, guides de prix ; à distinguer de `/reconnaitre-toiture-amiante`) | à faire |
 | 25 | `/dapp-amiante` | dapp amiante (90, informationnelle), vérifiée le 9 déc. 2026 | dossier amiante parties privatives (10) | Qu’est-ce que le DAPP, mon appartement est-il concerné, que doit-il contenir et à qui le remettre ? (page 1 mobile du 9 déc. 2026 : diagnostiqueurs, PréventionBTP, Socotec, gererseul.com ; à distinguer de `/dossier-technique-amiante`, `/amiante-location` et `/evaluation-periodique-amiante`) | à faire |
 | 26 | `/transport-amiante` | transport amiante (70, commerciale), vérifiée le 9 déc. 2026 |  | Puis-je transporter moi-même mes déchets d’amiante, avec quel emballage, et quand faut-il un transporteur ? (page 1 mobile du 9 déc. 2026 : DREAL Grand Est, PréventionBTP, INRS, pages sur l’ADR ; à distinguer de `/dechetterie-amiante` et `/bsda-amiante`) | à faire |
 | 27 | `/desamiantage-maison` | désamiantage maison (50, informationnelle), vérifiée le 9 déc. 2026 |  | Comment se passe le désamiantage d’une maison, étape par étape, et qui fait quoi ? (page 1 mobile du 9 déc. 2026 : guides de prix, Qualitel « étapes, prix et précautions », Wikipédia ; à distinguer de `/prix-desamiantage`, `/amiante-maison` et `/desamiantage-toiture-amiante`) | à faire |
@@ -68,6 +67,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/amiante-lie-friable` | amiante lié (70, informationnelle), groupe de 120 avec amiante friable (40) et amiante non friable (10), revérifiés le 8 déc. 2026 | 8 déc. 2026 (PUBLIER au tour 1) |
 | `/bsda-amiante` | bsda amiante (170, informationnelle), groupe avec trackdéchets amiante (10), revérifiés le 9 déc. 2026 | 9 déc. 2026 (PUBLIER au tour 1) |
 | `/evaluation-periodique-amiante` | évaluation périodique amiante (90, informationnelle), revérifiée le 9 déc. 2026 | 9 déc. 2026 (PUBLIER au tour 1) |
+| `/shingle-amiante` | shingle amiante (50, informationnelle), revérifié le 10 déc. 2026 | 10 déc. 2026 (PUBLIER au tour 2) |
 
 ## Écartés
 
