@@ -37,6 +37,7 @@ export const PAGES_GUIDE = [
   { chemin: '/evaluation-periodique-amiante', titreCourt: 'Évaluation périodique amiante' },
   { chemin: '/validite-diagnostic-amiante', titreCourt: 'Validité du diagnostic amiante' },
   { chemin: '/dossier-technique-amiante', titreCourt: 'Dossier technique amiante (DTA)' },
+  { chemin: '/dapp-amiante', titreCourt: 'DAPP amiante : dossier des parties privatives' },
   { chemin: '/retrait-dalles-sol-amiante', titreCourt: 'Dalles de sol en amiante' },
   { chemin: '/carrelage-colle-amiante', titreCourt: 'Carrelage, colle et lino amiantés' },
   { chemin: '/flocage-calorifugeage-amiante', titreCourt: 'Flocage et calorifugeage amiante' },

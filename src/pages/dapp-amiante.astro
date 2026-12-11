@@ -1,0 +1,123 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Relu le 11 déc. 2026 : décret n° 2011-629 du 3 juin 2011 (PDF de la DREAL Bretagne : art. R1334-16, R1334-27, R1334-28,
+// R1334-29-3 et R1334-29-4 dans leur rédaction d’origine, dispositions transitoires art. 4, 5 et 8) ; art. R1334-29-4 sur le
+// PDF de PréventionBTP ; service-public.fr (fiche F288, vérifiée le 13 octobre 2026, copie stockée) ; justice.fr (fiche
+// « habitat contenant amiante », mise à jour le 5 mars 2025) ; sante.fr (page publiée le 10 févr. 2023) ; ARS Auvergne-Rhône-Alpes ;
+// fiche DAPP d’Amiante360 (Sogelink, non datée).
+// Points incertains :
+// - Légifrance a refusé l’ouverture des pages ce jour : la version en vigueur de R1334-29-4 (modifiée au 1er juillet 2021 d’après
+//   notre guide /dossier-technique-amiante) n’a pas été relue ; la page s’appuie sur la rédaction de 2011 et sur les fiches officielles,
+//   qui disent la même chose. Les articles R1337-3-1 (sanction) et 131-13 du code pénal reprennent /dossier-technique-amiante, relu
+//   sur Légifrance le 11 nov. 2026, et la fiche F288.
+// - Aucun texte lu ne fixe de date limite propre au DAPP ni de durée de validité : la page le dit sans conclure plus loin.
+//   Les pages de diagnostiqueurs qui avancent une date (« depuis le 1er janvier 2013 ») ne sont pas reprises.
+// - Intégration du repérage avant travaux au DAPP (arrêté du 16 juillet 2019) : reprise de la fiche Amiante360 seulement, formulée
+//   comme telle ; le DTA est traité sur la même base dans /dossier-technique-amiante (art. 11 de l’arrêté).
+// - Prix d’un DAPP : aucun guide de prix publié et daté trouvé, la page n’en donne pas.
+// Relire les textes au moins une fois par an.
+const sources = [
+  { titre: 'Décret n° 2011-629 du 3 juin 2011 relatif à la protection de la population contre les risques sanitaires liés à une exposition à l’amiante dans les immeubles bâtis (art. 4, 5 et 8, et art. R1334-16, R1334-27, R1334-28, R1334-29-3 et R1334-29-4 créés ou modifiés)', url: 'https://www.bretagne.developpement-durable.gouv.fr/IMG/pdf/decret_2011-629_du_3_juin_2011_cle74c888.pdf', date: 'texte de 2011, consulté le 11 décembre 2026' },
+  { titre: 'Code de la santé publique, article R1334-29-4 (dossier amiante – parties privatives), reproduit par PréventionBTP', url: 'https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r1334-29-4-du-code-de-la-sante-publique.pdf', date: 'consulté le 11 décembre 2026' },
+  { titre: 'Service-public.fr, fiche F288 « Habitat contenant de l’amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F288', date: 'vérifiée le 13 octobre 2026' },
+  { titre: 'Justice.fr, fiche « Habitat contenant de l’amiante »', url: 'https://www.justice.fr/fiche/habitat-contenant-amiante', date: 'mise à jour le 5 mars 2025' },
+  { titre: 'Sante.fr, « Le repérage de l’amiante dans les bâtiments »', url: 'https://www.sante.fr/node/135494', date: 'publiée le 10 février 2023' },
+  { titre: 'ARS Auvergne-Rhône-Alpes, « Amiante : propriétaires, quelles sont vos obligations ? »', url: 'https://auvergne-rhone-alpes.ars.sante.fr/amiante-proprietaires-quelles-sont-vos-obligations', date: 'page du 14 janvier 2026' },
+  { titre: 'Amiante360 (Sogelink), fiche « Amiante : dossier amiante parties privatives (DA-PP) »', url: 'https://www.sogelink.com/app/uploads/2022/09/AMIANTE-DOSSIER-AMIANTE-PARTIES-PRIVATIVES-DA-PP.pdf', date: 'fiche non datée, consultée le 11 décembre 2026' },
+]
+
+const faq = [
+  { question: 'Le DAPP a-t-il une durée de validité ?', reponse: 'Aucun des textes lus ne lui fixe de date d’expiration. Le propriétaire doit en revanche l’actualiser (code de la santé publique, art. R1334-29-4) : à chaque évaluation périodique, mesure de l’air ou chantier concernant un matériau amianté, et quand de nouveaux matériaux de la liste A sont découverts. Un dossier ancien reste donc utilisable tant qu’il reflète l’état réel des matériaux.' },
+  { question: 'Une maison individuelle a-t-elle un DAPP ?', reponse: 'Non. Le DAPP vise les parties privatives d’un immeuble collectif d’habitation dont le permis de construire date d’avant le 1er juillet 1997. Une maison individuelle n’est pas concernée : son repérage n’est demandé qu’à la vente (ARS Auvergne-Rhône-Alpes).' },
+  { question: 'Mon locataire peut-il me demander le DAPP ?', reponse: 'Oui. Le propriétaire tient le DAPP à la disposition des occupants et doit les informer de son existence et de la façon de le consulter (code de la santé publique, art. R1334-29-4 ; service-public.fr, fiche F288). Il n’a pas à l’annexer au bail : notre guide sur l’amiante en location détaille ce que le locataire peut demander.' },
+  { question: 'Le DAPP suffit-il pour vendre mon appartement ?', reponse: 'Non. Le DAPP ne porte que sur la liste A. À la vente, l’état amiante annexé à la promesse de vente ou à l’acte authentique se compose du repérage des listes A et B, ou de la fiche récapitulative du dossier technique amiante pour les parties communes (ARS Auvergne-Rhône-Alpes ; sante.fr).' },
+  { question: 'Un pro du désamiantage peut-il faire mon DAPP ?', reponse: 'Non. Le repérage qui sert de base au DAPP est réalisé par un diagnostiqueur certifié (justice.fr ; ARS Auvergne-Rhône-Alpes). Nos pros retirent ou confinent l’amiante : ils ne font pas les diagnostics.' },
+]
+---
+<Guide
+  titre="DAPP amiante : appartement concerné, contenu, mise à jour"
+  description="DAPP amiante : dossier obligatoire pour un appartement dont le permis date d’avant le 1er juillet 1997. Contenu, mise à jour, à qui le remettre et sanctions."
+  chemin="/dapp-amiante"
+  rubrique="Copropriété et locaux"
+  h1="DAPP amiante : mon appartement est-il concerné, que doit-il contenir ?"
+  chapo="Le DAPP, ou dossier amiante – parties privatives, est le dossier que le propriétaire d’un appartement constitue, conserve et met à jour quand l’immeuble collectif d’habitation a reçu son permis de construire avant le 1er juillet 1997. Il réunit le repérage des flocages, calorifugeages et faux plafonds du logement et le suivi de leur état. Les textes ne lui fixent pas de durée de validité : il se met à jour, se montre aux occupants et se remet à quiconque fait des travaux. Une maison individuelle n’en a pas."
+  publie="2026-12-11"
+  misAJour="2026-12-11"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Qu’est-ce que le DAPP ?</h2>
+  <p>Le DAPP est le dossier de suivi de l’amiante d’un logement situé dans un immeuble collectif. Le propriétaire le constitue, le conserve et l’actualise (code de la santé publique, art. R1334-29-4). Ce n’est pas un simple diagnostic remis une fois : c’est un dossier qui commence par un repérage, puis s’enrichit de tout ce qui arrive aux matériaux amiantés.</p>
+  <p>Il est l’équivalent, pour un appartement, du <a href="/dossier-technique-amiante">dossier technique amiante (DTA)</a>, qui couvre les parties communes. Dans un immeuble en copropriété, chacun des deux dossiers a donc son propriétaire : le syndicat pour le DTA, chaque copropriétaire pour le DAPP de son lot.</p>
+
+  <h2>Mon appartement est-il concerné ?</h2>
+  <p>Oui, si votre logement se trouve dans un immeuble collectif d’habitation dont le permis de construire a été délivré avant le 1er juillet 1997 (service-public.fr, fiche F288 ; ARS Auvergne-Rhône-Alpes). La date à regarder est celle du permis de construire, pas celle de la livraison.</p>
+  <p>L’obligation vaut que vous habitiez le logement ou que vous le louiez : elle pèse sur le propriétaire. Elle ne concerne pas la maison individuelle, dont le repérage n’est exigé qu’à la vente (ARS Auvergne-Rhône-Alpes ; <a href="/diagnostic-amiante-obligatoire">notre guide sur le diagnostic amiante obligatoire</a>).</p>
+  <p>Le DAPP est applicable depuis le 1er février 2012, date d’entrée en vigueur du décret du 3 juin 2011 (art. 8). Aucun texte lu ne fixe de date limite de constitution propre au DAPP. Un dossier technique amiante établi avant cette date tient lieu de DAPP, à condition d’être mis à jour quand d’autres matériaux de la liste A sont découverts ou que des travaux touchent les matériaux repérés (décret n° 2011-629, art. 5).</p>
+
+  <h2>Que contient le DAPP ?</h2>
+  <p>Deux éléments, fixés par l’article R1334-29-4 :</p>
+  <ol>
+    <li><strong>Le rapport de repérage des matériaux de la liste A.</strong> Elle regroupe les flocages, les calorifugeages et les faux plafonds. Le rapport dit où se trouvent les matériaux amiantés accessibles sans travaux destructifs et comment les gérer selon leur état (ARS Auvergne-Rhône-Alpes).</li>
+    <li><strong>Le suivi, quand il y en a :</strong> la date, la nature, la localisation et les résultats des évaluations périodiques, des mesures d’empoussièrement, des travaux de retrait ou de confinement et des mesures conservatoires.</li>
+  </ol>
+  <p>Le DAPP ne parle donc que de la liste A. Il ne dit rien d’un enduit, d’une colle de carrelage, d’une dalle de sol ou d’un conduit : un DAPP qui ne signale rien n’est pas une garantie que le logement soit exempt d’amiante. Pour savoir ce que contiennent vos murs avant un chantier, il faut un <a href="/diagnostic-amiante-avant-travaux">repérage amiante avant travaux</a>. Notre guide sur les <a href="/liste-a-b-c-amiante">listes A, B et C de l’amiante</a> précise quels matériaux relèvent de chacune.</p>
+
+  <h2>À qui le montrer ou le remettre ?</h2>
+  <div class="tableau">
+    <table>
+      <caption>Communication du DAPP, d’après le code de la santé publique (art. R1334-29-4, dans sa rédaction issue du décret n° 2011-629) et service-public.fr (fiche F288, vérifiée le 13 octobre 2026).</caption>
+      <thead><tr><th scope="col">Qui</th><th scope="col">Ce que le propriétaire doit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Occupants du logement, locataire compris</th><td>Tenir le DAPP à leur disposition et les informer de son existence et de la façon de le consulter</td></tr>
+        <tr><th scope="row">Toute personne qui organise ou fait des travaux dans l’immeuble</th><td>Le lui communiquer, et conserver une attestation écrite de cette communication</td></tr>
+        <tr><th scope="row">Agents de contrôle : santé, inspection du travail, prévention de la Sécurité sociale, ministère de la Construction</th><td>Le communiquer sur leur demande, dans le cadre de leurs attributions</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Pour un chantier, joignez donc le DAPP à votre demande de devis, sans attendre qu’on vous le demande, et gardez la trace de l’envoi : c’est l’attestation que le texte exige. Les pros qui interviennent s’en servent pour savoir si une zone contient déjà des matériaux repérés.</p>
+  <p>Le DAPP n’est pas annexé au bail : le bailleur le tient à disposition du locataire. Le détail est dans notre guide sur l’<a href="/amiante-location">amiante en location</a>.</p>
+
+  <h2>Quand faut-il le mettre à jour, et combien de temps est-il valable ?</h2>
+  <p>Aucun texte lu ne fixe de durée de validité : le DAPP n’expire pas, il s’actualise. Selon la fiche d’Amiante360, la mise à jour a lieu après chaque évaluation périodique, quand de nouveaux matériaux de la liste A sont découverts et après des travaux révélant de tels matériaux ; la même fiche ajoute que, depuis l’arrêté du 16 juillet 2019, le propriétaire y intègre aussi les données du repérage avant travaux.</p>
+  <p>Le rythme dépend de l’état des matériaux. Le rapport préconise, pour un matériau de la liste A, l’une de ces suites (code de la santé publique, art. R1334-27 et R1334-28) :</p>
+  <ul>
+    <li>une <a href="/evaluation-periodique-amiante">évaluation périodique</a> de son état de conservation, au plus tard trois ans après la remise du rapport ;</li>
+    <li>une mesure d’empoussièrement de l’air, dans les trois mois ;</li>
+    <li>des travaux de confinement ou de retrait.</li>
+  </ul>
+  <p>Si la mesure de l’air donne 5 fibres par litre ou moins, l’évaluation périodique suit dans les trois ans ; au-dessus, des travaux sont nécessaires (art. R1334-28). Après un chantier, une mesure doit montrer un niveau d’au plus 5 fibres par litre avant toute restitution des locaux. Le suivi qui en découle est détaillé dans notre guide sur l’<a href="/evaluation-periodique-amiante">évaluation périodique</a> (art. R1334-29-3).</p>
+
+  <h2>Comment obtenir un DAPP si je n’en ai pas ?</h2>
+  <ul>
+    <li><strong>Vous êtes propriétaire :</strong> faites réaliser le repérage de la liste A par un diagnostiqueur certifié, dont l’annuaire officiel est indiqué par justice.fr. C’est lui qui rédige le rapport ; vous constituez ensuite le dossier avec ce rapport et le suivi existant.</li>
+    <li><strong>Vous êtes locataire :</strong> demandez-le par écrit à votre bailleur : il doit vous dire comment le consulter (service-public.fr, fiche F288).</li>
+    <li><strong>Vous achetez :</strong> le vendeur vous remet l’état amiante, pas forcément le DAPP. Demandez aussi les évaluations et travaux passés : ils vous diront si un matériau est suivi.</li>
+  </ul>
+  <p>Les tarifs d’un repérage varient d’un diagnostiqueur à l’autre : demandez plusieurs devis. Nos pros ne font pas les diagnostics ; ils interviennent ensuite, si le rapport préconise un retrait ou un confinement.</p>
+
+  <h2>DAPP, DTA, état amiante à la vente : quelle différence ?</h2>
+  <div class="tableau">
+    <table>
+      <caption>Les trois documents, d’après le code de la santé publique (art. R1334-16 et R1334-29-4 dans leur rédaction de 2011), la fiche F288 de service-public.fr (vérifiée le 13 octobre 2026) et l’ARS Auvergne-Rhône-Alpes.</caption>
+      <thead><tr><th scope="col">Document</th><th scope="col">Porte sur</th><th scope="col">Matériaux</th><th scope="col">Qui le fait</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">DAPP</th><td>Le logement (parties privatives d’un immeuble collectif)</td><td>Liste A</td><td>Constitué et suivi par le propriétaire</td></tr>
+        <tr><th scope="row">DTA</th><td>Les parties communes</td><td>Listes A et B</td><td>Constitué par le propriétaire de l’immeuble ou le syndicat</td></tr>
+        <tr><th scope="row">État amiante à la vente</th><td>Le lot vendu et les parties communes</td><td>Listes A et B (repérage), ou fiche récapitulative du DTA pour les parties communes</td><td>Annexé à la promesse de vente ou à l’acte authentique</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Pour vendre, la liste B des parties privatives doit donc être repérée en plus du DAPP (code de la santé publique, art. R1334-16). Le détail de ce qu’on remet à l’acheteur est dans notre guide sur le <a href="/diagnostic-amiante-obligatoire">diagnostic amiante obligatoire</a>.</p>
+
+  <h2>Que faire si le DAPP signale de l’amiante ?</h2>
+  <p>Un matériau amianté en bon état n’impose pas de travaux : il reste en place, sous surveillance. La suite dépend de son état de conservation, comme décrit plus haut, et vous trouverez les niveaux et leurs délais dans notre guide sur le <a href="/flocage-calorifugeage-amiante">flocage et le calorifugeage amiantés</a>. En attendant, ne percez pas, ne poncez pas et ne grattez pas le matériau.</p>
+  <p>Si le rapport préconise un retrait ou un confinement, il se confie à un pro certifié : voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>. Pour un ordre de grandeur, reportez-vous à nos repères de <a href="/prix-desamiantage">prix du désamiantage au m²</a> : le coût dépend surtout du matériau et de la quantité.</p>
+
+  <EncartDevis accroche="Votre DAPP préconise un retrait ou un confinement ? Faites chiffrer les travaux par l’un de nos pros certifiés sous-section 3." />
+
+  <h2>Que risque-t-on sans DAPP ?</h2>
+  <p>Ne pas constituer, tenir à jour ou communiquer le DAPP d’un appartement est une contravention de la 5e classe (code de la santé publique, art. R1337-3-1, repris par notre guide sur le <a href="/dossier-technique-amiante">dossier technique amiante</a>) : l’amende va jusqu’à 1 500 €, et 3 000 € en cas de récidive (code pénal, art. 131-13 ; service-public.fr). Quand un rapport préconise des mesures ou des travaux, le préfet peut aussi mettre le propriétaire en demeure ou imposer une expertise (service-public.fr, fiche F288).</p>
+</Guide>
