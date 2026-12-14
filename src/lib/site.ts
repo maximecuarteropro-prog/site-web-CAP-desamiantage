@@ -47,6 +47,7 @@ export const PAGES_GUIDE = [
   { chemin: '/mastic-fenetre-amiante', titreCourt: 'Mastic de fenêtre amianté' },
   { chemin: '/bsda-amiante', titreCourt: 'BSDA amiante : le bordereau de suivi des déchets' },
   { chemin: '/dechetterie-amiante', titreCourt: 'Déchetterie et amiante' },
+  { chemin: '/transport-amiante', titreCourt: 'Transport de déchets d’amiante' },
 ] as const
 
 export const absolu = (chemin: string) => SITE.url + chemin

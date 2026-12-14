@@ -1,0 +1,97 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Sources lues le 14 déc. 2026 : INRS (déchets amiantés), ADEME particuliers, brochure des ministères, fiche OPPBTP
+// A6 F 03 17 (qui cite la disposition spéciale 168), guide DREAL Grand Est (2017), fiche DREAL Occitanie, Prévention BTP,
+// Trackdéchets. Points incertains : le texte officiel de l'ADR n'a pas été ouvert, la disposition 168 est citée d'après la
+// fiche OPPBTP ; l'ADEME s'appuie sur une circulaire du 22 février 2005 non ouverte ; les seuils de 1 000 kg et 333 kg
+// concernent des transports d'entreprises, ils ne sont pas présentés comme un droit du particulier. Aucune source lue ne
+// dit si l'on peut charger dans un coffre de voiture : la page n'en dit rien.
+// Critique indépendante du 14 déc. 2026 : tour 1 CORRIGER (vocabulaire de marque, FAQ sur l’ADR), tour 2 PUBLIER.
+const sources = [
+  { titre: 'ADEME, « Que faire des déchets d’amiante ? »', url: 'https://agirpourlatransition.ademe.fr/particuliers/amenager-maison/renover/gestion-dechets-amiante', date: 'publié le 4 novembre 2025' },
+  { titre: 'INRS, « Déchets amiantés issus du BTP »', url: 'https://www.inrs.fr/metiers/environnement/filieres-dechets/dechet-amiante.html', date: 'mis à jour le 17 octobre 2022' },
+  { titre: 'OPPBTP, fiche A6 F 03 17 « Transport et élimination de déchets de matériaux contenant de l’amiante »', url: 'https://centre-val-de-loire.dreets.gouv.fr/sites/dreets-cvdl/files/files-spip/pdf/transport_et_dechets__oppbtp-2.pdf', date: 'édition 2017, consultée le 14 décembre 2026' },
+  { titre: 'Ministères de la Transition écologique et de la Cohésion des territoires, brochure « Bricolage dans votre logement : attention à l’amiante ! »', url: 'https://www.notre-environnement.gouv.fr/IMG/pdf/dgaln_plaque8f26.pdf', date: 'mars 2016, édition de décembre 2018' },
+  { titre: 'DREAL Grand Est, guide de gestion des déchets amiantés', url: 'https://www.grand-est.developpement-durable.gouv.fr/IMG/pdf/20170321-plaq_guide-amiante-v4-web.pdf', date: 'fichier de mars 2017' },
+  { titre: 'DREAL Occitanie, « Accueillir de l’amiante en déchèterie »', url: 'https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/dechetterie_amiante-7-web.pdf', date: 'non datée, consultée le 14 décembre 2026' },
+  { titre: 'Trackdéchets (service de l’État), « Particuliers » et amiante', url: 'https://faq.trackdechets.fr/amiante/page-a-venir-avec-plus-dinformations/particuliers', date: 'consultée le 14 décembre 2026' },
+  { titre: 'Prévention BTP, « Quel transporteur choisir pour des déchets amiantés ? »', url: 'https://www.preventionbtp.fr/ressources/questions/quel-transporteur-choisir-pour-des-dechets-amiantes_3LPri7M6PXLH7ZbFHfSKUB', date: 'mis à jour en mars 2020' },
+]
+
+const faq = [
+  { question: 'Puis-je transporter des plaques de fibrociment dans une remorque ?', reponse: 'Oui, pour de petites quantités de plaques intactes, emballées et identifiées, vers une installation qui accepte l’amiante. La brochure des ministères demande de limiter les envols de fibres et donne l’exemple d’une remorque bâchée.' },
+  { question: 'Faut-il un bordereau pour transporter son amiante jusqu’à la déchèterie ?', reponse: 'Non. Le particulier qui dépose ses déchets d’amiante lié en déchèterie ou sur un site de stockage n’a pas de bordereau à remplir. Prévenez tout de même le site avant de venir : il vous indique ses conditions et l’emballage à utiliser.' },
+  { question: 'Puis-je transporter de l’amiante friable ou cassé ?', reponse: 'Ne le faites pas vous-même. L’ADEME écrit que pour les déchets non liés à des matériaux inertes, ou qui ont perdu leur intégrité, le retrait, le conditionnement, le transport et l’élimination doivent être confiés à des spécialistes. La déchèterie les refuse.' },
+  { question: 'Qu’est-ce que la disposition spéciale 168 de l’ADR ?', reponse: 'C’est la règle de l’ADR, la réglementation des marchandises dangereuses par la route, qui exclut de cette réglementation l’amiante fixé dans un liant comme le ciment, lorsqu’il ne peut pas libérer de fibres en quantité dangereuse pendant le transport. Elle ne supprime ni l’emballage ni l’étiquetage « amiante » (fiche OPPBTP, INRS).' },
+]
+---
+<Guide
+  titre="Transport amiante : peut-on le faire soi-même ?"
+  description="Fibrociment intact : un particulier peut en porter de petites quantités, emballées et marquées « amiante » (ADEME). Sinon, un pro certifié s’en charge."
+  chemin="/transport-amiante"
+  rubrique="Déchets"
+  h1="Transport de déchets d’amiante : peut-on le faire soi-même ?"
+  chapo="Oui pour de petites quantités d’amiante lié resté intact, comme des plaques de fibrociment : vous les emballez de façon étanche, vous inscrivez « Amiante » et vous les portez dans un site qui les accepte. Si le matériau est friable, cassé ou dégradé, faites appel à un pro certifié sous-section 3, comme nos pros : il le retire et le transporte."
+  publie="2026-12-14"
+  misAJour="2026-12-14"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Quels déchets d’amiante un particulier peut-il transporter ?</h2>
+  <p>Tout dépend du matériau et de son état. L’amiante est dit « lié » quand ses fibres sont prises dans une matière dure, par exemple le ciment des plaques en fibrociment. La différence avec l’amiante friable est détaillée sur notre page <a href="/amiante-lie-friable">amiante lié ou friable</a>. Si les plaques sont encore en place, lisez d’abord notre guide pour <a href="/plaque-fibrociment-amiante">garder, démonter ou évacuer des plaques en fibrociment</a>.</p>
+  <p>Pour de petites quantités de tôles, l’ADEME indique que le transport vers une installation autorisée est permis (circulaire du 22 février 2005), à condition de les palettiser, de les filmer et de les identifier. Elle précise aussi que si vous rénovez seul, vous êtes responsable des conséquences pour vous et pour votre voisinage.</p>
+  <div class="tableau">
+    <table>
+      <caption>D’après l’ADEME (4 novembre 2025) et l’INRS (17 octobre 2022).</caption>
+      <thead><tr><th scope="col">Votre déchet</th><th scope="col">Le porter vous-même</th><th scope="col">Qui s’en charge sinon</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fibrociment intact</strong>, en petite quantité</td><td>Oui, emballé et identifié</td><td>Un pro, si vous ne voulez pas le faire</td></tr>
+        <tr><td><strong>Plaques cassées ou dégradées</strong></td><td>Non</td><td>Un pro certifié sous-section 3</td></tr>
+        <tr><td><strong>Flocage, calorifugeage</strong> et autres matériaux non liés</td><td>Non</td><td>Un pro certifié sous-section 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Que dit la réglementation des matières dangereuses (ADR) ?</h2>
+  <p>L’ADR est l’accord qui encadre le transport de marchandises dangereuses par la route. L’amiante en fait partie (classe 9). Sa disposition spéciale 168 prévoit une exception : l’amiante fixé dans un liant, comme le ciment, le plastique ou la résine, de telle manière qu’il ne puisse pas libérer de fibres en quantité dangereuse pendant le transport, n’est pas soumis à l’ADR (fiche OPPBTP). L’INRS ajoute que les plaques en amiante-ciment doivent pour cela être correctement emballées pendant la manutention, le chargement, le trajet et le déchargement.</p>
+  <p>Cette exception ne dispense donc pas d’emballer. L’amiante libre reste soumis à l’ADR. La fiche OPPBTP et Prévention BTP citent des seuils de 1 000 kg pour l’amiante blanc (chrysotile) et de 333 kg pour l’amiante brun ou bleu : ils n’allègent qu’une partie des règles, et la fiche maintient notamment les emballages homologués et la formation des intervenants. Ces deux sources les présentent pour des entreprises, pas pour un particulier.</p>
+
+  <h2>Comment emballer les déchets avant de prendre la route ?</h2>
+  <p>Appelez d’abord le site de dépôt : le particulier ne peut pas arriver avec de l’amiante en vrac, et le site lui indique le matériel à utiliser (Trackdéchets). L’ADEME donne ces repères :</p>
+  <ul>
+    <li><strong>Grandes plaques :</strong> dans un grand sac tissé, ou posées sur une palette et bâchées.</li>
+    <li><strong>Petites pièces intactes :</strong> dans un sac étanche ou du film étirable, puis dans un second sac.</li>
+    <li><strong>Sur chaque paquet :</strong> la mention « Amiante », bien visible.</li>
+  </ul>
+  <p>Évitez tout ce qui libère des fibres : casser, scier, percer, brosser ou frotter. L’ADEME conseille de mouiller les déchets et de porter des gants, des lunettes et un masque de type FFP3.</p>
+
+  <h2>Comment charger et rouler sans disperser de fibres ?</h2>
+  <ul>
+    <li><strong>Posez les plaques sans les jeter.</strong> Un choc peut les briser (brochure des ministères).</li>
+    <li><strong>Limitez les envols.</strong> Si vous utilisez une remorque, bâchez-la (brochure des ministères).</li>
+    <li><strong>Ne basculez pas la remorque au déchargement.</strong> En déchèterie, le déversement par bennage est interdit (INRS) : les paquets se posent à la main ou avec le matériel du site.</li>
+  </ul>
+
+  <h2>Où apporter les déchets ?</h2>
+  <p>La déchèterie est le premier choix, si elle accepte l’amiante : elle ne prend que l’amiante lié, et toutes ne le prennent pas. Le guide <a href="/dechetterie-amiante">déchèterie et amiante</a> explique comment trouver un site et à quelles conditions.</p>
+  <p>À défaut, Trackdéchets cite une installation de stockage de déchets non dangereux équipée d’un casier amiante. Les installations de stockage de déchets dangereux demandent en plus un scellé, qu’elles fournissent avec le kit d’emballage. Aucun déchet d’amiante ne va dans une installation de déchets inertes, celle des gravats (INRS).</p>
+
+  <h2>Faut-il un bordereau pour le trajet ?</h2>
+  <p>Non, pour un particulier qui dépose de l’amiante lié en déchèterie ou directement sur un site de stockage : le bordereau de suivi des déchets d’amiante (BSDA) ne lui est pas imposé (DREAL Grand Est). Le code de l’environnement écarte les ménages de cette obligation (article R. 541-45, cité par la DREAL Occitanie). Vous n’avez rien à signer (Trackdéchets) : si un bordereau est établi, c’est le site qui s’en charge. Son fonctionnement est détaillé sur la page <a href="/bsda-amiante">BSDA amiante</a>.</p>
+
+  <EncartDevis accroche="Des plaques abîmées, ou trop nombreuses pour vous en charger ? L’un de nos pros certifiés vient voir votre chantier." />
+
+  <h2>Quand faut-il un transporteur ou un pro ?</h2>
+  <p>Quatre situations sortent du transport par vos soins :</p>
+  <ul>
+    <li>le matériau est friable, cassé ou dégradé ;</li>
+    <li>la quantité dépasse ce que le site accepte d’un particulier ;</li>
+    <li>aucune installation accessible ne prend vos déchets ;</li>
+    <li>le retrait lui-même doit être confié à un pro.</li>
+  </ul>
+  <p>Une entreprise qui transporte des déchets soumis à l’ADR doit respecter cette réglementation, avec notamment des conducteurs formés pour l’amiante libre au-delà des seuils d’exemption (Prévention BTP). Vous n’avez pas à chercher ce transporteur séparément quand vous commandez le retrait : l’ADEME indique que le pro qui fait les travaux se charge d’évacuer les déchets, facture le transport et l’élimination, et vous remet le bordereau de suivi.</p>
+  <p>Vos plaques sont déjà démontées, intactes, et vous ne pouvez pas les porter ? Demandez à votre mairie ou à votre intercommunalité s’il existe un enlèvement sur rendez-vous ou une collecte ponctuelle. Si vous faites appel à un transporteur, le code de l’environnement prévoit qu’au-delà de 100 kg de déchets amiantés à bord, le trajet soit accompagné d’un récépissé de déclaration de transport de déchets dangereux (fiche OPPBTP).</p>
+  <p>Avant de signer, vérifiez sa <a href="/certification-sous-section-3">certification sous-section 3</a> et demandez que le transport et l’élimination figurent sur le devis. Leur poids dans le budget est détaillé sur la page <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+</Guide>
