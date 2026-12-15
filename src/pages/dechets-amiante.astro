@@ -1,0 +1,91 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Requête principale « déchets amiante » (320/mois, informationnelle, OpenSEO, vérifiée le 15 déc. 2026), « déchets
+// d’amiante » (30). Page 1 mobile du 15 déc. 2026 : ADEME, INRS, DREAL Grand Est, collectivités, DREETS Occitanie,
+// Prévention BTP. Angle : carte des types de déchets, de leur filière et des interdits ; le détail des déchèteries,
+// du transport et du bordereau reste dans /dechetterie-amiante, /transport-amiante et /bsda-amiante.
+// Lu le 15 déc. 2026 (résumés de pages obtenus par l’outil de lecture, textes intégraux non ouverts) : ADEME (4 nov. 2025),
+// INRS « Déchets amiantés issus du BTP » (17 oct. 2022), guide DREAL Grand Est (mars 2017), brochure des ministères
+// (décembre 2018). Points incertains : le guide DREAL Grand Est date de 2017, ses filières sont recoupées avec l’INRS ;
+// la durée de conservation du bordereau vient de ce seul guide et n’est pas reprise ici ; les sanctions pour abandon de
+// déchets ne sont pas traitées, aucune source lue ce jour ne les donne ; Légifrance non rouvert.
+// Critique indépendante du 15 déc. 2026 : tour 1 PUBLIER (7 détails appliqués).
+const sources = [
+  { titre: 'ADEME, « Que faire des déchets d’amiante ? »', url: 'https://agirpourlatransition.ademe.fr/particuliers/amenager-maison/renover/gestion-dechets-amiante', date: 'publié le 4 novembre 2025' },
+  { titre: 'INRS, « Déchets amiantés issus du BTP »', url: 'https://www.inrs.fr/metiers/environnement/filieres-dechets/dechet-amiante.html', date: 'mis à jour le 17 octobre 2022' },
+  { titre: 'DREAL Grand Est, guide de gestion des déchets amiantés', url: 'https://www.grand-est.developpement-durable.gouv.fr/IMG/pdf/20170321-plaq_guide-amiante-v4-web.pdf', date: 'fichier de mars 2017' },
+  { titre: 'Ministères de la Transition écologique et de la Cohésion des territoires, brochure « Bricolage dans votre logement : attention à l’amiante ! »', url: 'https://www.ecologie.gouv.fr/sites/default/files/documents/dgaln_plaquette_bricolage_amiante_decembre_2018_0.pdf', date: 'mars 2016, édition de décembre 2018' },
+]
+
+const faq = [
+  { question: 'Où jeter les déchets d’amiante ?', reponse: 'Nulle part avec les ordures ou les gravats. L’amiante lié et intact, comme les plaques de fibrociment, peut aller dans une déchèterie qui l’accepte ou dans une installation de stockage. Tout autre déchet d’amiante passe par un pro certifié sous-section 3 (ADEME, DREAL Grand Est).' },
+  { question: 'Peut-on mettre de l’amiante avec les gravats ?', reponse: 'Non. Le stockage des déchets amiantés dans une installation de déchets inertes, celle des gravats, est interdit depuis le 1er juillet 2012 (DREAL Grand Est). L’INRS confirme qu’aucun déchet amianté n’y est admis.' },
+  { question: 'Les déchets d’amiante sont-ils tous dangereux ?', reponse: 'Oui. Le guide de la DREAL Grand Est écrit que tous les déchets d’amiante sont des déchets dangereux, même lorsqu’ils sont liés à des matériaux inertes. L’INRS et la brochure des ministères les classent aussi dans les déchets dangereux.' },
+  { question: 'Peut-on réutiliser des plaques d’amiante retirées ?', reponse: 'Non. Le guide de la DREAL Grand Est interdit de réutiliser tout matériau contenant de l’amiante qui a été retiré, quel que soit l’usage.' },
+  { question: 'Qui est responsable de l’élimination des déchets d’un chantier ?', reponse: 'Le maître d’ouvrage, en général le propriétaire, est responsable de leur bonne élimination (DREAL Grand Est). Quand un pro fait les travaux, l’ADEME indique qu’il évacue les déchets, facture le transport et l’élimination, et remet un bordereau de suivi.' },
+]
+---
+<Guide
+  titre="Déchets amiante : filières et interdits"
+  description="Tous les déchets d’amiante sont dangereux (DREAL Grand Est). Quelle filière pour chaque déchet, ce que le particulier peut faire et ce qui est interdit."
+  chemin="/dechets-amiante"
+  rubrique="Déchets"
+  h1="Déchets d’amiante : où vont-ils, que faire et qu’est-ce qui est interdit ?"
+  chapo="Tous les déchets d’amiante sont des déchets dangereux, même l’amiante lié au ciment. Les plaques de fibrociment intactes peuvent aller dans une déchèterie qui les accepte ou dans une installation de stockage. Les déchets friables, les poussières, les filtres et les équipements de protection relèvent d’un pro certifié sous-section 3, comme nos pros. Sont interdits : les mettre avec les gravats, les réutiliser, et apporter en déchèterie autre chose que l’amiante lié."
+  publie="2026-12-15"
+  misAJour="2026-12-15"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Quels déchets sont des déchets d’amiante ?</h2>
+  <p>Le guide de la DREAL Grand Est distingue trois familles :</p>
+  <ul>
+    <li><strong>L’amiante lié à un matériau inerte</strong>, comme les plaques et tuyaux en fibrociment, tant qu’il a gardé son intégrité ;</li>
+    <li><strong>les terres amiantifères</strong>, issues de sols naturellement riches en amiante ;</li>
+    <li><strong>les autres déchets d’amiante</strong> : flocages, calorifugeages et déchets de nettoyage de chantier, comme les poussières d’aspiration et les filtres.</li>
+  </ul>
+  <p>L’INRS range aussi dans les déchets d’amiante les équipements de protection et les films utilisés sur un chantier, et la brochure des ministères y ajoute les chiffons de nettoyage. Tous sont classés dangereux : la DREAL Grand Est précise que c’est vrai « même lorsqu’ils sont liés à des matériaux inertes ». La différence entre lié et friable est expliquée sur notre page <a href="/amiante-lie-friable">amiante lié ou friable</a>.</p>
+
+  <h2>Quelle filière pour quel déchet ?</h2>
+  <p>Trois types d’installations reviennent dans les sources. Une installation de stockage de déchets non dangereux (ISDND) peut recevoir l’amiante lié dans des alvéoles dédiées, malgré son classement en déchet dangereux. Une installation de stockage de déchets dangereux (ISDD) reçoit les autres déchets d’amiante. Une installation de stockage de déchets inertes (ISDI), celle des gravats, n’en reçoit aucun. L’INRS ajoute que le traitement se limite à l’inertage, dont la vitrification, ou à l’enfouissement : la valorisation est interdite.</p>
+  <div class="tableau">
+    <table>
+      <caption>D’après la DREAL Grand Est (mars 2017) et l’INRS (17 octobre 2022).</caption>
+      <thead><tr><th scope="col">Votre déchet</th><th scope="col">Filière</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Amiante lié intact</strong> (plaques, tuyaux en fibrociment)</td><td>ISDND, alvéole dédiée, ou ISDD selon le cas</td></tr>
+        <tr><td><strong>Terres amiantifères</strong></td><td>ISDND (INRS)</td></tr>
+        <tr><td><strong>Flocage, calorifugeage</strong> et autres déchets non liés</td><td>ISDD ou vitrification</td></tr>
+        <tr><td><strong>Poussières, filtres, équipements de protection</strong></td><td>ISDD ou vitrification</td></tr>
+        <tr><td><strong>Tout déchet d’amiante</strong></td><td>Jamais en ISDI, celle des gravats</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Le choix de l’installation ne vous revient pas quand un pro fait les travaux : l’INRS indique que l’entreprise obtient avant le chantier un certificat d’acceptation préalable auprès de l’installation. Chaque lot voyage avec son bordereau de suivi, expliqué sur la page <a href="/bsda-amiante">BSDA amiante</a>.</p>
+
+  <h2>Que peut faire un particulier de ses déchets d’amiante ?</h2>
+  <p>L’ADEME distingue deux cas. Pour de petites quantités de tôles restées intactes, vous pouvez les palettiser, les filmer, les identifier et les porter vous-même vers une installation autorisée. Pour les déchets non liés ou abîmés, l’apport en déchèterie est interdit et ils doivent être confiés à un pro certifié.</p>
+  <ul>
+    <li><strong>Emballage :</strong> le plus étanche possible, avec la mention « Amiante » bien visible : les grandes plaques dans un grand sac tissé ou sur une palette bâchée, les petits déchets dans deux sacs plastiques (ADEME). Les déchets envoyés en ISDD portent en plus un scellé avec le numéro de Siret de l’emballeur (INRS), ce qui relève du pro.</li>
+    <li><strong>Où les apporter :</strong> la DREAL Grand Est estime qu’environ 10 % des déchèteries acceptent l’amiante lié des ménages. Votre commune peut vous indiquer lesquelles ; la liste existe aussi dans la base SINOE de l’ADEME. Les conditions locales sont détaillées dans notre guide <a href="/dechetterie-amiante">déchèterie et amiante</a>.</li>
+    <li><strong>Trajet :</strong> les règles de transport sont sur la page <a href="/transport-amiante">transport de déchets d’amiante</a>.</li>
+  </ul>
+  <p>Vos plaques sont encore sur le toit ? Notre guide sur les <a href="/plaque-fibrociment-amiante">plaques en fibrociment amianté</a> compare garder, démonter et évacuer.</p>
+
+  <EncartDevis accroche="Des déchets friables, cassés ou trop nombreux pour vous en charger ? L’un de nos pros certifiés les retire et les fait éliminer." />
+
+  <h2>Qu’est-ce qui est interdit avec des déchets d’amiante ?</h2>
+  <ul>
+    <li><strong>Les mettre avec les gravats.</strong> Le stockage en installation de déchets inertes est interdit depuis le 1er juillet 2012 (DREAL Grand Est). L’INRS confirme qu’aucun déchet amianté n’y est admis.</li>
+    <li><strong>Les réutiliser.</strong> Il est interdit de réutiliser tout matériau contenant de l’amiante qui a été retiré, quel que soit l’usage (DREAL Grand Est).</li>
+    <li><strong>Les valoriser.</strong> L’INRS écrit que la valorisation des déchets d’amiante est interdite.</li>
+    <li><strong>Apporter en déchèterie autre chose que de l’amiante lié intact.</strong> Tout autre déchet contenant de l’amiante y est interdit (DREAL Grand Est, ADEME).</li>
+    <li><strong>Libérer des fibres en manipulant.</strong> L’ADEME déconseille de casser, scier, percer ou brosser, demande de mouiller les déchets et de porter gants, lunettes et masque FFP3 si vous rénovez seul. Dans ce cas, elle précise que vous êtes responsable des conséquences pour vous et pour votre voisinage.</li>
+  </ul>
+
+  <h2>Qui est responsable de l’élimination des déchets ?</h2>
+  <p>Le maître d’ouvrage, en général le propriétaire, est responsable de la bonne élimination des déchets de son chantier (DREAL Grand Est). Quand vous commandez le retrait, l’ADEME indique que le pro se charge de l’évacuation, vous facture le transport et l’élimination, et vous remet un bordereau de suivi des déchets dangereux. La DREAL Grand Est précise que le maître d’ouvrage reçoit une copie du bordereau ; le fonctionnement actuel est détaillé sur la page <a href="/bsda-amiante">BSDA amiante</a>.</p>
+  <p>Demandez donc que le transport et l’élimination figurent sur le devis, et vérifiez la <a href="/certification-sous-section-3">certification sous-section 3</a> de celui qui intervient. Le poids de ces postes dans le budget est détaillé sur la page <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+</Guide>

@@ -23,7 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 28 | `/dechets-amiante` | déchets amiante (320, informationnelle), vérifiée le 9 déc. 2026 |  | Que faire de mes déchets d’amiante : qui les prend, quelles filières, et qu’est-ce qui est interdit ? (page 1 mobile du 9 déc. 2026 : ADEME, INRS, DREAL Grand Est, guides de collectivités ; risque de doublon à trancher à la rédaction avec `/dechetterie-amiante` et `/bsda-amiante` : ne garder que si l’angle « filières et interdits » tient sans redire ces deux guides) | à faire |
 | 29 | `/amiante-appartement` | amiante appartement (90, commerciale), vérifiée le 11 déc. 2026 | amiante immeuble (50) | Où se cache l’amiante dans un appartement, comment le savoir, et qui décide des travaux entre le logement et la copropriété ? (page 1 mobile du 11 déc. 2026 : service-public.fr F288, assureurs, diagnostiqueurs, FFB, Crédit agricole, Qualitel ; à distinguer de `/amiante-maison`, `/dapp-amiante` et `/amiante-location` : garder l’angle « où chercher et qui agit en copropriété ») | à faire |
 | 30 | `/reglementation-amiante` | réglementation amiante (210, informationnelle), vérifiée le 11 déc. 2026 | loi amiante (110), décret amiante (90), norme amiante (70) | Quelles règles sur l’amiante s’appliquent à un propriétaire, selon son bâtiment et son projet, et dans quels textes ? (page 1 mobile du 11 déc. 2026 : INRS, DREAL Occitanie, ARS, Légifrance, FFB, Anco ; risque de doublon à trancher à la rédaction avec `/diagnostic-amiante-obligatoire` et `/date-interdiction-amiante` : ne garder que si l’angle « carte des textes par situation » tient) | à faire |
 
@@ -70,6 +69,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/dapp-amiante` | dapp amiante (90, informationnelle), groupe avec dapp diagnostic (50), revérifiés le 11 déc. 2026 | 11 déc. 2026 (PUBLIER au tour 1) |
 | `/transport-amiante` | transport amiante (70, commerciale), groupe de 170 avec transporteur amiante (70), transport amiante particulier (20) et transport déchets amiante (10), revérifiés le 14 déc. 2026 | 14 déc. 2026 (PUBLIER au tour 2) |
 | `/desamiantage-maison` | désamiantage maison (50, informationnelle), revérifié le 14 déc. 2026 | 14 déc. 2026 (PUBLIER au tour 2) |
+| `/dechets-amiante` | déchets amiante (320, informationnelle), vérifiée le 15 déc. 2026 | 15 déc. 2026 (PUBLIER au tour 1) |
 
 ## Écartés
 

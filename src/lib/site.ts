@@ -47,6 +47,7 @@ export const PAGES_GUIDE = [
   { chemin: '/toiture-amiante-voisin', titreCourt: 'Toiture en amiante du voisin : recours' },
   { chemin: '/mastic-fenetre-amiante', titreCourt: 'Mastic de fenêtre amianté' },
   { chemin: '/bsda-amiante', titreCourt: 'BSDA amiante : le bordereau de suivi des déchets' },
+  { chemin: '/dechets-amiante', titreCourt: 'Déchets d’amiante : filières et interdits' },
   { chemin: '/dechetterie-amiante', titreCourt: 'Déchetterie et amiante' },
   { chemin: '/transport-amiante', titreCourt: 'Transport de déchets d’amiante' },
 ] as const
