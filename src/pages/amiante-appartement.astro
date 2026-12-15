@@ -1,0 +1,102 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Relu le 15 déc. 2026 : service-public.fr (fiche F288, « Vérifié le 13 octobre 2026 », lue en entier) ; pages de l’ANIL sur les
+// travaux en copropriété (« À jour au 23 octobre 2024 » pour les majorités ; l’autre page n’est pas datée). Les règles sur le DTA, le DAPP
+// et l’état amiante à la vente reprennent les guides déjà publiés /dossier-technique-amiante, /dapp-amiante et /diagnostic-amiante-obligatoire
+// (articles relus sur Légifrance ou sur copie, voir leurs commentaires de tête) ; la loi du 10 juillet 1965, art. 10, est reprise de
+// /dossier-technique-amiante (relue le 11 nov. 2026).
+// Points incertains :
+// - Aucune source officielle lue ne donne la majorité de vote propre à des travaux de retrait d’amiante en parties communes : la page
+//   renvoie au syndic et à la règle générale de l’ANIL (le vote en assemblée générale), sans fixer d’article de majorité.
+// - Le classement d’un élément en partie privative ou commune dépend du règlement de copropriété : la page ne tranche pas élément par élément.
+// - Les pages de la page 1 de Google (assureurs, diagnostiqueurs, FFB, Crédit agricole, Qualitel) n’ont pas été reprises : seules les
+//   sources officielles ont été lues.
+// - Prix : aucun chiffre ici, la page renvoie à /prix-desamiantage.
+// Relire les textes au moins une fois par an.
+const sources = [
+  { titre: 'Service-public.fr, fiche F288 « Habitat contenant de l’amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F288', date: 'vérifiée le 13 octobre 2026' },
+  { titre: 'ANIL, « Travaux et majorités » en copropriété', url: 'https://www.anil.org/votre-besoin/gerer-un-bien/copropriete/travaux-et-majorites/', date: 'page non datée, consultée le 15 décembre 2026' },
+  { titre: 'ANIL, « Règles de majorité pour les travaux en copropriété » (parole d’expert)', url: 'https://www.anil.org/parole-expert-logement-copropriete-regles-majorite-travaux/', date: 'à jour au 23 octobre 2024' },
+  { titre: 'Loi n° 65-557 du 10 juillet 1965 fixant le statut de la copropriété des immeubles bâtis, article 10', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043977284', date: 'version en vigueur depuis le 1er janvier 2023, reprise de notre guide sur le DTA' },
+]
+
+const faq = [
+  { question: 'Mon appartement contient-il de l’amiante ?', reponse: 'Cela dépend de la date du permis de construire de l’immeuble. Les obligations de repérage visent les bâtiments dont le permis a été délivré avant le 1er juillet 1997 (service-public.fr, fiche F288). Seul un repérage dit ce que contient votre logement.' },
+  { question: 'Qui paie le retrait de l’amiante dans un appartement ?', reponse: 'Celui qui porte l’obligation. Dans votre logement, c’est vous, propriétaire. Dans les parties communes, c’est le syndicat des copropriétaires, qui répartit la dépense entre les lots selon leur quote-part (loi du 10 juillet 1965, art. 10, comme l’explique notre guide sur le DTA). Locataire, voyez notre guide sur l’amiante en location.' },
+  { question: 'Puis-je faire des travaux dans mon appartement sans l’accord de la copropriété ?', reponse: 'Les travaux dans les parties privatives ne sont en principe pas soumis à l’autorisation de l’assemblée générale, sauf s’ils touchent à la structure ou aux parties communes (ANIL). Avant de percer ou de démolir un élément qui peut contenir de l’amiante, demandez au syndic le dossier technique amiante, puis faites repérer les matériaux concernés.' },
+  { question: 'Où trouver le DTA de mon immeuble ?', reponse: 'Le DTA est tenu à la disposition des occupants (service-public.fr, fiche F288). En copropriété, il est constitué par le syndicat des copropriétaires, représenté par le syndic : c’est à lui qu’il faut le demander, par écrit de préférence.' },
+  { question: 'Un pro du désamiantage peut-il repérer l’amiante dans mon appartement ?', reponse: 'Non. Le repérage est réalisé par un opérateur certifié, c’est-à-dire un diagnostiqueur (service-public.fr, fiche F288). Nos pros retirent ou confinent l’amiante une fois les matériaux repérés : ils ne font pas les diagnostics.' },
+]
+---
+<Guide
+  titre="Amiante appartement : où chercher, qui agit"
+  description="Amiante dans un appartement d’avant 1997 : où la chercher, quels dossiers demander au syndic, et qui décide des travaux entre logement et copropriété."
+  chemin="/amiante-appartement"
+  rubrique="Copropriété et logement"
+  h1="Amiante dans un appartement : où la chercher, qui décide des travaux ?"
+  chapo="Un appartement dont l’immeuble a reçu son permis de construire avant le 1er juillet 1997 peut contenir de l’amiante, dans le logement comme dans les parties communes. Pour le savoir, il faut des documents (le DAPP pour votre logement, le DTA pour l’immeuble) et, avant des travaux, un repérage par un diagnostiqueur certifié. Vous décidez des travaux dans votre logement ; le syndicat des copropriétaires décide de ceux des parties communes."
+  publie="2026-12-15"
+  misAJour="2026-12-15"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Mon appartement peut-il contenir de l’amiante ?</h2>
+  <p>Oui, si l’immeuble a obtenu son permis de construire avant le 1er juillet 1997. La fiche de service-public.fr sur l’habitat contenant de l’amiante vise les bâtiments dont le permis a été délivré avant cette date, quel que soit leur usage. Regardez le permis, pas la date de livraison ni celle de votre achat. Pour la date elle-même, voir notre guide sur la <a href="/date-interdiction-amiante">date d’interdiction de l’amiante</a>.</p>
+  <p>En copropriété, les obligations portent sur deux ensembles distincts : les parties communes, et les parties privatives, c’est-à-dire votre logement (service-public.fr, fiche F288). Les documents, les responsables et les décisions ne sont pas les mêmes, d’où les deux sections qui suivent.</p>
+
+  <h2>Où chercher l’amiante dans un appartement ?</h2>
+  <p>Les textes la cherchent en deux listes (service-public.fr, fiche F288). La <strong>liste A</strong> regroupe les flocages, les calorifugeages et les faux plafonds. La <strong>liste B</strong> couvre les parois verticales intérieures, les planchers et plafonds, les conduits, canalisations et équipements intérieurs, et les éléments extérieurs. Dans les parties privatives d’un immeuble collectif, le repérage obligatoire ne porte que sur la liste A ; la liste B se repère à la vente, ou avant des travaux.</p>
+  <p>Concrètement, voici où regarder, pièce par pièce, avec le guide qui détaille chaque matériau :</p>
+  <ul>
+    <li><strong>Murs et plafonds :</strong> enduits, plâtres et cloisons. Voir <a href="/amiante-murs-platre-enduit">l’amiante dans les murs et enduits</a>.</li>
+    <li><strong>Sols :</strong> dalles, colles et revêtements sous un carrelage ou un lino. Voir les guides sur les <a href="/retrait-dalles-sol-amiante">dalles de sol</a> et sur le <a href="/carrelage-colle-amiante">carrelage, la colle et le lino</a>.</li>
+    <li><strong>Plafonds et gaines :</strong> flocage ou calorifugeage, notamment autour des conduits. Voir <a href="/flocage-calorifugeage-amiante">flocage et calorifugeage</a>.</li>
+    <li><strong>Tuyaux et conduits :</strong> canalisations, gaines et conduits de ventilation ou de fumée. Voir <a href="/tuyau-conduit-amiante">tuyau et conduit en amiante</a>.</li>
+    <li><strong>Fenêtres :</strong> le mastic de vitrage. Voir <a href="/mastic-fenetre-amiante">mastic de fenêtre amianté</a>.</li>
+  </ul>
+  <p>L’œil ne suffit pas : seule une analyse en laboratoire confirme la présence d’amiante dans un matériau. Notre guide sur l’<a href="/analyse-amiante">analyse amiante</a> explique qui prélève. Ne grattez et ne percez rien pour « voir ».</p>
+
+  <h2>Comment savoir si mon appartement en contient ?</h2>
+  <p>Trois pistes, de la plus simple à la plus sûre :</p>
+  <ol>
+    <li><strong>Demander les dossiers existants.</strong> Votre logement a, en principe, un dossier amiante des parties privatives (le DAPP, écrit « DA-PP » sur service-public.fr). Il contient le repérage de la liste A et son suivi. Les parties communes ont leur dossier technique amiante (DTA). Détail dans nos guides sur le <a href="/dapp-amiante">DAPP</a> et sur le <a href="/dossier-technique-amiante">DTA</a>.</li>
+    <li><strong>Lire l’état amiante de la vente</strong>, si vous avez acheté. Il ne couvre pas tout : voir notre guide sur le <a href="/diagnostic-amiante-obligatoire">diagnostic amiante obligatoire</a>.</li>
+    <li><strong>Faire repérer avant tout chantier.</strong> Si vous percez, ouvrez une cloison, changez un sol ou rénovez une salle de bains, un repérage cible les matériaux que vous allez toucher. Voir le guide sur le <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>.</li>
+  </ol>
+  <p>Un DAPP ou un DTA qui ne signale rien ne garantit pas l’absence d’amiante : le premier ne vise que la liste A, et ni l’un ni l’autre ne remplace le repérage d’un chantier. Locataire, vous pouvez demander ces documents à votre bailleur : voir <a href="/amiante-location">l’amiante en location</a>.</p>
+
+  <h2>Qui est responsable : moi, le syndic ou la copropriété ?</h2>
+  <div class="tableau">
+    <table>
+      <caption>Responsabilités en copropriété, d’après service-public.fr (fiche F288, vérifiée le 13 octobre 2026) et l’ANIL (« Travaux et majorités »).</caption>
+      <thead><tr><th scope="col">Sujet</th><th scope="col">Votre logement (parties privatives)</th><th scope="col">Immeuble (parties communes)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Dossier amiante</th><td>DAPP, constitué par chaque copropriétaire</td><td>DTA, constitué par le syndicat des copropriétaires, représenté par le syndic</td></tr>
+        <tr><th scope="row">Repérage obligatoire</th><td>Liste A</td><td>Listes A et B</td></tr>
+        <tr><th scope="row">Qui fait faire les mesures et les travaux</th><td>Le propriétaire du logement</td><td>Le syndicat des copropriétaires</td></tr>
+        <tr><th scope="row">Décision de travaux</th><td>En principe sans vote de l’assemblée générale, sauf atteinte à la structure ou aux parties communes</td><td>Vote de l’assemblée générale</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Le syndic exécute les décisions du syndicat : il constitue et met à jour le DTA, mais il ne décide pas seul d’un chantier de retrait en parties communes. Le syndic ne peut agir de sa propre initiative que pour des travaux urgents de sauvegarde, en informant les copropriétaires et en convoquant aussitôt une assemblée générale (ANIL). Si vous hésitez sur le caractère privatif ou commun d’un élément (une colonne de tuyauterie, une gaine, une fenêtre), posez la question au syndic : la réponse dépend du règlement de votre copropriété.</p>
+  <p>Le DTA est une dépense du syndicat, réglée par les copropriétaires avec leurs charges selon la quote-part de leur lot (loi du 10 juillet 1965, art. 10, comme dans notre guide sur le <a href="/dossier-technique-amiante">DTA</a>).</p>
+
+  <h2>Que faire si un matériau amianté est repéré ?</h2>
+  <p>Un matériau en bon état n’impose pas de retrait : il reste en place sous surveillance. Pour la liste A, la fiche F288 distingue trois niveaux. Au premier, un diagnostiqueur surveille l’état des matériaux tous les trois ans. Au deuxième, une mesure de l’air est faite par un organisme accrédité ; au-delà de 5 fibres par litre, des travaux sont à engager. Au troisième, des mesures conservatoires sont mises en œuvre dans les deux mois, et les travaux de retrait ou de confinement se terminent dans les trois ans à compter de la réception du diagnostic.</p>
+  <p>Le retrait et le confinement sont confiés à une entreprise certifiée (service-public.fr, fiche F288) : voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>. Dans l’immeuble, c’est le syndicat qui commande, après vote. Dans votre logement, c’est vous. En attendant, ne percez pas, ne poncez pas, ne grattez pas le matériau.</p>
+  <p>Pour savoir ce qu’un chantier coûte, ne comptez pas sur un chiffre au hasard : le prix dépend du matériau, de la quantité et de l’accès. Nos repères sont dans le guide sur le <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+
+  <EncartDevis accroche="Un repérage a signalé de l’amiante dans votre appartement et un retrait est préconisé ? Faites chiffrer le chantier par l’un de nos pros certifiés sous-section 3." />
+
+  <h2>Dois-je prévenir quelqu’un avant de faire des travaux chez moi ?</h2>
+  <p>Dans votre logement, les travaux ne sont en principe pas soumis à l’autorisation de l’assemblée générale. Elle devient obligatoire s’ils touchent à la structure ou aux parties communes (ANIL). Le cas se présente vite : une cloison porteuse, une gaine ou une colonne qui traverse votre logement, la fenêtre ou la façade.</p>
+  <p>Côté amiante, la règle utile est la suivante. Avant des travaux, demandez le DTA au syndic et faites repérer les matériaux que vous allez toucher. Transmettez ensuite ces documents à toute personne qui intervient : le propriétaire communique le DAPP et le DTA aux personnes qui organisent ou font des travaux dans l’immeuble, avec une attestation écrite de l’envoi (voir nos guides sur le <a href="/dapp-amiante">DAPP</a> et le <a href="/dossier-technique-amiante">DTA</a>). Si le chantier concerne l’immeuble en entier, comme une démolition, voir notre guide sur la <a href="/demolition-amiante">démolition et l’amiante</a>.</p>
+
+  <h2>Vente et achat : ce que l’amiante change</h2>
+  <p>À la vente d’un appartement, le vendeur fournit un état mentionnant la présence ou l’absence d’amiante (service-public.fr, fiche F288, qui renvoie à la fiche F742). L’état amiante, ce que le vendeur doit joindre et la manière de lire un rapport sont détaillés dans nos guides sur le <a href="/diagnostic-amiante-obligatoire">diagnostic amiante obligatoire</a> et la <a href="/validite-diagnostic-amiante">validité du diagnostic</a>. Acheteur, demandez aussi les évaluations et travaux passés : ils disent si un matériau est suivi.</p>
+
+  <h2>Que risque-t-on si les dossiers manquent ?</h2>
+  <p>Si les mesures préconisées par un rapport ne sont pas respectées, le préfet peut mettre en demeure le propriétaire ou le syndicat de les réaliser dans un délai qu’il fixe, ou imposer une expertise. Une amende pouvant atteindre 1 500 € (3 000 € en récidive) est aussi prévue (service-public.fr, fiche F288). Le détail des dossiers et des sanctions est dans nos guides sur le <a href="/dossier-technique-amiante">DTA</a> et le <a href="/dapp-amiante">DAPP</a>.</p>
+</Guide>
