@@ -108,3 +108,5 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | combinaison amiante (480), étiquette amiante (90), stockage amiante (50) | Intention transactionnelle d’achat (OpenSEO, 11 déc. 2026) ; page 1 non lue |
 | enlever amiante soi-même (40), gaine amiante (30), recouvrir dalle amiante (30), achat maison amiante (20), désamiantage sol (20), désamiantage obligatoire (10) | Vérifiés le 11 déc. 2026 : sous le seuil de 50 |
 | désamiantage soi-même | Attire des personnes qui veulent justement ne pas faire appel à un pro |
+| amiante carrelage (170), amiante cheminée (170), amiante radiateur (30), amiante salle de bain (30), amiante avant 1997 (10), amiante dans les combles (10) | Vérifiés le 15 déc. 2026 : intention transactionnelle (OpenSEO) et sujets couverts par `/carrelage-colle-amiante` et `/tuyau-conduit-amiante`, ou sous le seuil de 50 |
+| amiante syndic, amiante copropriété travaux, amiante fenêtre, amiante cuisine, amiante sous-sol, amiante cloison | Sans volume mesurable ou sous le seuil (OpenSEO, 15 déc. 2026) ; « amiante propriétaire » : seed trop large, aucune requête de niche utilisable |
