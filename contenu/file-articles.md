@@ -23,7 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 30 | `/reglementation-amiante` | réglementation amiante (210, informationnelle), vérifiée le 11 déc. 2026 | loi amiante (110), décret amiante (90), norme amiante (70) | Quelles règles sur l’amiante s’appliquent à un propriétaire, selon son bâtiment et son projet, et dans quels textes ? (page 1 mobile du 11 déc. 2026 : INRS, DREAL Occitanie, ARS, Légifrance, FFB, Anco ; risque de doublon à trancher à la rédaction avec `/diagnostic-amiante-obligatoire` et `/date-interdiction-amiante` : ne garder que si l’angle « carte des textes par situation » tient) | à faire |
 
 ## Publiés
 
@@ -70,6 +69,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/desamiantage-maison` | désamiantage maison (50, informationnelle), revérifié le 14 déc. 2026 | 14 déc. 2026 (PUBLIER au tour 2) |
 | `/dechets-amiante` | déchets amiante (320, informationnelle), vérifiée le 15 déc. 2026 | 15 déc. 2026 (PUBLIER au tour 1) |
 | `/amiante-appartement` | amiante appartement (90, commerciale selon OpenSEO), groupe de 140 avec amiante immeuble (50), revérifiés le 15 déc. 2026 | 15 déc. 2026 (PUBLIER au tour 2) |
+| `/reglementation-amiante` | réglementation amiante (210, informationnelle), groupe de 460 avec loi amiante (110), décret amiante (70), norme amiante (70), revérifiés le 16 déc. 2026 | 16 déc. 2026 (PUBLIER au tour 1) |
 
 ## Écartés
 

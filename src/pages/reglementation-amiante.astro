@@ -1,0 +1,93 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Requête principale « réglementation amiante » (210/mois, informationnelle), secondaires « loi amiante » (110), « décret amiante » (70),
+// « norme amiante » (70) : OpenSEO, 16 déc. 2026 (page 1 mobile : INRS, DREAL Occitanie, ARS, FFB, Légifrance, Anco, Preventica).
+// Angle : carte des textes par situation (qui doit quoi, dans quel texte), avec renvoi vers le guide de chaque cas. Elle ne
+// redit pas le détail de /diagnostic-amiante-obligatoire (cas d’obligation) ni de /date-interdiction-amiante (dates).
+// Relu le 16 déc. 2026 : INRS « Amiante. Réglementation » (mise à jour le 6 oct. 2022), ministère du Travail « La prévention des risques
+// liés à l’amiante » (18 sept. 2026), code du travail R4412-97 (31 mars 2019).
+// Reprises des guides publiés du site, lues à leur source par les rédacteurs précédents et non rouvertes ce jour : articles du code de la
+// santé publique (R1334-14 à R1334-29-7, R1337-2 à R1337-5), R4412-94, R4412-129, R4412-133, arrêté du 25 juillet 2022, arrêté du 21 décembre 2021.
+// Légifrance et ecologie.gouv.fr n’ont pas pu être relus ce jour (accès refusé) : non contournés.
+// Points incertains : aucune « nouvelle loi 2026 » confirmée par une source officielle lue, la page ne l’affirme pas.
+const sources = [
+  { titre: 'INRS, « Amiante. Réglementation »', url: 'https://www.inrs.fr/risques/amiante/reglementation.html', date: 'mise à jour le 6 octobre 2022' },
+  { titre: 'Ministère du Travail, « La prévention des risques liés à l’amiante »', url: 'https://code.travail.gouv.fr/fiche-ministere-travail/amiante', date: 'mise à jour le 18 septembre 2026' },
+  { titre: 'Code du travail, article R4412-97 (champ du repérage avant travaux)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-97', date: 'version en vigueur depuis le 31 mars 2019' },
+  { titre: 'Code du travail, article R4412-129 (recours à un pro certifié)', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025818905', date: 'version en vigueur depuis le 1er juillet 2013' },
+  { titre: 'Code du travail, article R4412-133 (plan de retrait)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-133', date: 'version en vigueur depuis le 1er février 2023' },
+  { titre: 'Code de la santé publique, articles R1334-14 à R1334-29-7 (repérage dans les immeubles bâtis, DAPP, DTA, état amiante à la vente)', url: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000024117147', date: 'versions en vigueur depuis le 1er février 2012 et le 1er juillet 2021' },
+  { titre: 'Service-public.fr, fiche F288 « Habitat contenant de l’amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F288', date: 'vérifiée le 13 octobre 2026' },
+  { titre: 'Service-public.fr, fiche F742 « Diagnostic immobilier : état d’amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F742', date: 'vérifiée le 16 octobre 2026' },
+  { titre: 'Arrêté du 21 décembre 2021 relatif au bordereau de suivi des déchets d’amiante', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000044571414', date: 'en vigueur depuis le 1er janvier 2022' },
+]
+
+const faq = [
+  { question: 'Quelle loi interdit l’amiante en France ?', reponse: 'Le décret n° 96-1133 du 24 décembre 1996, modifié, interdit l’amiante, quelle que soit la variété de fibres, et les produits qui en contiennent (INRS). L’interdiction s’applique depuis 1997 : voyez la date d’interdiction de l’amiante pour le détail.' },
+  { question: 'Quel texte oblige à chercher l’amiante avant des travaux ?', reponse: 'L’article L4412-2 du code du travail, appliqué par le décret n° 2017-899 du 9 mai 2017 : le donneur d’ordre, le maître d’ouvrage ou le propriétaire fait réaliser un repérage avant l’opération (ministère du Travail). L’article R4412-97 en fixe le champ.' },
+  { question: 'Quelle règle protège ceux qui retirent l’amiante ?', reponse: 'Le décret n° 2012-639 du 4 mai 2012 a généralisé la certification pour les travaux de retrait et d’encapsulage et abaissé la valeur limite d’exposition à 10 fibres par litre sur 8 heures (ministère du Travail). Le retrait relève d’un pro certifié sous-section 3.' },
+  { question: 'Y a-t-il une nouvelle réglementation de l’amiante en 2026 ?', reponse: 'Les sources officielles consultées (INRS, ministère du Travail) ne signalent pas de nouveau texte qui change les obligations du propriétaire. Avant une vente ou des travaux, vérifiez la version en vigueur de chaque article sur Légifrance.' },
+  { question: 'Où trouver le texte exact d’un article sur l’amiante ?', reponse: 'Sur Légifrance pour les codes, décrets et arrêtés, et sur code.travail.gouv.fr pour le code du travail. Les fiches de service-public.fr et de l’INRS résument les textes sans les remplacer.' },
+]
+---
+<Guide
+  titre="Réglementation amiante : les textes selon votre situation"
+  description="Réglementation amiante : le texte qui s’applique à la vente, à la copropriété, aux travaux, au retrait et aux déchets, avec le guide de chaque cas."
+  chemin="/reglementation-amiante"
+  rubrique="Comprendre les règles"
+  h1="Réglementation amiante : quels textes s’appliquent à vous ?"
+  chapo="La réglementation de l’amiante tient en trois ensembles : le code de la santé publique pour les immeubles (repérage, dossiers, vente), le code du travail pour les travaux et leur retrait, et des arrêtés pour les déchets. Selon que vous vendez, gérez un immeuble, faites des travaux ou faites retirer de l’amiante, ce n’est pas le même texte : le décret du 24 décembre 1996 interdit l’amiante depuis 1997, et le tableau ci-dessous vous oriente."
+  publie="2026-12-16"
+  misAJour="2026-12-16"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Quels sont les grands textes sur l’amiante ?</h2>
+  <p>Il n’existe pas une « loi amiante » unique. Les règles sont réparties dans des codes, des décrets et des arrêtés, et chacune vise une situation. Les voici, avec ce qu’elles règlent.</p>
+  <div class="tableau">
+    <table>
+      <caption>D’après l’INRS (page mise à jour le 6 octobre 2022), le ministère du Travail (18 septembre 2026), service-public.fr et Légifrance.</caption>
+      <thead><tr><th scope="col">Texte</th><th scope="col">Ce qu’il règle</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Décret n° 96-1133 du 24 décembre 1996, modifié</th><td>Interdit l’amiante et les produits qui en contiennent</td></tr>
+        <tr><th scope="row">Code de la santé publique, articles R1334-14 et suivants</th><td>Repérage dans les immeubles bâtis, dossiers amiante, état amiante à la vente</td></tr>
+        <tr><th scope="row">Code du travail, article L4412-2, décret n° 2017-899 du 9 mai 2017</th><td>Repérage avant travaux, à la charge du donneur d’ordre, du maître d’ouvrage ou du propriétaire</td></tr>
+        <tr><th scope="row">Décret n° 2012-639 du 4 mai 2012</th><td>Certification pour le retrait, valeur limite de 10 fibres par litre sur 8 heures</td></tr>
+        <tr><th scope="row">Arrêté du 14 août 2012, modifié</th><td>Mesure de l’empoussièrement par des organismes accrédités</td></tr>
+        <tr><th scope="row">Arrêtés du 21 décembre 2021 et du 15 février 2016</th><td>Bordereau de suivi des déchets d’amiante, installations qui les reçoivent</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ce sont des textes opposables, que l’on trouve sur Légifrance. Pour les repères de dates (1er janvier et 1er juillet 1997), voyez la <a href="/date-interdiction-amiante">date d’interdiction de l’amiante</a>.</p>
+
+  <h2>Je vends ou je gère un immeuble : quelle règle ?</h2>
+  <p>C’est le code de la santé publique, articles R1334-14 et suivants. Il organise le repérage des matériaux, le dossier amiante des parties privatives (article R1334-29-4), le dossier technique amiante des parties communes (R1334-29-5) et l’état amiante remis à l’acheteur (R1334-29-7). Les dossiers visent les permis de construire délivrés avant le 1er juillet 1997 (service-public.fr, fiches F288 et F742).</p>
+  <ul>
+    <li><strong>À la vente :</strong> <a href="/diagnostic-amiante-obligatoire">le diagnostic amiante est obligatoire</a> pour un permis antérieur à cette date, et sa <a href="/validite-diagnostic-amiante">durée de validité</a> dépend du résultat.</li>
+    <li><strong>En copropriété ou pour un bailleur :</strong> le <a href="/dossier-technique-amiante">dossier technique amiante</a> et le <a href="/dapp-amiante">dossier des parties privatives</a> sont tenus par le propriétaire ou le syndicat.</li>
+    <li><strong>Matériaux surveillés :</strong> les <a href="/liste-a-b-c-amiante">listes A, B et C</a> fixent ce qui est repéré, et l’<a href="/evaluation-periodique-amiante">évaluation périodique</a> suit l’état des matériaux.</li>
+  </ul>
+  <p>Le propriétaire ou le syndicat des copropriétaires d’un immeuble qui ne fait pas les vérifications encourt une amende pouvant atteindre 1 500 €, 3 000 € en cas de récidive (service-public.fr, fiche F288 ; sanctions aux articles R1337-2 à R1337-5 du code de la santé publique).</p>
+
+  <h2>Je fais des travaux : quelle règle ?</h2>
+  <p>C’est le code du travail. L’article L4412-2 impose au donneur d’ordre, au maître d’ouvrage ou au propriétaire de faire rechercher l’amiante avant une opération qui risque d’y exposer des travailleurs, notamment dans un bâtiment ancien. L’article R4412-97 précise que le repérage est adapté à l’opération, et qu’un repérage déjà fait sur le même périmètre n’a pas à être refait, sauf circonstance nouvelle ou réglementation postérieure qui l’exige (code du travail, art. R4412-97).</p>
+  <p>Le repérage, ses cas d’exemption et son rapport sont détaillés dans notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>. Si l’opération est une démolition, la suite est dans <a href="/demolition-amiante">démolition et amiante</a>.</p>
+
+  <h2>Je fais retirer de l’amiante : quelle règle ?</h2>
+  <p>Le retrait et l’encapsulage relèvent de la sous-section 3 du code du travail. Le recours à un pro certifié est exigé par l’article R4412-129, et le décret du 4 mai 2012 a généralisé cette certification (ministère du Travail). Avant le chantier, le pro établit un plan de retrait (article R4412-133) et l’empoussièrement est mesuré pendant les travaux. Les travaux de sous-section 3 sont interdits aux intérimaires et aux contrats à durée déterminée, et les jeunes de moins de 18 ans en sont exclus, sauf dérogations (INRS).</p>
+  <ul>
+    <li><a href="/certification-sous-section-3">Comment vérifier une certification sous-section 3</a>, avant de signer un devis.</li>
+    <li>Le <a href="/plan-de-retrait-amiante">plan de retrait</a> et la <a href="/mesure-empoussierement-amiante">mesure d’empoussièrement</a>, qui concernent le chantier.</li>
+    <li>La <a href="/sous-section-4-amiante">sous-section 4</a>, pour les interventions sur des matériaux susceptibles de libérer des fibres, dont les exigences sont moindres que pour le retrait.</li>
+  </ul>
+
+  <EncartDevis accroche="Le repérage a trouvé de l’amiante à retirer : faites chiffrer le chantier par l’un de nos pros certifiés sous-section 3." />
+
+  <h2>Et les déchets d’amiante ?</h2>
+  <p>Les déchets d’amiante suivent leur propre réglementation. L’arrêté du 21 décembre 2021 encadre le bordereau de suivi des déchets d’amiante, et l’INRS rappelle que seules certaines installations les acceptent : les installations de stockage de déchets dangereux et la vitrification les reçoivent tous, les installations de déchets inertes sont exclues. Le détail pour un particulier est dans <a href="/dechets-amiante">déchets d’amiante : filières et interdits</a>, le bordereau dans <a href="/bsda-amiante">BSDA amiante</a>, le transport dans <a href="/transport-amiante">transport de déchets d’amiante</a>.</p>
+
+  <h2>Comment savoir si un texte a changé ?</h2>
+  <p>Une règle peut évoluer sans que les fiches de synthèse soient mises à jour : la page de l’INRS citée plus haut date de 2022. Ouvrez l’article sur Légifrance et regardez sa « version en vigueur ». Nous n’avons pas relevé, dans les sources officielles consultées, de nouveau texte qui change les obligations du propriétaire ; en cas de doute, un notaire, un diagnostiqueur certifié ou la DREETS de votre région vous diront ce qui s’applique à votre dossier. Pour le budget d’un chantier, voyez le <a href="/prix-desamiantage">prix du désamiantage</a>.</p>
+</Guide>

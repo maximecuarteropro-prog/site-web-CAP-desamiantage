@@ -18,6 +18,7 @@ export const PAGES_GUIDE = [
   { chemin: '/amiante-appartement', titreCourt: 'Amiante dans un appartement : où chercher, qui agit' },
   { chemin: '/desamiantage-maison', titreCourt: 'Désamiantage d’une maison : étapes et rôles' },
   { chemin: '/date-interdiction-amiante', titreCourt: 'Date d’interdiction de l’amiante' },
+  { chemin: '/reglementation-amiante', titreCourt: 'Réglementation amiante : les textes selon votre situation' },
   { chemin: '/amiante-murs-platre-enduit', titreCourt: 'Amiante dans les murs et enduits' },
   { chemin: '/reconnaitre-toiture-amiante', titreCourt: 'Reconnaître une toiture en amiante' },
   { chemin: '/shingle-amiante', titreCourt: 'Shingle et amiante : bardeaux bitumineux' },
