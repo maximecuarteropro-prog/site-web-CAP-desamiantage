@@ -1,0 +1,123 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Écrit le 17 déc. 2026 par la tâche « Article SEO du jour ». Requêtes « amiante risque » (880 recherches par mois),
+// « amiante danger » et « amiante dangereux » (590 chacune, volume partagé), « exposition amiante » (170) et
+// « respirer amiante une fois » (140), toutes informationnelles, vérifiées le même jour sur OpenSEO. Page 1 mobile du
+// 17 déc. 2026 : ameli.fr, INRS, notre-environnement.gouv.fr, Assurance Prévention, ARS Auvergne-Rhône-Alpes, BRGM, pages
+// santé. Elles disent toutes que le danger vient des fibres respirées ; aucune ne dit au propriétaire quoi faire selon
+// l’état de son matériau : c’est l’angle de la page. Pas de liste de maladies (règle « pas d’angle peur ») : la page parle
+// de « maladies respiratoires graves » et renvoie les questions de santé au médecin.
+// Différence avec les sujets écartés : « santé » (« j’ai respiré de l’amiante ») a été écarté comme sujet médical ; ici, la
+// question est celle du propriétaire (quand le matériau devient-il dangereux, que faire), et la seule réponse santé reste
+// générale. Différence avec /amiante-maison : celui-ci dit où chercher dans une maison ; celui-là, quand le risque existe,
+// dans tout bâtiment, et que faire après une exposition accidentelle.
+// Relus le 17 déc. 2026 : brochure des ministères « Bricolage dans votre logement » (PDF entier, couverture de mars 2016,
+// dernière page « édition décembre 2018 », signée Transition écologique et Cohésion des territoires) ; INRS « Amiante. Ce qu’il
+// faut retenir » (mis à jour le 6 oct. 2022) ; Assurance Prévention « Logement et amiante » (7 nov. 2026) ; ARS
+// Auvergne-Rhône-Alpes (14 janv. 2026), lue aux deux tiers environ, la fin par résumé.
+// Repris des guides publiés, non rouverts ce jour : DREETS Pays de la Loire (janv. 2023, haute pression « absolument à
+// proscrire »), code de la santé publique R1334-26 à R1334-29-3 et code du travail R4412-100, L4412-2 et R4412-137, déjà
+// contrôlés par la critique sur /mesure-empoussierement-amiante, /flocage-calorifugeage-amiante et /amiante-maison.
+// Critique tour 1 (17 déc. 2026) : CORRIGER. Corrigés : « seul un diagnostiqueur » adouci, gestes après exposition présentés comme
+// les précautions de chantier de la brochure, seuil de 5 fibres rattaché à R1334-27 à R1334-29 (Légifrance en 403, à relire), et
+// les détails (titre avec « risques », « cancer » retiré, outils, auteurs et date des sources, répétitions avec /amiante-maison).
+// Critique tour 2 (17 déc. 2026) : PUBLIER, détail appliqué (« s’appuient sur »).
+// Écart noté : la DREETS Pays de la Loire donne une latence très variable, jusqu’à 30 à 50 ans ; la page garde 20 à 40 ans
+// (brochure, Assurance Prévention, ARS).
+// Non lus : ameli.fr (deux adresses en 404), page du BRGM Corse (404). Aucune source lue ne donne de seuil d’exposition sans
+// risque pour la population, ni de conduite médicale après une exposition ponctuelle : la page n’en invente pas.
+const sources = [
+  { titre: 'Ministère de la Transition écologique et solidaire et ministère de la Cohésion des territoires, brochure « Bricolage dans votre logement : attention à l’amiante ! »', url: 'https://www.notre-environnement.gouv.fr/IMG/pdf/dgaln_plaque8f26.pdf', date: 'mars 2016, édition de décembre 2018, relue le 17 décembre 2026' },
+  { titre: 'INRS, « Amiante. Ce qu’il faut retenir »', url: 'https://www.inrs.fr/risques/amiante/ce-qu-il-faut-retenir.html', date: 'mis à jour le 6 octobre 2022, relu le 17 décembre 2026' },
+  { titre: 'Assurance Prévention, « Logement et amiante : que faut-il savoir ? »', url: 'https://www.assurance-prevention.fr/logement-amiante', date: 'publié le 7 novembre 2026, relu le 17 décembre 2026' },
+  { titre: 'ARS Auvergne-Rhône-Alpes, « Amiante : propriétaires, quelles sont vos obligations ? »', url: 'https://auvergne-rhone-alpes.ars.sante.fr/amiante-proprietaires-quelles-sont-vos-obligations', date: 'daté du 14 janvier 2026, relu le 17 décembre 2026' },
+  { titre: 'DREETS Pays de la Loire, « Amiante chez les particuliers : une affaire de professionnels ! »', url: 'https://pays-de-la-loire.dreets.gouv.fr/sites/pays-de-la-loire.dreets.gouv.fr/IMG/pdf/document_particuliers_version_janvier__2023-5.pdf', date: 'janvier 2023 (3e édition)' },
+  { titre: 'Code de la santé publique, articles R1334-26 à R1334-29-3 (obligations selon les résultats du repérage)', url: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072665/LEGISCTA000024116903', date: 'version en vigueur depuis le 1er février 2012' },
+  { titre: 'Code du travail, article R4412-100 (valeur limite d’exposition professionnelle)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-100', date: 'version en vigueur depuis le 1er juillet 2012' },
+  { titre: 'Code du travail, article L4412-2 (recherche d’amiante avant travaux)', url: 'https://code.travail.gouv.fr/code-du-travail/l4412-2', date: 'version en vigueur depuis le 10 août 2016' },
+  { titre: 'Code du travail, article R4412-137 (transmission du plan de retrait)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-137', date: 'version en vigueur depuis le 1er février 2023' },
+]
+
+const faq = [
+  { question: 'L’amiante est-il dangereux si on n’y touche pas ?', reponse: 'Le risque est alors très faible. Tant que les matériaux qui contiennent de l’amiante sont en bon état, le risque de respirer des fibres est très faible (Assurance Prévention). Il apparaît quand le matériau s’use, se dégrade ou qu’on le perce, le ponce, le découpe ou le casse (brochure des ministères ; ARS Auvergne-Rhône-Alpes).' },
+  { question: 'Une toiture en fibrociment amianté est-elle dangereuse ?', reponse: 'Pas tant qu’elle est en bon état et que personne n’y touche. Elle le devient quand on la démousse au jet haute pression, qu’on la perce ou qu’on la découpe, ou si des plaques se brisent. Le jet sous pression provoque une forte libération de fibres (brochure des ministères) et la DREETS Pays de la Loire le juge « absolument à proscrire » sur une toiture amiantée.' },
+  { question: 'Combien de temps après une exposition les maladies apparaissent-elles ?', reponse: 'En général 20 à 40 ans après le début de l’exposition, selon la brochure des ministères, Assurance Prévention et l’ARS Auvergne-Rhône-Alpes. L’INRS précise que la répétition de l’exposition augmente la probabilité de tomber malade. Pour toute question sur votre santé, parlez-en à votre médecin.' },
+  { question: 'Un masque suffit-il pour travailler sur un matériau amianté ?', reponse: 'Non. Le masque FFP3 bien ajusté n’est qu’une des précautions que la brochure des ministères demande pour une intervention exceptionnelle et limitée, avec la combinaison, les gants, le matériau humidifié et les outils lents. Le retrait et le confinement reviennent pour la plupart à des pros certifiés.' },
+  { question: 'Qui indemnise une personne malade à cause de l’amiante ?', reponse: 'L’INRS indique que toute personne victime des effets de l’amiante peut obtenir une indemnisation auprès du Fonds d’indemnisation des victimes de l’amiante (FIVA).' },
+]
+---
+<Guide
+  titre="Amiante : risques, quand est-il dangereux, que faire ?"
+  description="L’amiante n’est dangereux que si ses fibres sont respirées : matériau intact ou abîmé, gestes à proscrire, seuil de 5 fibres par litre et quoi faire chez vous."
+  chemin="/amiante-danger"
+  rubrique="Risque"
+  h1="Amiante : risques, quand est-il dangereux, que faire ?"
+  chapo="L’amiante est dangereux quand on respire ses fibres, et il n’en libère que s’il s’use, se dégrade ou qu’on le perce, le ponce, le découpe, le casse ou le nettoie au jet haute pression. Un matériau en bon état auquel personne ne touche présente un risque très faible : vous pouvez le garder et le surveiller. S’il est abîmé ou si des travaux vont le toucher, évitez d’intervenir vous-même : faites-le vérifier par un diagnostiqueur certifié, puis confiez le retrait ou le confinement à un pro certifié."
+  publie="2026-12-17"
+  misAJour="2026-12-17"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Pourquoi l’amiante est-il dangereux ?</h2>
+  <p>Parce que ses fibres se respirent sans qu’on les voie. Elles sont 400 à 500 fois plus fines qu’un cheveu et invisibles dans les poussières (ARS Auvergne-Rhône-Alpes). Une fois inhalées, elles se déposent dans les poumons et l’organisme a beaucoup de mal à les éliminer (brochure des ministères « Bricolage dans votre logement »).</p>
+  <p>Elles peuvent provoquer des maladies respiratoires graves, qui se déclarent en général 20 à 40 ans après le début de l’exposition (brochure des ministères ; Assurance Prévention). C’est pour cette raison que l’amiante est totalement interdit en France depuis 1997. Il reste pourtant présent dans de très nombreux bâtiments construits avant cette date (brochure des ministères).</p>
+  <p>Le point qui compte pour vous : selon l’ARS Auvergne-Rhône-Alpes, les risques liés à l’amiante sont uniquement dus à l’inhalation de fibres libérées dans l’air. Un matériau amianté n’est donc pas dangereux par sa seule présence. Il le devient quand il libère des fibres.</p>
+
+  <h2>Quand l’amiante devient-il dangereux ?</h2>
+  <p>Les fibres se libèrent en cas d’usure anormale du matériau ou lors d’une intervention qui le dégrade (brochure des ministères). Le risque dépend donc de l’état du matériau et de ce qu’on lui fait.</p>
+  <div class="tableau">
+    <table>
+      <caption>Le risque selon la situation, d’après la brochure des ministères « Bricolage dans votre logement » (édition de décembre 2018), Assurance Prévention (7 novembre 2026), l’ARS Auvergne-Rhône-Alpes (14 janvier 2026) et la DREETS Pays de la Loire (janvier 2023).</caption>
+      <thead><tr><th scope="col">Situation</th><th scope="col">Ce qui se passe</th><th scope="col">Niveau de risque</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Matériau en bon état, personne n’y touche</th><td>Ni usure ni intervention : le risque d’inhalation est très faible (Assurance Prévention)</td><td>Très faible</td></tr>
+        <tr><th scope="row">Matériau qui s’use ou se dégrade</th><td>Un matériau qui se dégrade libère des fibres (ARS). Exemples : plaques fendues, dalles qui se décollent, isolant de tuyau qui s’effrite</td><td>À faire vérifier sans tarder</td></tr>
+        <tr><th scope="row">Perçage, ponçage, découpe, friction</th><td>L’intervention dégrade le matériau et peut conduire à des expositions importantes sans précautions renforcées (brochure des ministères)</td><td>Élevé, pour vous et vos proches</td></tr>
+        <tr><th scope="row">Outil mécanique rapide (scie circulaire, perceuse…)</th><td>Il tourne à haut régime et produit beaucoup de poussière (brochure des ministères)</td><td>Élevé</td></tr>
+        <tr><th scope="row">Jet haute pression sur une toiture amiantée</th><td>Forte libération de fibres (brochure des ministères) ; « absolument à proscrire » (DREETS Pays de la Loire)</td><td>Élevé</td></tr>
+        <tr><th scope="row">Balai ou aspirateur domestique sur des débris</th><td>Le filtre ne retient pas les petites fibres, qui sont rejetées dans toute la pièce (brochure des ministères)</td><td>Élevé</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Tous les matériaux ne se valent pas : un flocage ou un calorifugeage peut lâcher des fibres sous l’effet d’un choc ou d’une vibration, alors que le fibrociment tient tant qu’il est intact. Le détail est dans notre guide sur l’<a href="/amiante-lie-friable">amiante lié ou friable</a>. Pour savoir où chercher chez vous, de la toiture à la cave, voyez <a href="/amiante-maison">l’amiante dans une maison</a>.</p>
+
+  <h2>Respirer de l’amiante une fois, est-ce grave ?</h2>
+  <p>Aucune des sources citées ici ne fixe de seuil en dessous duquel respirer des fibres serait sans risque, et le risque grandit avec la répétition. L’INRS écrit que certaines maladies peuvent survenir après de faibles expositions, et que la répétition de l’exposition augmente la probabilité de tomber malade. L’ARS Auvergne-Rhône-Alpes dit de même : la durée de l’exposition, ou sa répétition, augmente la probabilité de tomber malade.</p>
+  <p>Si vous avez percé, poncé ou cassé un matériau suspect, la priorité est d’éviter d’autres expositions, pour vous et pour ceux qui vivent avec vous. La brochure des ministères ne décrit pas de conduite après une exposition accidentelle : les gestes ci-dessous s’appuient sur ses précautions de chantier, qui limitent la dispersion des fibres.</p>
+  <ol>
+    <li><strong>Arrêtez le travail</strong> et tenez à distance les personnes non concernées (la brochure demande ce second point pendant les travaux).</li>
+    <li><strong>Nettoyez au chiffon humide,</strong> jamais au balai ni à l’aspirateur domestique, puis jetez le chiffon (brochure des ministères).</li>
+    <li><strong>Douchez-vous</strong> en portant une attention particulière à vos cheveux (brochure des ministères). La brochure rappelle que les fibres peuvent s’accrocher aux vêtements.</li>
+    <li><strong>Gardez les débris à part,</strong> dans un sac étanche marqué « amiante » : ce sont des déchets dangereux (brochure des ministères). Notre guide des <a href="/dechets-amiante">déchets d’amiante</a> dit où les apporter.</li>
+    <li><strong>Faites vérifier le matériau</strong> avant d’y retoucher : en cas de doute, faites appel à un diagnostiqueur certifié (brochure des ministères ; Assurance Prévention).</li>
+  </ol>
+  <p>Pour toute question sur votre santé, c’est votre médecin qu’il faut interroger.</p>
+
+  <h2>Vivre avec de l’amiante : à partir de quel niveau faut-il agir ?</h2>
+  <p>Le risque se mesure dans l’air, en fibres par litre. Deux seuils existent, mais ils ne visent pas les mêmes personnes :</p>
+  <ul>
+    <li><strong>5 fibres par litre</strong> pour les occupants d’un bâtiment. Quand un flocage, un calorifugeage ou un faux plafond amianté est en état moyen, le propriétaire fait mesurer l’air ; au-delà de ce seuil, il doit faire retirer ou confiner le matériau (code de la santé publique, art. R1334-27 à R1334-29). Ces obligations visent les immeubles et les autres bâtiments, pas la maison individuelle (art. R1334-26).</li>
+    <li><strong>10 fibres par litre</strong>, en moyenne sur huit heures, pour ceux qui travaillent sur l’amiante : c’est la valeur limite d’exposition des travailleurs (code du travail, art. R4412-100).</li>
+  </ul>
+  <p>Dans une maison individuelle, aucune mesure de l’air n’est donc prévue en dehors d’un chantier. Le bon réflexe reste de regarder l’état des matériaux et d’éviter de les solliciter. Qui fait ces mesures, quand et à quel prix : voyez notre guide de la <a href="/mesure-empoussierement-amiante">mesure d’empoussièrement amiante</a>.</p>
+
+  <h2>Que faire selon votre situation ?</h2>
+  <h3>Le matériau est en bon état</h3>
+  <p>Gardez-le et regardez de temps en temps s’il se dégrade. Pour une toiture, les options vont de la surveillance au retrait : voyez <a href="/toiture-amiante-que-faire">toiture en amiante : que faire ?</a></p>
+  <h3>Vous avez un doute sur un matériau</h3>
+  <p>Commencez par les documents : le diagnostic amiante remis à l’achat, pour un logement acheté après le 1er septembre 2002, et ceux établis à la construction (brochure des ministères). En cas de doute, faites appel à un diagnostiqueur certifié plutôt que de casser un morceau pour le faire analyser.</p>
+  <h3>Le matériau est abîmé ou cassé</h3>
+  <p>Appliquez les premiers gestes décrits plus haut, puis faites intervenir un pro : toute intervention directe sur un matériau amianté est fortement déconseillée, notamment sur les flocages et les calorifugeages (brochure des ministères). Après une tempête ou un sinistre, le délai du chantier peut être raccourci : voyez <a href="/amiante-maison">l’amiante dans une maison</a>.</p>
+  <h3>Vous préparez des travaux</h3>
+  <p>Faites d’abord rechercher l’amiante dans la zone des travaux : dès qu’un pro intervient, ce repérage est obligatoire et c’est vous qui le commandez (code du travail, art. L4412-2). Tout est expliqué dans notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>.</p>
+  <h3>Vous voulez supprimer le risque</h3>
+  <p>Le retrait et le confinement des matériaux amiantés demandent pour la plupart des pros certifiés (brochure des ministères). Le pro prépare un <a href="/plan-de-retrait-amiante">plan de retrait</a> et le transmet au moins 30 jours avant le chantier (art. R4412-137). Avant de signer, voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>, et les fourchettes par matériau sont sur notre page <a href="/prix-desamiantage">prix du désamiantage au m²</a>.</p>
+
+  <EncartDevis accroche="Un matériau amianté abîmé ou des travaux à prévoir : l’un de nos pros certifiés vient voir et chiffre le retrait." />
+
+  <h2>Pourquoi ne pas le retirer vous-même ?</h2>
+  <p>Sans formation, il est difficile de travailler en limitant au maximum la libération de fibres (brochure des ministères). Celui qui intervient lui-même est responsable des conséquences pour lui et pour son voisinage, et l’intervention directe d’un particulier doit rester exceptionnelle et limitée. La brochure de la DREETS Pays de la Loire le résume dans son titre : l’amiante chez les particuliers est « une affaire de professionnels ».</p>
+  <p>Si vous devez malgré tout intervenir sur un petit élément, voici les précautions de la brochure des ministères : combinaison et gants jetables, masque FFP3 bien ajusté, matériau humidifié avant de commencer, outils manuels ou lents, pièces dévissées plutôt que cassées, nettoyage au chiffon humide et douche à la fin. Pour une toiture, une façade ou un sol entier, faites appel à un pro certifié.</p>
+</Guide>

@@ -15,6 +15,7 @@ export const PAGES_GUIDE = [
   { chemin: '/aides-desamiantage', titreCourt: 'Aides au désamiantage' },
   { chemin: '/desamiantage-toiture-amiante', titreCourt: 'Désamiantage de toiture' },
   { chemin: '/amiante-maison', titreCourt: 'Amiante dans une maison' },
+  { chemin: '/amiante-danger', titreCourt: 'Amiante : quand est-il dangereux ?' },
   { chemin: '/amiante-appartement', titreCourt: 'Amiante dans un appartement : où chercher, qui agit' },
   { chemin: '/desamiantage-maison', titreCourt: 'Désamiantage d’une maison : étapes et rôles' },
   { chemin: '/date-interdiction-amiante', titreCourt: 'Date d’interdiction de l’amiante' },
