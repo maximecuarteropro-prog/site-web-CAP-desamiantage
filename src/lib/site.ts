@@ -18,6 +18,7 @@ export const PAGES_GUIDE = [
   { chemin: '/amiante-danger', titreCourt: 'Amiante : quand est-il dangereux ?' },
   { chemin: '/amiante-appartement', titreCourt: 'Amiante dans un appartement : où chercher, qui agit' },
   { chemin: '/desamiantage-maison', titreCourt: 'Désamiantage d’une maison : étapes et rôles' },
+  { chemin: '/desamiantage-definition', titreCourt: 'Désamiantage : définition et qui peut le faire' },
   { chemin: '/date-interdiction-amiante', titreCourt: 'Date d’interdiction de l’amiante' },
   { chemin: '/reglementation-amiante', titreCourt: 'Réglementation amiante : les textes selon votre situation' },
   { chemin: '/amiante-murs-platre-enduit', titreCourt: 'Amiante dans les murs et enduits' },
