@@ -8,10 +8,10 @@ import EncartDevis from '@/components/EncartDevis.astro'
 // Lu le 29 déc. 2026 : fiche RESTORE B1.3 du CSTB (PDF en entier) ; arrêt de la cour d’appel de Lyon du 6 juin 2017 (texte sur
 // Doctrine) ; article d’Infodiag du 4 avril 2023 ; brochure des ministères « Bricolage dans votre logement » ; INRS, ED 4276 ;
 // fiches Justice.fr « Habitat contenant de l’amiante » et « Diagnostic immobilier » ; ABC Travaux (mur en fibrociment).
-// Repris des guides publiés du site, non rouverts ce jour : code du travail (L4412-2, R4412-94, R4412-129, R4412-137), logigramme de la DGT,
+// Repris des guides publiés du site, non rouverts ce jour : code du travail (L4412-2, R4412-94, R4412-97, R4412-129, R4412-137), logigramme de la DGT,
 // brochure de la DREETS Pays de la Loire, fourchettes de /prix-desamiantage (relevées le 29 oct. 2026).
 // Points incertains : aucune source publique lue ne recense l’amiante par modèle ou par année chez Phénix ; la fiche du CSTB n’en parle pas.
-// Les guides de la page 1 affirment, sans source, que les plaques de béton en contiennent : la page ne le reprend pas. L’arrêt de la Cour de
+// Les guides de la page 1 affirment, sans source, que les plaques de béton en contiennent : la page le signale et conseille l’analyse. L’arrêt de la Cour de
 // cassation du 16 mars 2023 n’a pas pu être ouvert (accès refusé) : il est cité d’après Infodiag, et la maison n’y est pas dite Phénix.
 const sources = [
   { titre: 'CSTB et Pouget Consultants, fiche RESTORE B1.3 « Maison industrialisée type Phénix, 1970 - 1981 » (Pro’Réno)', url: 'https://www.proreno.fr/documents/maison-industrialisee-type-phenix-b13-fiche-restore', date: 'publiée le 16 mai 2025' },
@@ -21,7 +21,8 @@ const sources = [
   { titre: 'INRS, « Fiche métier amiante », ED 4276', url: 'https://www.inrs.fr/dam/jcr:63f12b62-3e94-49f4-ab4a-66b212c3518c/ed4276.pdf', date: '2e édition, octobre 2016' },
   { titre: 'Justice.fr, fiche « Diagnostic immobilier : état d’amiante ou “diagnostic amiante” » (contenu repris de service-public.fr)', url: 'https://www.justice.fr/fiche/diagnostic-immobilier-etat-amiante-diagnostic-amiante', date: 'mise à jour le 6 décembre 2024' },
   { titre: 'Justice.fr, fiche « Habitat contenant de l’amiante » (contenu repris de service-public.fr)', url: 'https://www.justice.fr/fiche/habitat-contenant-amiante', date: 'mise à jour le 5 mars 2025' },
-  { titre: 'Code du travail, article L4412-2 (recherche d’amiante avant travaux)', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033013763', date: 'version en vigueur depuis le 10 août 2016' },
+  { titre: 'Code du travail, article L4412-2 (recherche d’amiante avant travaux)', url: 'https://code.travail.gouv.fr/code-du-travail/l4412-2', date: 'version en vigueur depuis le 10 août 2016' },
+  { titre: 'Code du travail, article R4412-97 (champ du repérage avant travaux)', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038322515', date: 'version en vigueur depuis le 31 mars 2019' },
   { titre: 'Code du travail, article R4412-129 (recours à une entreprise certifiée)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-129', date: 'version en vigueur depuis le 1er juillet 2013' },
   { titre: 'Code du travail, article R4412-137 (transmission du plan de retrait)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-137', date: 'version en vigueur depuis le 1er février 2023' },
   { titre: 'Direction générale du travail, logigramme « Distinction sous-section 3 / sous-section 4 pour les opérations sur des immeubles »', url: 'https://www.normandie.developpement-durable.gouv.fr/IMG/pdf/logigramme_amiante_SS3_SS4_immeubles_DGT_04122013.pdf', date: '4 décembre 2013' },
@@ -29,7 +30,7 @@ const sources = [
 ]
 
 const faq = [
-  { question: 'Une maison Phénix des années 1980 ou 1990 peut-elle contenir de l’amiante ?', reponse: 'Oui, si elle a été construite avant le 1er janvier 1997, date de l’interdiction en France. Une construction plus récente réduit la liste des matériaux suspects, mais pas à zéro. Le repérage répond pour votre maison, l’année seule ne suffit pas.' },
+  { question: 'Une maison Phénix des années 1980 ou 1990 peut-elle contenir de l’amiante ?', reponse: 'Oui, si elle a été construite avant le 1er janvier 1997, date de l’interdiction en France. Même à la fin de cette période, l’année seule ne permet pas d’exclure l’amiante : c’est le repérage qui répond pour votre maison.' },
   { question: 'Comment savoir si ma maison est une maison Phénix ?', reponse: 'Cherchez le nom du constructeur dans l’acte de vente et les documents de construction. Dans l’affaire jugée à Lyon en 2017, c’est l’annexe « origine de propriété » d’un acte antérieur qui citait la société Phénix. Côté bâti, le CSTB décrit une ossature métallique légère et des panneaux de béton préfabriqués. Les joints visibles entre les panneaux sont un indice, sauf si un crépi ou une peinture les cache.' },
   { question: 'Peut-on percer un mur de maison Phénix pour fixer un meuble ou un store ?', reponse: 'Vérifiez d’abord ce que vous percez : béton, plaque de fibrociment, enduit ou cloison. En cas de doute, faites analyser le matériau avant. S’il est amianté, le perçage libère des fibres : confiez-le à un pro formé à la sous-section 4. La brochure des ministères demande que l’intervention directe d’un particulier sur l’amiante reste exceptionnelle et limitée.' },
   { question: 'Faut-il renoncer à acheter une maison Phénix à cause de l’amiante ?', reponse: 'Pas pour cette seule raison. Lisez l’état amiante remis par le vendeur, regardez les matériaux et les zones non visitées, puis faites chiffrer vos travaux avant de faire une offre. La présence d’amiante n’empêche pas la vente, mais l’acquéreur informé prend à ses frais les obligations qui y sont liées (Justice.fr, fiche mise à jour le 6 décembre 2024).' },
@@ -41,7 +42,7 @@ const faq = [
   chemin="/maison-phenix-amiante"
   rubrique="Maison"
   h1="Maison Phénix et amiante : où le chercher, et que faire ?"
-  chapo="Une maison Phénix construite avant 1997 peut contenir de l’amiante, mais ce n’est pas automatique : ses murs sont en panneaux de béton, et l’amiante se cherche surtout dans les plaques de fibrociment, la toiture, les sols, les conduits et les cloisons. Seule l’analyse d’un échantillon tranche, matériau par matériau. S’il y en a et qu’il est en bon état, rien ne vous oblige à le retirer ; avant des travaux confiés à un pro, en revanche, le repérage amiante est obligatoire."
+  chapo="Une maison Phénix construite avant 1997 peut contenir de l’amiante, mais ce n’est pas automatique : il se cherche dans les façades, la toiture, les sols, les conduits et les cloisons. Seule l’analyse d’un échantillon tranche, matériau par matériau. S’il y en a et qu’il est en bon état, rien ne vous oblige à le retirer ; avant des travaux confiés à un pro, en revanche, le repérage amiante est obligatoire."
   publie="2026-12-29"
   misAJour="2026-12-29"
   sources={sources}
@@ -49,11 +50,12 @@ const faq = [
 >
   <h2>Une maison Phénix de 1970 contient-elle forcément de l’amiante ?</h2>
   <p>Non. Elle date d’une période où l’amiante était courant dans le bâtiment, ce qui le rend possible, pas certain. Le Centre scientifique et technique du bâtiment (CSTB) a consacré une fiche à la « maison industrialisée type Phénix » de 1970 à 1981, qui représente environ 250 000 logements. Il y décrit les murs, les planchers et les risques liés aux matériaux, sans un mot sur l’amiante. Ce silence ne prouve pas qu’il n’y en a pas : la fiche parle surtout de rénovation énergétique.</p>
-  <p>Nous n’avons trouvé aucune liste publique des matériaux amiantés par modèle ou par année chez ce constructeur. Méfiez-vous donc des pages qui annoncent un taux ou une certitude : deux maisons du même modèle ont pu recevoir des sols, une couverture ou des conduits différents, puis être rénovées. La seule date qui compte est celle de l’<a href="/date-interdiction-amiante">interdiction de l’amiante</a>, le 1er janvier 1997.</p>
+  <p>Nous n’avons trouvé aucune liste publique des matériaux amiantés par modèle ou par année chez ce constructeur. Méfiez-vous donc des pages qui annoncent un taux ou une certitude : deux maisons du même modèle ont pu recevoir des sols, une couverture ou des conduits différents, puis être rénovées. Pour savoir si l’amiante est possible, la date repère est celle de l’<a href="/date-interdiction-amiante">interdiction de l’amiante</a>, le 1er janvier 1997.</p>
 
   <h2>Les murs d’une maison Phénix sont-ils en amiante ?</h2>
-  <p>Leur structure, non : elle est en métal et en béton. Le CSTB décrit le procédé d’origine comme une ossature métallique légère, posée sur un socle en béton, et une enveloppe de panneaux de béton préfabriqués, assemblés par rainures et languettes et agrafés sur la structure. Un arrêt de la cour d’appel de Lyon du 6 juin 2017 relève, dans une maison Phénix, des plaques de béton de 3 cm d’épaisseur fixées sur une ossature.</p>
-  <p>La confusion vient d’un autre matériau, l’amiante-ciment, ou fibrociment : lui aussi est gris, lui aussi se pose en plaques. L’INRS le cite, dans le bâtiment en général, en bardage de façade et en plaques peintes posées sur les murs intérieurs. Sous un crépi ou une peinture, l’œil ne fait pas la différence. Tant que rien n’a été analysé, ne concluez ni dans un sens ni dans l’autre.</p>
+  <p>Rien ne permet de l’affirmer, ni de l’exclure sans analyse. Les sources techniques que nous avons lues décrivent une structure en métal et en béton, sans parler d’amiante. À l’origine, selon le CSTB, le procédé associe une ossature métallique légère, posée sur un socle en béton, et une enveloppe de panneaux de béton préfabriqués, assemblés par rainures et languettes et agrafés sur la structure. Un arrêt de la cour d’appel de Lyon du 6 juin 2017 relève, dans une maison Phénix, des plaques de béton de 3 cm d’épaisseur fixées sur une ossature.</p>
+  <p>Certains guides en ligne affirment que ces plaques de béton contiennent de l’amiante, sans citer de source. Dans le doute, faites analyser le panneau, son enduit et ses joints avant de les percer.</p>
+  <p>Ne confondez pas ces panneaux avec l’amiante-ciment, un fibrociment qui contient de l’amiante : lui aussi est gris, lui aussi se pose en plaques. L’INRS le cite, dans le bâtiment en général, en bardage de façade et en plaques peintes posées sur les murs intérieurs. Sous un crépi ou une peinture, l’œil ne fait pas la différence.</p>
 
   <h2>Où chercher l’amiante dans une maison Phénix ?</h2>
   <p>Les endroits à vérifier sont ceux de toute maison de cette époque. Le tableau reprend les matériaux que la brochure des ministères et l’INRS citent dans les bâtiments : c’est une liste de points à contrôler, pas un constat sur votre maison.</p>
@@ -77,9 +79,9 @@ const faq = [
 
   <h2>Comment savoir si votre maison Phénix en contient ?</h2>
   <ol>
-    <li><strong>Relisez l’état amiante de l’achat.</strong> Il est obligatoire à la vente quand le permis de construire a été délivré avant le 1er juillet 1997. Pour une maison, il porte sur les matériaux des listes A et B, dont les cloisons légères et préfabriquées, les bardages et les façades légères (Justice.fr).</li>
+    <li><strong>Relisez l’état amiante de l’achat,</strong> si vous avez acheté après le 1er septembre 2002 (brochure des ministères). Il est obligatoire à la vente quand le permis de construire a été délivré avant le 1er juillet 1997. Pour une maison, il porte sur les matériaux des listes A et B, dont les cloisons légères et préfabriquées, les bardages et les façades légères (Justice.fr).</li>
     <li><strong>Regardez ce qu’il n’a pas couvert.</strong> Un diagnostic de vente ne casse rien : une colle sous un sol ou une plaque derrière un doublage peut lui échapper. Les zones non visitées sont écrites dans le rapport.</li>
-    <li><strong>Faites compléter si vous prévoyez des travaux.</strong> Dès que vous confiez un chantier à un pro dans une maison construite avant le 1er janvier 1997, vous devez faire rechercher l’amiante avant (code du travail, art. L4412-2). Le <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a> va chercher dans l’épaisseur des parois touchées par le projet.</li>
+    <li><strong>Faites compléter si vous prévoyez des travaux.</strong> Dès que vous confiez à un pro un chantier qui peut toucher de l’amiante, dans une maison construite avant le 1er janvier 1997, vous devez le faire rechercher avant (code du travail, art. L4412-2 et R4412-97). Le <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a> va chercher dans l’épaisseur des parois touchées par le projet.</li>
   </ol>
   <p>Dites au diagnostiqueur que la maison est préfabriquée. Une affaire racontée par Infodiag montre pourquoi. Dans un pavillon préfabriqué d’un autre type, le « Mondial Pratic », un rapport de vente de 2014 concluait à l’absence d’amiante. Il y en avait dans les murs de façade, les dalles de sol, les conduits et la toiture. Le diagnostiqueur et l’agent immobilier ont dû verser 186 000 €, une condamnation confirmée par la Cour de cassation le 16 mars 2023.</p>
   <p>Nos pros retirent l’amiante : ils ne font pas les diagnostics. Le prélèvement et le laboratoire sont expliqués dans notre guide sur l’<a href="/analyse-amiante">analyse amiante</a>.</p>
@@ -89,20 +91,20 @@ const faq = [
   <ul>
     <li><strong>Aucun matériau amianté dans la zone :</strong> le chantier se fait normalement. Gardez le rapport.</li>
     <li><strong>Un matériau amianté reste en place et on le perce ou on le recouvre,</strong> par exemple pour fixer une isolation : c’est en principe une intervention de <a href="/sous-section-4-amiante">sous-section 4</a>, par un pro formé. Si le recouvrement doit enfermer l’amiante de façon étanche, solide et durable, c’est un encapsulage, donc de la sous-section 3 (direction générale du travail).</li>
-    <li><strong>On le retire :</strong> seul un pro certifié sous-section 3 peut le faire (art. R4412-129). Il transmet son plan de retrait au moins 30 jours avant le chantier (art. R4412-137).</li>
+    <li><strong>On le retire :</strong> le retrait d’une façade ou d’une toiture amiantée revient à un pro certifié sous-section 3 (art. R4412-129). Il transmet son plan de retrait au moins 30 jours avant le chantier (art. R4412-137).</li>
   </ul>
   <p>Recouvrir évite la dépose, mais l’amiante reste dans la maison et reviendra au prochain chantier ou à la vente. Si la plaque est abîmée, ou si vous refaites toute la façade, faites chiffrer aussi le retrait pour comparer.</p>
 
   <EncartDevis accroche="De l’amiante repéré dans votre maison Phénix : l’un de nos pros certifiés sous-section 3 vient voir et chiffre le retrait." />
 
   <h2>Combien coûte le désamiantage d’une maison Phénix ?</h2>
-  <p>Il n’existe pas de prix propre à ces maisons : le coût dépend du matériau et de la surface. Voici les fourchettes publiées en 2026 pour les trois postes les plus courants :</p>
+  <p>Il n’existe pas de prix propre à ces maisons : le coût dépend du matériau et de la surface. Voici les fourchettes publiées en 2026 pour trois postes :</p>
   <ul>
     <li><strong>toiture en fibrociment :</strong> 40 à 100 € par m², sans la couverture neuve (<a href="/prix-desamiantage">prix du désamiantage</a>, relevé du 29 octobre 2026) ;</li>
     <li><strong>dalles de sol et colle :</strong> 25 à 80 € par m² (même relevé) ;</li>
     <li><strong>mur en fibrociment :</strong> 20 à 50 € par m² TTC (ABC Travaux, 30 novembre 2026, d’après Travaux.com).</li>
   </ul>
-  <p>Ce sont des repères : seul un devis après visite fait foi. Les étapes, du repérage aux déchets, sont dans notre guide du <a href="/desamiantage-maison">désamiantage d’une maison</a>.</p>
+  <p>Ce sont des repères : seul un devis après visite fait foi. Les étapes sont dans notre guide du <a href="/desamiantage-maison">désamiantage d’une maison</a>, et les règles pour <a href="/dechetterie-amiante">déposer de l’amiante en déchetterie</a> ont leur page.</p>
 
   <h2>Vendre une maison Phénix avec de l’amiante : que faut-il dire ?</h2>
   <p>Deux choses distinctes. D’abord l’amiante : remettez l’état amiante à l’acquéreur au plus tard à la promesse de vente ou, à défaut, à l’acte. Informé, il ne peut pas demander l’annulation de la vente pour ce motif (Justice.fr). Ensuite le mode de construction : dans l’arrêt de Lyon de 2017, les vendeurs d’une maison Phénix présentée comme une maison en moellons ont été condamnés pour avoir caché une information qu’ils connaissaient. Le procédé lui-même n’a pas été jugé comme un vice caché.</p>
