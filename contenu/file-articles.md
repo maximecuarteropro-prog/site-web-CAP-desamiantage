@@ -23,6 +23,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
+| 1 | `/zpso-amiante` | zpso amiante (110, informationnelle) | zpso (170, informationnelle) | Mon rapport amiante découpe le logement en ZPSO : qu’est-ce que cela veut dire, et tout le lot contient-il de l’amiante si un seul prélèvement est positif ? | à faire (vérifié le 31 déc. 2026 ; page 1 mobile : diagnostiqueurs, Légifrance, Prévention BTP ; aucun guide n’emploie ce sigle) |
 
 ## Publiés
 
@@ -73,6 +74,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/amiante-danger` | amiante risque (880, informationnelle), groupe avec amiante danger et amiante dangereux (590, volume partagé), exposition amiante (170) et respirer amiante une fois (140), vérifiés le 17 déc. 2026 | 17 déc. 2026 (PUBLIER au tour 2) |
 | `/desamiantage-definition` | désamiantage définition (90, informationnelle), groupe de 100 avec qu’est-ce que le désamiantage (10), vérifiés le 21 déc. 2026 | 21 déc. 2026 (PUBLIER au tour 2) |
 | `/maison-phenix-amiante` | maison phénix amiante (110, « navigational » selon OpenSEO à cause de la marque), groupe de 220 avec maison phénix 1970 amiante (70, informationnelle), maison phénix 1980 amiante (30, informationnelle) et maison phénix 1975 amiante (10), vérifiés le 29 déc. 2026 | 29 déc. 2026 (PUBLIER au tour 2) |
+| `/mpca-amiante` | mpca amiante (140, informationnelle), groupe de 210 avec mca amiante (70, informationnelle), vérifiés le 31 déc. 2026 | 31 déc. 2026 (PUBLIER au tour 2) |
 
 ## Écartés
 
@@ -140,3 +142,5 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | ciment amiante (390), tole ondulée amiante (110), carton amiante (90), tresse amiante (90), mortier amiante (70), clapet coupe feu amiante (50), et le reste d’environ 180 requêtes passées en revue (bail commercial, ERP, incendie, photovoltaïque, TVA, façade, glasal, copropriété) | Vérifiés le 25 déc. 2026 : intention transactionnelle (OpenSEO), sous le seuil de 50 ou sans volume. Search Console (25 nov. au 22 déc. 2026, requêtes d’au moins 3 impressions) : aucune requête de guide sans page déjà en ligne ; file toujours vide |
 | mur amiante (720), calorifuge amiante (480), plafond amiante (390), plâtre amiante (320), plaque isolante amiante (170), isorel amiante (140), fixateur amiante (90), peinture gouttelette amiante (90), cloison amiante (70), dalle faux plafond amiante (70), tuyau fibrociment amiante (50), colle jaune amiante (50) | Vérifiés le 29 déc. 2026 : intention transactionnelle (OpenSEO), et pour la plupart matériaux déjà traités par les guides publiés ; page 1 non lue |
 | désamiantage particulier (90, commerciale), amiante vente maison (50, commerciale), dta amiante obligatoire (50, informationnelle), et le reste d’environ 230 requêtes passées en revue (parties communes, façade, étanchéité, équipements, recouvrement, marques de sols et de cloisons, autres constructeurs de maisons préfabriquées) | Vérifiés le 29 déc. 2026 : doublons de l’accueil, de `/vendre-maison-toiture-amiante` et de `/dossier-technique-amiante`, ou sous le seuil de 50 ou sans volume ; file toujours vide |
+| amiante dpe (140, informationnelle), contrôle amiante (90, informationnelle), amiante code du travail (70, informationnelle) | Page 1 mobile du 31 déc. 2026 : pour les deux premières, service-public.fr, PAP, Qualitel et diagnostiqueurs sur le diagnostic obligatoire, doublon de `/diagnostic-amiante-obligatoire` ; pour la troisième, obligations de l’employeur, sujet de pros déjà couvert par `/reglementation-amiante` |
+| formation amiante (720), interdiction amiante france (480), ep amiante (260), vlep amiante (260), hap amiante (140), liste des matériaux contenant de l’amiante (70), et le reste d’environ 165 requêtes passées en revue (score, processus, constructeurs, incendie, photovoltaïque, équipements) | Vérifiés le 31 déc. 2026 : sujet de pros, doublons de `/date-interdiction-amiante`, `/evaluation-periodique-amiante` et `/liste-a-b-c-amiante`, intention transactionnelle, sous le seuil de 50 ou sans volume ; page 1 non lue |
