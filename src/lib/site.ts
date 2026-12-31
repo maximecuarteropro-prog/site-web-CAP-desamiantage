@@ -39,6 +39,7 @@ export const PAGES_GUIDE = [
   { chemin: '/certification-sous-section-3', titreCourt: 'Certification sous-section 3' },
   { chemin: '/sous-section-4-amiante', titreCourt: 'Sous-section 4 amiante' },
   { chemin: '/amiante-lie-friable', titreCourt: 'Amiante lié ou friable' },
+  { chemin: '/mpca-amiante', titreCourt: 'MPCA et MCA : les sigles du rapport amiante' },
   { chemin: '/liste-a-b-c-amiante', titreCourt: 'Listes A, B et C de l’amiante' },
   { chemin: '/evaluation-periodique-amiante', titreCourt: 'Évaluation périodique amiante' },
   { chemin: '/validite-diagnostic-amiante', titreCourt: 'Validité du diagnostic amiante' },

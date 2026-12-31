@@ -1,0 +1,117 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Écrit le 31 déc. 2026 par la tâche « Article SEO du jour ». Requête « mpca amiante » (140 recherches par mois, informationnelle),
+// groupe de 210 avec « mca amiante » (70, informationnelle), vérifiés sur OpenSEO le 31 déc. 2026. Page 1 mobile : diagnostiqueurs,
+// Carsat, INRS, Weka, présentations pour les pros ; peu de pages disent au propriétaire quoi faire du sigle lu dans son rapport.
+// Lus le 31 déc. 2026 : arrêté du 16 juillet 2019, articles 2, 4 et 6 (texte publié par l’OPPBTP, page du 1er juin 2022), INRS ED 6554
+// (MPCA, MPSCA, conclusions du rapport) et ED 6091 (MCA), articles L4412-2, R4412-94, R4412-97, R4412-97-5 et R4412-129
+// (code.travail.gouv.fr), Santé.fr (repérage), service-public.fr F742 (vérifiée le 16 oct. 2026).
+// Repris des guides publiés, non relus ce jour : champ des obligations de la liste A hors maison individuelle (R1334-26,
+// /evaluation-periodique-amiante).
+// Points incertains :
+// - l’arrêté définit les expressions en toutes lettres, pas les sigles ; les sigles viennent de l’INRS ;
+// - Légifrance a refusé l’accès (403) : l’arrêté est cité d’après l’OPPBTP, dont la page date de 2022 ;
+// - la règle du « jugement personnel » est celle du repérage avant travaux : la page ne l’étend pas au diagnostic de vente.
+const sources = [
+  { titre: 'Arrêté du 16 juillet 2019 relatif au repérage de l’amiante avant certaines opérations réalisées dans les immeubles bâtis, article 2 (définitions), texte publié par l’OPPBTP', url: 'https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-2-de-l-arrete-du-16-juillet-2019-relatif-au-reperage-de-l-amiante-avant-certaines-operations-realisees-dans-les-immeubles.pdf', date: 'page mise à jour le 1er juin 2022' },
+  { titre: 'Même arrêté, article 6 (méthode et conclusion de l’opérateur), texte publié par l’OPPBTP', url: 'https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-6-de-l-arrete-du-16-juillet-2019-relatif-au-reperage-de-l-amiante-avant-certaines-operations-realisees-dans-les-immeubles.pdf', date: 'page mise à jour le 1er juin 2022' },
+  { titre: 'INRS, brochure ED 6554 « Commander et décrypter des analyses d’amiante »', url: 'https://www.inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-6554.pdf', date: 'publiée en octobre 2025, relue le 31 décembre 2026' },
+  { titre: 'INRS, « Travaux de retrait ou d’encapsulage de matériaux contenant de l’amiante : guide de prévention » (ED 6091)', url: 'https://www.inrs.fr/dam/jcr:28c209f9-e23a-4cc6-af65-187be36fabe0/ed6091.pdf', date: '2e édition, décembre 2012' },
+  { titre: 'Code du travail, article L4412-2 (recherche d’amiante avant travaux)', url: 'https://code.travail.gouv.fr/code-du-travail/l4412-2', date: 'version en vigueur depuis le 10 août 2016' },
+  { titre: 'Code du travail, article R4412-94 (retrait, encapsulage et interventions)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-94', date: 'version en vigueur depuis le 1er juillet 2012' },
+  { titre: 'Code du travail, article R4412-97-5 (contenu du rapport)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-97-5', date: 'version en vigueur depuis le 1er juillet 2021' },
+  { titre: 'Code du travail, article R4412-129 (certification)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-129', date: 'version en vigueur depuis le 1er juillet 2013' },
+  { titre: 'Santé.fr, « Le repérage de l’amiante dans les bâtiments »', url: 'https://www.sante.fr/node/135494', date: 'publié le 10 février 2023' },
+  { titre: 'Service-public.fr, fiche F742 « Diagnostic immobilier : état d’amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F742', date: 'vérifiée le 16 octobre 2026' },
+]
+
+const faq = [
+  { question: 'MCA et MPCA, est-ce la même chose ?', reponse: 'Pour un propriétaire, oui. MCA veut dire « matériaux contenant de l’amiante » et MPCA « matériaux et produits contenant de l’amiante ». L’INRS emploie le premier dans son guide ED 6091 de 2012 et le second dans sa brochure ED 6554 de 2025. Dans les deux cas, on parle d’éléments qui contiennent de l’amiante.' },
+  { question: 'Un MPSCA contient-il forcément de l’amiante ?', reponse: 'Non. Le S veut dire « susceptibles » : la composition de ce type de matériau a intégré de l’amiante à certaines périodes, mais rien n’est encore prouvé pour le vôtre (arrêté du 16 juillet 2019, art. 2). Tant que l’opérateur de repérage n’a pas conclu, ne le percez pas et ne le cassez pas.' },
+  { question: 'Mon rapport ne signale aucun MPCA : ma maison est-elle sans amiante ?', reponse: 'Pas forcément. Le rapport ne vaut que pour ce qui a été examiné. Un diagnostic de vente se fait sans travaux destructifs : un matériau caché derrière une cloison ou sous un sol peut lui échapper. Avant des travaux confiés à un pro, il faut un repérage adapté à ces travaux.' },
+  { question: 'Peut-on vendre un logement qui contient un MPCA ?', reponse: 'Oui. La présence d’amiante n’empêche pas la vente, mais le futur acquéreur doit en avoir connaissance avant d’acheter (service-public.fr, fiche F742). L’état d’amiante est joint au dossier de diagnostic technique remis à la promesse de vente ou, à défaut, à la signature de l’acte.' },
+]
+---
+<Guide
+  titre="MPCA et MCA amiante : définition et que faire ensuite"
+  description="MPCA, MCA ou MPSCA dans un rapport amiante : ce que dit chaque sigle selon l’arrêté de 2019 et l’INRS, et ce que vous devez faire avant de vendre ou rénover."
+  chemin="/mpca-amiante"
+  rubrique="Comprendre le diagnostic"
+  h1="MPCA et MCA en amiante : que veulent dire ces sigles, et que faire ?"
+  chapo="MPCA veut dire « matériaux et produits contenant de l’amiante », et MCA « matériaux contenant de l’amiante » : si votre rapport classe un élément ainsi, la présence d’amiante y est retenue. Avec un S, MPSCA désigne un matériau seulement susceptible d’en contenir, qu’il reste à vérifier. Un MPCA n’est pas toujours à retirer : la suite dépend du matériau, de son état et de vos travaux, et le retrait revient à un pro certifié."
+  publie="2026-12-31"
+  misAJour="2026-12-31"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Que veut dire MPCA dans un rapport amiante ?</h2>
+  <p>MPCA est l’abréviation de « matériaux et produits contenant de l’amiante ». L’INRS, l’institut de prévention des risques au travail, l’emploie dans sa brochure sur les analyses d’amiante (ED 6554, 2025). Son guide sur les travaux de retrait, plus ancien, écrit MCA, pour « matériaux contenant de l’amiante » (ED 6091, 2012). Vous pouvez lire l’un ou l’autre dans un rapport, un devis ou un plan de retrait.</p>
+  <p>L’arrêté du 16 juillet 2019, qui encadre le repérage avant travaux dans les bâtiments, définit l’expression en toutes lettres. Il s’agit des matériaux ou produits pour lesquels l’opérateur de repérage « a conclu à la présence d’amiante », au besoin après une ou plusieurs analyses par un laboratoire accrédité (art. 2). Ce n’est donc plus un soupçon : c’est une conclusion.</p>
+  <p>Le même article sépare les deux mots :</p>
+  <ul>
+    <li><strong>un produit</strong> est fabriqué en série et posé tel quel, comme une dalle de sol ou une dalle de faux plafond ;</li>
+    <li><strong>un matériau</strong> est préparé et réalisé sur place, comme un flocage, un enduit, une peinture ou un revêtement bitumineux.</li>
+  </ul>
+  <p>Cette différence compte surtout pour le diagnostiqueur. Pour vous, la conséquence est la même : l’élément contient de l’amiante.</p>
+
+  <h2>MPCA, MCA, MPSCA : quelle différence ?</h2>
+  <p>Une seule lettre change tout : le S de « susceptibles ».</p>
+  <div class="tableau">
+    <table>
+      <caption>Les trois sigles, d’après l’arrêté du 16 juillet 2019 (art. 2) et les guides INRS ED 6091 (2012) et ED 6554 (2025).</caption>
+      <thead><tr><th scope="col">Sigle</th><th scope="col">En toutes lettres</th><th scope="col">Y a-t-il de l’amiante ?</th><th scope="col">Votre prochaine étape</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">MPCA</th><td>Matériaux et produits contenant de l’amiante</td><td>Oui, c’est la conclusion retenue</td><td>Lire l’état du matériau et la recommandation du rapport</td></tr>
+        <tr><th scope="row">MCA</th><td>Matériaux contenant de l’amiante</td><td>Oui, même sens dans la pratique</td><td>La même</td></tr>
+        <tr><th scope="row">MPSCA</th><td>Matériaux et produits susceptibles de contenir de l’amiante</td><td>On ne le sait pas encore</td><td>Attendre ou demander la conclusion de l’opérateur</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Un MPSCA est un matériau dont la composition a intégré de l’amiante pendant certaines périodes de fabrication ou de mise en œuvre (arrêté du 16 juillet 2019, art. 2). Le doute porte sur un type de matériau, pas sur le vôtre en particulier. Le laboratoire peut très bien répondre qu’il n’y en a pas.</p>
+
+  <h2>Comment passe-t-on de « susceptible » à « contenant » ?</h2>
+  <p>Lors d’un repérage avant travaux, l’opérateur suit un ordre précis (arrêté du 16 juillet 2019, art. 6) :</p>
+  <ol>
+    <li>il inspecte les éléments touchés par les travaux, en démontant ou en ouvrant si besoin ;</li>
+    <li>il repère, parmi eux, ceux qui sont susceptibles de contenir de l’amiante ;</li>
+    <li>il conclut, pour chacun, à la présence ou à l’absence d’amiante.</li>
+  </ol>
+  <p>Son avis personnel ne suffit jamais à lui seul pour conclure (même article). Il s’appuie sur des éléments vérifiables : un repérage précédent, le dossier amiante de l’immeuble, un marquage ou un document technique. S’ils manquent ou ne suffisent pas, il prélève un échantillon et le confie à un laboratoire accrédité (analyse de l’OPPBTP sur l’article 6). Le déroulé, le délai et le coût sont dans notre guide de l’<a href="/analyse-amiante">analyse amiante en laboratoire</a>.</p>
+  <p>Cette règle est écrite pour le repérage avant travaux. Si votre document est un diagnostic de vente, cherchez sur quoi repose chaque conclusion, et demandez-le au diagnostiqueur si ce n’est pas indiqué.</p>
+
+  <h2>Où trouver la réponse dans votre rapport ?</h2>
+  <p>Commencez par la conclusion. Pour un repérage avant travaux, l’INRS donne les deux formules attendues : « il n’a pas été repéré de matériaux et produits contenant de l’amiante » ou « il a été repéré des matériaux et produits contenant de l’amiante » (ED 6554). Ensuite, vérifiez quatre points :</p>
+  <ul>
+    <li><strong>la nature, la localisation et la quantité estimée</strong> de chaque MPCA, que le rapport avant travaux doit préciser (code du travail, art. R4412-97-5) ;</li>
+    <li><strong>les plans ou croquis,</strong> pour situer l’élément chez vous ;</li>
+    <li><strong>les zones non visitées,</strong> où rien n’a été vérifié ;</li>
+    <li><strong>la mention « pré-rapport »,</strong> qui signale des investigations encore à faire (INRS, ED 6554).</li>
+  </ul>
+  <p>Regardez aussi l’objet du document. Un diagnostic de vente ne remplace pas un <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>, qui va chercher l’amiante caché dans la zone du chantier.</p>
+
+  <h2>Mon rapport signale un MPCA : faut-il le retirer ?</h2>
+  <p>Pas automatiquement. Le sigle dit que l’amiante est là, pas qu’il faut l’enlever. Trois cas se présentent.</p>
+  <h3>Un flocage, un calorifugeage ou un faux plafond</h3>
+  <p>Ces matériaux forment la liste A : ils peuvent libérer des fibres du seul fait de leur vieillissement (Santé.fr). Le rapport leur attribue un score de 1 à 3. Selon ce score, le propriétaire fait surveiller le matériau tous les trois ans, fait mesurer l’air, ou engage un retrait ou un confinement à achever dans les 36 mois (Santé.fr). Ces obligations de suivi ne visent pas la maison individuelle : notre guide de l’<a href="/evaluation-periodique-amiante">évaluation périodique amiante</a> détaille qui est concerné.</p>
+  <h3>Une toiture, des dalles de sol, un conduit</h3>
+  <p>Ces éléments relèvent de la liste B. Leur amiante est lié à une matrice solide, et le risque vient surtout des gestes qui les abîment : percer, poncer, découper (Santé.fr). Le rapport recommande une évaluation périodique, la remise en état des parties abîmées, ou une action sur toute une zone. Santé.fr précise qu’il revient au propriétaire de mettre en œuvre ou non ces préconisations. Pour savoir où se range votre matériau, voyez les <a href="/liste-a-b-c-amiante">listes A, B et C de l’amiante</a>.</p>
+  <h3>Un matériau que vos travaux vont toucher</h3>
+  <p>C’est le cas où il faut agir. Si le MPCA doit être retiré ou encapsulé, c’est-à-dire recouvert ou imprégné pour bloquer les fibres, vous faites appel à un pro certifié (code du travail, art. R4412-94 et R4412-129). Tous nos pros le sont : voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>. Si les travaux le touchent sans le retirer, comme un simple perçage, un autre cadre s’applique : la <a href="/sous-section-4-amiante">sous-section 4</a>.</p>
+
+  <EncartDevis accroche="Votre rapport signale un MPCA à retirer avant vos travaux : faites chiffrer le chantier par l’un de nos pros certifiés." />
+
+  <h2>Que faire du rapport avant de lancer des travaux ?</h2>
+  <ol>
+    <li><strong>Ne touchez pas au matériau.</strong> Ni perçage, ni ponçage, ni démontage pour « voir dessous ».</li>
+    <li><strong>Vérifiez que le repérage couvre vos travaux.</strong> Si votre projet a changé, prévenez l’opérateur.</li>
+    <li><strong>Transmettez le rapport aux pros consultés.</strong> Le code du travail le prévoit avant l’opération (art. L4412-2), et le devis en dépend.</li>
+    <li><strong>Comparez les devis sur les mêmes éléments.</strong> Chaque MPCA à retirer doit s’y retrouver, avec sa quantité. Nos repères sont sur la page du <a href="/prix-desamiantage">prix du désamiantage au m²</a>.</li>
+  </ol>
+  <p>Nos pros retirent l’amiante : ils ne font pas les diagnostics. S’il vous manque un repérage, il faut d’abord le demander à un diagnostiqueur certifié.</p>
+
+  <h2>Et si le document parle encore de MPSCA ?</h2>
+  <p>C’est qu’une question reste ouverte. Demandez à l’opérateur si un prélèvement est prévu et, sinon, pourquoi. L’INRS conseille au donneur d’ordre de vérifier que le repérage comprend des sondages destructifs quand les matériaux suspects ne sont pas directement accessibles (ED 6554). En attendant la réponse, traitez l’élément comme s’il contenait de l’amiante : laissez-le en place, sans le percer ni le casser.</p>
+  <p>Pour faire le tour des endroits où l’on trouve ces matériaux dans un logement, lisez notre guide de l’<a href="/amiante-maison">amiante dans une maison</a>.</p>
+</Guide>
