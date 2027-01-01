@@ -1,0 +1,118 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Écrit le 1er janv. 2027 par la tâche « Article SEO du jour ». Requête « encapsulage amiante interdit » (110 recherches par mois,
+// informationnelle), vérifiée sur OpenSEO le 1er janv. 2027. Page 1 mobile : un site belge en tête (« interdit ou autorisé »),
+// Légifrance, Cap’Amiante, INRS, monbatiment.fr, Forbo, ED Ouest, DREETS, OPPBTP. Aucun ne répond par oui ou non pour la France.
+// Lus le 1er janv. 2027 : articles R4412-94, R4412-96, R4412-129, R4412-135 et R4412-137 (code.travail.gouv.fr) ; R1334-26, R1334-27,
+// R1334-29 et R1334-29-3 (texte publié par l’OPPBTP) ; rapport du GTNAF du 11 juillet 2017 ; logigramme « immeubles » de la DGT
+// (4 déc. 2013) ; INRS, prévention (6 oct. 2022) ; FFB (12 janv. 2024) ; service-public.fr F742 ; Habitatpresto ; OVAM (Flandre).
+// Repris des guides publiés, non relus ce jour : brochure de la DREETS Pays de la Loire (accès refusé), prix d’un flocage.
+// Points incertains :
+// - classement : le rapport du GTNAF dit que les inspecteurs du travail ont reçu consigne de ranger en sous-section 4 les doublages,
+//   imprégnations et fixations sur murs, sols, façades et cloisons ; la DGT (2013) range en sous-section 3 ce qui est étanche, solide
+//   et durable. Aucune note plus récente n’a été trouvée : la page donne les deux et conseille le pro certifié ;
+// - le rapport attribue son annexe 2 au guide « ED 6142 » de l’INRS, dont le titre est celui de l’ED 6091 : cité via le rapport.
+const sources = [
+  { titre: 'Code du travail, article R4412-94 (retrait, encapsulage et interventions)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-94', date: 'version en vigueur depuis le 1er juillet 2012, relue le 1er janvier 2027' },
+  { titre: 'Code du travail, article R4412-96 (définition de l’encapsulage)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-96', date: 'version en vigueur depuis le 1er juillet 2018, relue le 1er janvier 2027' },
+  { titre: 'Code du travail, article R4412-129 (certification)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-129', date: 'version en vigueur depuis le 1er juillet 2013' },
+  { titre: 'Code du travail, article R4412-135 (retrait préalable à la démolition)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-135', date: 'version en vigueur depuis le 1er juillet 2012' },
+  { titre: 'Code du travail, article R4412-137 (transmission du plan de retrait ou d’encapsulage)', url: 'https://code.travail.gouv.fr/code-du-travail/r4412-137', date: 'version en vigueur depuis le 1er février 2023' },
+  { titre: 'Code de la santé publique, article R1334-29 (travaux de retrait ou de confinement), texte publié par l’OPPBTP', url: 'https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r1334-29-du-code-de-la-sante-publique-reperage-amiante-batiments.pdf', date: 'page mise à jour le 1er juin 2022' },
+  { titre: 'Code de la santé publique, article R1334-29-3 (contrôles après travaux), texte publié par l’OPPBTP', url: 'https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r1334-29-3-du-code-de-la-sante-publique-reperage-amiante-batiments.pdf', date: 'page mise à jour le 1er juin 2022' },
+  { titre: 'Groupe de travail national « Amiante et autres fibres » (GTNAF), « Encapsulage et recouvrement de matériaux contenant de l’amiante », rapport publié par le ministère de la santé', url: 'https://sante.gouv.fr/sites/sante-gouv/files/files-spip/pdf/rapport_encapsulage_11juillet2017.docx.pdf', date: '11 juillet 2017' },
+  { titre: 'Direction générale du travail, logigramme « Distinction sous-section 3 / sous-section 4 pour les opérations sur des immeubles » (copie de la DREAL Normandie)', url: 'https://www.normandie.developpement-durable.gouv.fr/IMG/pdf/logigramme_amiante_SS3_SS4_immeubles_DGT_04122013.pdf', date: '4 décembre 2013' },
+  { titre: 'INRS, « Amiante : prévention du risque amiante »', url: 'https://www.inrs.fr/risques/amiante/prevention-risque-amiante.html', date: 'mise à jour le 6 octobre 2022' },
+  { titre: 'FFB, « Amiante : quels travaux relèvent des sous-sections 3 et 4 ? »', url: 'https://www.ffbatiment.fr/techniques-batiment/reglementation-construction/reglementation-amiante-plomb-silice/dossier/amiante-sous-section-3-ou-4', date: 'publié le 12 janvier 2024' },
+  { titre: 'DREETS Pays de la Loire, « Amiante chez les particuliers : une affaire de professionnels ! »', url: 'https://pays-de-la-loire.dreets.gouv.fr/sites/pays-de-la-loire.dreets.gouv.fr/IMG/pdf/document_particuliers_version_janvier__2023-5.pdf', date: 'janvier 2023' },
+  { titre: 'Service-public.fr, fiche F742 « Diagnostic immobilier : état d’amiante ou diagnostic amiante »', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F742', date: 'vérifiée le 16 octobre 2026' },
+  { titre: 'OVAM, agence publique des déchets de Flandre, « Asbestdaken en -gevels » (toits et façades en amiante, en néerlandais)', url: 'https://ovam.vlaanderen.be/asbestdaken-en-gevels', date: 'consultée le 1er janvier 2027' },
+  { titre: 'Habitatpresto, « Quel prix pour remplacer une toiture en fibrociment amiante ? »', url: 'https://www.habitatpresto.com/mag/toiture/prix-remplacer-toiture-fibrociment-amiante', date: 'publié le 11 septembre 2026' },
+]
+
+const faq = [
+  { question: 'Puis-je encapsuler de l’amiante moi-même ?', reponse: 'L’obligation de certification vise le pro auquel vous faites appel (code du travail, art. R4412-129) : ce texte ne parle pas du particulier qui travaille seul chez lui. La DREETS Pays de la Loire juge toutefois très risqué de traiter l’amiante soi-même et le déconseille fortement. Préparer le support en le ponçant ou en le perçant peut libérer des fibres.' },
+  { question: 'Une peinture suffit-elle à encapsuler l’amiante ?', reponse: 'Pas une peinture de décoration. Pour la Direction générale du travail, un encapsulage doit être à la fois étanche, solide et durable : elle cite une chape de béton et certaines résines. Seul un produit prévu pour cet usage, posé sur un matériau en bon état, peut y prétendre.' },
+  { question: 'Peut-on vendre une maison dont l’amiante est encapsulé ?', reponse: 'Oui. L’amiante n’empêche pas la vente, mais il est toujours là : l’état amiante remis à l’acheteur doit le signaler (service-public.fr, fiche F742). Gardez le rapport de fin de travaux, qui décrit ce qui a été encapsulé et comment.' },
+  { question: 'Combien de temps dure un encapsulage ?', reponse: 'Aucune durée officielle n’existe. Le groupe de travail national sur l’amiante notait en 2017 que la question de la longévité restait posée, et l’INRS parle d’une solution provisoire. Demandez au pro la durée annoncée par le fabricant et la façon de contrôler le revêtement.' },
+]
+---
+<Guide
+  titre="Encapsulage amiante interdit ? Ce que dit la loi en France"
+  description="L’encapsulage de l’amiante n’est pas interdit en France : l’article R4412-96 le définit. Les cas où il ne suffit pas, qui peut le faire et la règle belge."
+  chemin="/encapsulage-amiante-interdit"
+  rubrique="Décider"
+  h1="L’encapsulage de l’amiante est-il interdit ?"
+  chapo="Non, l’encapsulage de l’amiante n’est pas interdit en France : le code du travail le prévoit à côté du retrait, et le réserve à un pro certifié sous-section 3. Mais il ne suffit pas partout : avant une démolition, l’amiante doit en principe être retiré, et un revêtement mince ne convient qu’à un matériau en bon état. L’interdiction que vous avez pu lire vient peut-être de Belgique, où la Flandre interdit de couvrir un toit en amiante."
+  publie="2027-01-01"
+  misAJour="2027-01-01"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Que dit la loi française sur l’encapsulage ?</h2>
+  <p>Encapsuler, c’est enfermer l’amiante sur place au lieu de l’enlever. Le code du travail cite quatre procédés : « encoffrement, doublage, fixation par revêtement, imprégnation ». Leur but est de conserver l’amiante en place « de manière étanche », pour éviter que des fibres se dispersent dans l’air (art. R4412-96).</p>
+  <p>Deux codes l’autorisent :</p>
+  <ul>
+    <li><strong>Le code du travail</strong> range les « travaux de retrait ou d’encapsulage » dans la même catégorie, avec les mêmes règles de chantier (art. R4412-94).</li>
+    <li><strong>Le code de la santé publique</strong> parle de « travaux de retrait ou de confinement » quand un flocage, un calorifugeage ou un faux plafond est trop dégradé (art. R1334-29). Le mot change, pas l’idée : le confinement de ce code correspond à l’encapsulage du code du travail (rapport du GTNAF, 2017).</li>
+  </ul>
+  <p>Ce qui est interdit en France depuis 1997, c’est de fabriquer, de vendre et d’importer de l’amiante. L’amiante déjà présent dans un bâtiment peut y rester : voir la <a href="/date-interdiction-amiante">date d’interdiction de l’amiante</a>.</p>
+
+  <h2>Pourquoi lit-on que l’encapsulage est interdit ?</h2>
+  <p>Trois raisons peuvent l’expliquer.</p>
+  <h3>Une règle belge</h3>
+  <p>Le 1er janvier 2027, Google place un site belge en tête des résultats français sur cette question. En Flandre, il est interdit de poser une surtoiture, des panneaux solaires ou toute autre construction sur un toit ou une façade en amiante. L’OVAM, l’agence publique flamande des déchets, écarte aussi le nouveau revêtement, parce qu’il faudrait poncer ou démousser le toit, ce qui n’est pas permis. Pour elle, le remplacement est la seule option. Cette règle ne s’applique pas en France.</p>
+  <h3>Une suppression proposée en 2017, mais pas inscrite dans les textes</h3>
+  <p>En juillet 2017, le groupe de travail national « Amiante et autres fibres » (GTNAF), qui réunissait notamment la Direction générale du travail, l’INRS et l’OPPBTP, a proposé deux pistes : réserver l’encapsulage aux flocages et calorifugeages, ou au contraire le supprimer pour les matériaux de la <a href="/liste-a-b-c-amiante">liste A</a>. Ni l’une ni l’autre ne figure dans la définition du code du travail, en vigueur depuis le 1er juillet 2018 : elle vise toujours l’amiante en place et tous les matériaux qui en contiennent.</p>
+  <h3>Un pro qui n’en a pas le droit</h3>
+  <p>L’encapsulage est permis, mais pas par n’importe qui. Si vous le faites faire, vous devez choisir un pro certifié (art. R4412-129). Un couvreur ou un peintre sans cette certification ne peut donc pas réaliser un encapsulage au sens du code du travail. Nos pros sont tous certifiés : voici <a href="/certification-sous-section-3">comment vérifier une certification sous-section 3</a>.</p>
+
+  <h2>Dans quels cas l’encapsulage ne suffit-il pas ?</h2>
+  <div class="tableau">
+    <table>
+      <caption>Encapsuler ou non, selon la situation, d’après le code du travail (art. R4412-96 et R4412-135), le code de la santé publique (art. R1334-29) et le rapport du GTNAF de 2017 avec son extrait du guide de l’INRS.</caption>
+      <thead><tr><th scope="col">Votre situation</th><th scope="col">Encapsuler ?</th><th scope="col">Pourquoi</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Toiture, façade ou sol en bon état, sans travaux prévus</th><td>Possible, pas obligatoire</td><td>Un matériau sain peut aussi rester tel quel</td></tr>
+        <tr><th scope="row">Matériau fissuré ou qui s’effrite</th><td>Pas avec un revêtement mince</td><td>L’INRS réserve le liant ou l’enduit mince aux matériaux en bon état</td></tr>
+        <tr><th scope="row">Flocage, calorifugeage ou faux plafond dont le rapport impose des travaux</th><td>Possible</td><td>Le texte laisse le choix entre retrait et confinement, à achever en 36 mois</td></tr>
+        <tr><th scope="row">Démolition du bâtiment</th><td>Non, sauf exception</td><td>Le plan de démolition prévoit le retrait préalable de l’amiante</td></tr>
+        <tr><th scope="row">Travaux qui doivent percer, découper ou déposer le matériau</th><td>Ne règle pas le problème</td><td>Il faudra de nouveau toucher à l’amiante</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Pour une démolition, le code du travail admet une exception : le retrait n’est pas prévu s’il ferait courir un plus grand risque aux travailleurs que de laisser l’amiante sur place (art. R4412-135). Le détail est dans notre guide <a href="/demolition-amiante">démolition et amiante</a>.</p>
+  <p>Le choix se fait donc après un repérage, jamais avant : c’est lui qui décrit le matériau et son état.</p>
+
+  <h2>Encapsuler ou recouvrir : est-ce la même chose ?</h2>
+  <p>Non, et la différence décide de qui peut intervenir. Pour la Direction générale du travail (DGT), un encapsulage remplit trois conditions à la fois : il est étanche, solide et durable. Elle cite une chape de béton et certaines résines. Une moquette ou un linoléum collés au ruban double face sur des dalles n’en sont pas un : c’est un recouvrement, qui relève de la <a href="/sous-section-4-amiante">sous-section 4</a>. Là, le pro n’a pas besoin d’être certifié, mais il doit être formé au risque amiante.</p>
+  <p>La frontière n’est pas toujours nette, et les documents officiels ne disent pas tous la même chose :</p>
+  <ul>
+    <li><strong>Le logigramme de la DGT (décembre 2013)</strong> classe en sous-section 3 tout ce qui est étanche, solide et durable. La FFB s’y réfère encore en janvier 2024.</li>
+    <li><strong>Le rapport du GTNAF (juillet 2017)</strong> indique que les inspecteurs du travail ont reçu une autre consigne pour les murs, les sols, les façades et les cloisons : y traiter le doublage, l’imprégnation ou la fixation de matériaux comme de la sous-section 4. Il ne cite pas les toitures.</li>
+  </ul>
+  <p>Nous n’avons pas trouvé de note plus récente qui tranche. Le plus sûr est de demander à chaque pro d’écrire dans son devis la sous-section retenue et la raison, et de choisir un pro certifié dès que le but est d’enfermer l’amiante durablement.</p>
+
+  <h2>Encapsuler ou retirer : que choisir ?</h2>
+  <p>L’INRS résume le choix ainsi : encapsuler est une « solution provisoire », retirer est la « solution définitive, et la plus souvent prescrite ». Le rapport du GTNAF aide à peser le pour et le contre.</p>
+  <ul>
+    <li><strong>Pour :</strong> vous évitez le retrait immédiat et la gestion des déchets qui va avec, et les travaux coûtent moins cher sur le moment.</li>
+    <li><strong>Contre :</strong> l’entretien devient plus délicat, car il ne faut pas abîmer la protection. Le retrait final sera plus complexe et produira plus de déchets, puisque le revêtement partira avec l’amiante.</li>
+    <li><strong>À vérifier :</strong> l’assurance. Le rapport décrit des assureurs très prudents sur l’amiante, avec des garanties réduites ou exclues. Demandez au pro son attestation, et ce qu’elle couvre pour un encapsulage.</li>
+  </ul>
+  <p>Côté budget, Habitatpresto donne 20 à 50 € par m² pour encapsuler une toiture, contre 40 à 100 € par m² pour retirer les plaques, sans compter la couverture neuve (septembre 2026). Ce sont des repères : seul un devis après visite fait foi. Pour un toit, notre guide <a href="/toiture-amiante-que-faire">toiture en amiante : garder, encapsuler ou retirer</a> compare les quatre options.</p>
+
+  <EncartDevis accroche="Vous hésitez entre encapsuler et retirer : faites voir le matériau à l’un de nos pros certifiés sous-section 3." />
+
+  <h2>Quelles règles suivre pour un encapsulage ?</h2>
+  <ol>
+    <li><strong>Faites repérer l’amiante.</strong> Un diagnostiqueur certifié identifie le matériau et décrit son état. Nos pros ne font pas les diagnostics. Voir le <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>.</li>
+    <li><strong>Choisissez un pro certifié</strong> et demandez-lui le procédé prévu, le produit et sa compatibilité avec votre matériau.</li>
+    <li><strong>Comptez le délai.</strong> Le pro transmet son plan d’encapsulage au moins 30 jours avant le début des travaux, comme pour un <a href="/plan-de-retrait-amiante">plan de retrait</a> (art. R4412-137).</li>
+    <li><strong>Faites contrôler le résultat.</strong> Pour les matériaux de la liste A, et pour ceux de la liste B à l’intérieur de bâtiments occupés ou fréquentés, le propriétaire fait faire un examen visuel et une mesure de l’air avant de rendre les locaux : pas plus de 5 fibres par litre (art. R1334-29-3).</li>
+    <li><strong>Gardez la trace.</strong> Conservez le rapport de fin de travaux avec le diagnostic : il dira aux prochains pros ce qui se cache sous le revêtement.</li>
+  </ol>
+  <p>Si un matériau de la liste A reste en place, son état est réévalué dans les trois ans qui suivent le contrôle (art. R1334-29-3). Ce suivi ne vise pas la maison individuelle : voir l’<a href="/evaluation-periodique-amiante">évaluation périodique amiante</a>.</p>
+</Guide>

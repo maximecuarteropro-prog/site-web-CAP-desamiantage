@@ -26,6 +26,7 @@ export const PAGES_GUIDE = [
   { chemin: '/reconnaitre-toiture-amiante', titreCourt: 'Reconnaître une toiture en amiante' },
   { chemin: '/shingle-amiante', titreCourt: 'Shingle et amiante : bardeaux bitumineux' },
   { chemin: '/toiture-amiante-que-faire', titreCourt: 'Toiture en amiante : que faire ?' },
+  { chemin: '/encapsulage-amiante-interdit', titreCourt: 'Encapsulage de l’amiante : est-ce interdit ?' },
   { chemin: '/bardage-amiante', titreCourt: 'Bardage en amiante : garder, recouvrir, retirer' },
   { chemin: '/plaque-fibrociment-amiante', titreCourt: 'Plaques en fibrociment amianté : garder, démonter, évacuer' },
   { chemin: '/nettoyage-toiture-amiante', titreCourt: 'Nettoyer ou démousser une toiture en amiante' },
