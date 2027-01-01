@@ -1,0 +1,117 @@
+---
+import Guide from '@/layouts/Guide.astro'
+import EncartDevis from '@/components/EncartDevis.astro'
+
+// Écrit le 1er janv. 2027 par la tâche « Article SEO du jour ». Requête « zpso amiante » (110 recherches par mois, informationnelle),
+// groupe de 280 avec « zpso » (170, informationnelle), vérifiés sur OpenSEO le 1er janv. 2027. Page 1 mobile : diagnostiqueurs
+// (Secoiam, Genovexpert, Demoldiag, SDI), Légifrance et Prévention BTP (article 6), aucune boutique ; peu de pages disent au propriétaire
+// ce que vaut un prélèvement pour le reste de la zone.
+// Lus le 1er janv. 2027 : arrêté du 16 juillet 2019, articles 2, 6 (II, III, IV) et 9 (copie consolidée de Pappers Justice, résumés
+// de l’outil de lecture, pas le texte intégral), brochure INRS ED 6554 (ne mentionne pas la ZPSO), support du Cerema (voirie, non utilisé), page de SDI Expertise (ne dit rien de la règle d’extension).
+// Repris des guides publiés, non relus ce jour : L4412-2, règle « l’opérateur fixe sa méthode ».
+// Points incertains :
+// - aucune source lue ne donne la règle pour étendre un résultat positif ou négatif au reste de la zone : la page le dit et ne l’invente pas ;
+// - Légifrance, l’OPPBTP et le site du Cerema n’ont pas pu être lus (accès refusé ou non autorisé) : l’arrêté est cité d’après Pappers Justice ;
+// - la norme NF X 46-020, payante, n’a pas été lue ;
+// - la page ne vérifie pas l’emploi du sigle dans un diagnostic de vente.
+const sources = [
+  { titre: 'Arrêté du 16 juillet 2019 relatif au repérage de l’amiante avant certaines opérations réalisées dans les immeubles bâtis, articles 2, 6 et 9, copie consolidée publiée par Pappers Justice', url: 'https://justice.pappers.fr/loi/LEGITEXT000038778532', date: 'copie consultée le 1er janvier 2027' },
+  { titre: 'INRS, brochure ED 6554 « Conseils pour commander et décrypter des analyses d’amiante dans les matériaux et dans l’air »', url: 'https://www.inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-6554.pdf', date: '1re édition, septembre 2025, relue le 1er janvier 2027' },
+  { titre: 'Code du travail, article L4412-2 (recherche d’amiante avant travaux)', url: 'https://code.travail.gouv.fr/code-du-travail/l4412-2', date: 'version en vigueur depuis le 10 août 2016, cité par nos guides, non relu ce jour' },
+]
+
+const faq = [
+  { question: 'Un seul prélèvement positif : toute la zone est-elle concernée ?', reponse: 'Pas automatiquement. La ZPSO sert à réduire le nombre de prélèvements : le diagnostiqueur conclut à partir d’un élément témoin que ses sondages ont confirmé semblable aux autres. L’arrêté du 16 juillet 2019 ne fixe pas de règle d’extension ; ce qui compte, c’est la conclusion écrite du rapport pour chaque matériau et la localisation qu’elle couvre.' },
+  { question: 'ZPSO, ça veut dire quoi en amiante ?', reponse: 'ZPSO veut dire « zone présentant des similitudes d’ouvrage ». L’arrêté du 16 juillet 2019 la définit comme « la partie d’un immeuble bâti dont les ouvrages ou parties d’ouvrage sont semblables » (art. 2). Le diagnostiqueur s’en sert pour prélever moins d’échantillons.' },
+  { question: 'Une ZPSO contient-elle forcément de l’amiante ?', reponse: 'Non. Une ZPSO regroupe des éléments qui se ressemblent : elle ne dit pas si l’on y a trouvé de l’amiante. C’est la conclusion du rapport, matériau par matériau, qui retient la présence ou l’absence d’amiante (arrêté du 16 juillet 2019, art. 6 et 9).' },
+  { question: 'Le diagnostiqueur peut-il conclure sans prélever ?', reponse: 'Pas sur son seul jugement : l’arrêté précise que son jugement personnel ne peut jamais constituer à lui seul un critère de conclusion (art. 6, III). Si les informations dont il dispose ne suffisent pas, il prélève un ou plusieurs échantillons, analysés par un laboratoire accrédité.' },
+  { question: 'Pourquoi un même matériau a-t-il plusieurs ZPSO dans mon rapport ?', reponse: 'Parce qu’une ZPSO ne peut porter que sur un seul composant de la construction. Si le même matériau se trouve sur des composants distincts, le diagnostiqueur définit une ZPSO par composant (arrêté du 16 juillet 2019, art. 6, IV).' },
+  { question: 'Puis-je exiger plus de prélèvements ?', reponse: 'Non : l’opérateur de repérage fixe sa méthode, et le donneur d’ordre ne peut imposer ni la méthode ni le nombre de prélèvements. En revanche, vous pouvez lui demander par écrit ce que couvre chaque prélèvement et quels sondages ont confirmé chaque zone.' },
+]
+---
+<Guide
+  titre="ZPSO amiante : définition et rôle dans le rapport"
+  description="ZPSO dans un rapport amiante : la définition de l’arrêté du 16 juillet 2019, son rôle dans les prélèvements et ce qu’un résultat positif permet de conclure."
+  chemin="/zpso-amiante"
+  rubrique="Comprendre le diagnostic"
+  h1="ZPSO en amiante : définition, et que vaut un prélèvement positif pour la zone ?"
+  chapo="ZPSO veut dire « zone présentant des similitudes d’ouvrage » : une partie de l’immeuble dont les ouvrages sont semblables, que le diagnostiqueur regroupe pour prélever moins d’échantillons (arrêté du 16 juillet 2019, art. 2 et 6). Un prélèvement positif ne vaut pas automatiquement pour toute la zone : le diagnostiqueur tire sa conclusion d’un élément témoin, confirmé par des sondages, et l’arrêté ne fixe pas de règle d’extension au-delà. Ce qui engage, c’est la conclusion écrite du rapport pour chaque matériau et la localisation qu’elle couvre."
+  publie="2027-01-01"
+  misAJour="2027-01-01"
+  sources={sources}
+  faq={faq}
+>
+  <h2>Que veut dire ZPSO dans un rapport amiante ?</h2>
+  <p>ZPSO est le sigle de « zone présentant des similitudes d’ouvrage ». L’arrêté du 16 juillet 2019, qui encadre le repérage de l’amiante avant travaux dans les immeubles bâtis, la définit comme « la partie d’un immeuble bâti dont les ouvrages ou parties d’ouvrage sont semblables » (art. 2). Ce n’est donc pas une zone où l’on a trouvé de l’amiante : c’est une zone dont les éléments se ressemblent.</p>
+  <p>Vous la lirez dans le rapport d’un repérage avant travaux. Le sigle peut aussi apparaître dans d’autres diagnostics ; cette page ne vérifie pas les règles propres à chacun. Pour un diagnostic de vente, voyez notre guide sur le <a href="/diagnostic-amiante-obligatoire">diagnostic amiante obligatoire</a>.</p>
+  <p>Le même article définit les mots voisins, qui reviennent dans le rapport :</p>
+  <div class="tableau">
+    <table>
+      <caption>Quatre mots du rapport, d’après l’arrêté du 16 juillet 2019 (art. 2).</caption>
+      <thead><tr><th scope="col">Mot</th><th scope="col">Ce qu’il désigne</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ZPSO</th><td>La partie d’un immeuble dont les ouvrages ou parties d’ouvrage sont semblables</td></tr>
+        <tr><th scope="row">Sondage</th><td>L’action qui permet de vérifier que des composants de la construction sont semblables, pour repérer les ZPSO</td></tr>
+        <tr><th scope="row">Prélèvement</th><td>Le fait de prendre une partie représentative d’un produit ou d’un matériau</td></tr>
+        <tr><th scope="row">Échantillon</th><td>Ce qui résulte du prélèvement et part en analyse au laboratoire</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Un sondage sert donc à comparer, et un prélèvement sert à analyser. Les deux ne se confondent pas.</p>
+
+  <h2>À quoi sert une ZPSO ?</h2>
+  <p>À limiter le nombre d’échantillons. L’arrêté précise qu’une ZPSO permet à l’opérateur de repérage de réduire le nombre de prélèvements à envoyer en analyse (art. 6, IV). Au lieu de prélever chaque élément, il suit trois temps :</p>
+  <ol>
+    <li>il choisit un élément témoin de référence, sur un composant de la construction ;</li>
+    <li>il compare à ce témoin, par des sondages, les éléments qui semblent identiques ;</li>
+    <li>selon les résultats, il confirme l’hypothèse de ZPSO pour ce composant, ou il la réévalue, ou il l’invalide.</li>
+  </ol>
+  <p>Une précision du même article :</p>
+  <ul>
+    <li><strong>une ZPSO ne porte que sur un seul composant de la construction.</strong> Si le même matériau se trouve sur des composants distincts, l’opérateur définit une ZPSO par composant ;</li>
+  </ul>
+  <p>Un rapport peut donc contenir plusieurs zones pour une même matière, sans que cela signale un problème.</p>
+
+  <h2>Où se place la ZPSO dans la mission du diagnostiqueur ?</h2>
+  <p>Lors d’un repérage avant travaux, l’opérateur suit un ordre précis (arrêté du 16 juillet 2019, art. 6). Il inspecte les éléments touchés par les travaux, il repère ceux qui sont susceptibles de contenir de l’amiante, puis il conclut, pour chacun, à la présence ou à l’absence d’amiante. La ZPSO est un outil de cette méthode : elle s’applique aux matériaux susceptibles d’en contenir, pour répartir les prélèvements, et elle ne remplace pas la conclusion finale.</p>
+  <p>C’est aussi pourquoi le rapport ne se limite pas à un tableau de résultats : il décrit les éléments inspectés, les sondages et les prélèvements, puis la conclusion (arrêté du 16 juillet 2019, art. 9 et annexe 2).</p>
+
+  <h2>Un prélèvement positif vaut-il pour toute la zone ?</h2>
+  <p>Pas automatiquement. Comme la ZPSO existe pour réduire le nombre de prélèvements, le diagnostiqueur conclut à partir d’un élément témoin que ses sondages ont confirmé semblable aux autres éléments de la zone. L’arrêté, lui, ne fixe pas de règle qui dirait qu’un résultat positif ou négatif s’étend au reste de la zone : nous ne comblons pas ce vide. Voici ce que le texte pose.</p>
+  <ul>
+    <li><strong>Le jugement de l’opérateur ne suffit jamais seul.</strong> Il s’appuie sur les informations dont il dispose et, si elles ne suffisent pas, il prélève un ou plusieurs échantillons, analysés par un laboratoire accrédité (art. 6, III).</li>
+    <li><strong>La zone est une hypothèse.</strong> Les sondages la confirment, la font évoluer ou l’écartent (art. 6, IV).</li>
+    <li><strong>La conclusion se rend matériau par matériau.</strong> Pour chaque matériau susceptible de contenir de l’amiante, l’opérateur conclut à la présence ou à l’absence (art. 6, II), et le rapport liste chacun avec sa conclusion, les critères retenus et, s’il y a de l’amiante, une estimation de la quantité (art. 9 et annexe 2).</li>
+  </ul>
+  <p>La portée d’un résultat dépend donc de la zone que le diagnostiqueur a définie et des sondages qui l’ont confirmée. La norme NF X 46-020, qui détaille la méthode et que l’arrêté ne reproduit pas, est payante : nous ne l’avons pas lue pour ce guide.</p>
+
+  <h2>Comment savoir ce qu’un résultat couvre chez vous ?</h2>
+  <p>Ouvrez le rapport et cherchez, pour chaque ZPSO :</p>
+  <ul>
+    <li><strong>son identifiant et sa localisation</strong> sur les plans ou croquis ;</li>
+    <li><strong>le composant concerné,</strong> car une zone ne couvre qu’un composant ;</li>
+    <li><strong>le point de prélèvement</strong> et le résultat d’analyse ;</li>
+    <li><strong>la conclusion</strong> de présence ou d’absence, avec son critère.</li>
+  </ul>
+  <p>Si la portée d’un prélèvement reste floue, posez la question au diagnostiqueur par écrit : quelles parties du logement ce prélèvement couvre-t-il, et quels sondages ont confirmé la zone ? Tant que la réponse manque, ne percez pas et ne cassez pas les éléments concernés.</p>
+  <p>Vous ne pouvez pas lui imposer un nombre de prélèvements : l’opérateur fixe sa méthode, comme l’explique notre guide sur l’<a href="/analyse-amiante">analyse amiante en laboratoire</a>. Vous pouvez en revanche lui demander de justifier sa conclusion.</p>
+
+  <h2>Votre rapport est-il un pré-rapport ?</h2>
+  <p>Un pré-rapport signale des investigations encore à faire (INRS, brochure ED 6554). Dans ce cas, une zone peut encore changer : l’hypothèse de ZPSO se confirme ou non au fil des sondages (arrêté du 16 juillet 2019, art. 6, IV). Attendez le rapport final avant de signer un devis avec l’un de nos pros, et demandez au diagnostiqueur quels prélèvements restent à faire.</p>
+  <p>L’INRS conseille au donneur d’ordre de vérifier que le repérage comprend des sondages destructifs quand les matériaux suspects ne sont pas directement accessibles (ED 6554). Posez la question au diagnostiqueur avant la visite : un matériau caché derrière une cloison ne peut pas être rattaché à une zone sans avoir été vu.</p>
+
+  <h2>Que faire de ce rapport avant vos travaux ?</h2>
+  <ol>
+    <li><strong>Transmettez le rapport complet aux pros consultés,</strong> pas seulement la page de conclusion. Le code du travail prévoit cette remise avant l’opération (art. L4412-2), et le devis en dépend.</li>
+    <li><strong>Vérifiez que chaque élément touché par vos travaux a sa conclusion.</strong> Si le rapport retient la présence d’amiante, le sigle à connaître est celui de notre guide sur le <a href="/mpca-amiante">MPCA et le MCA en amiante</a>.</li>
+    <li><strong>Si votre projet a changé,</strong> prévenez le diagnostiqueur : le repérage se fait pour des travaux précis, comme le détaille notre guide du <a href="/diagnostic-amiante-avant-travaux">diagnostic amiante avant travaux</a>.</li>
+    <li><strong>Comparez les devis sur les mêmes éléments.</strong> Les repères de prix sont sur la page du <a href="/prix-desamiantage">prix du désamiantage au m²</a>.</li>
+  </ol>
+  <p>Nos pros retirent l’amiante : ils ne font pas les diagnostics. S’il vous manque un repérage, il faut d’abord le demander à un diagnostiqueur certifié.</p>
+
+  <EncartDevis accroche="Votre rapport retient la présence d’amiante dans la zone de vos travaux : faites chiffrer le retrait par l’un de nos pros certifiés." />
+
+  <h2>ZPSO, MPCA, MPSCA : comment s’articulent ces sigles ?</h2>
+  <p>Ils ne disent pas la même chose. La ZPSO décrit un découpage du bâtiment : des éléments semblables, regroupés pour l’analyse. Les sigles MPCA et MPSCA qualifient un matériau : l’un retient la présence d’amiante, l’autre signale seulement qu’il est susceptible d’en contenir. Notre guide sur les <a href="/mpca-amiante">sigles du rapport amiante</a> détaille les trois.</p>
+  <p>Pour savoir si votre matériau relève d’une obligation de suivi, voyez les <a href="/liste-a-b-c-amiante">listes A, B et C de l’amiante</a>.</p>
+</Guide>

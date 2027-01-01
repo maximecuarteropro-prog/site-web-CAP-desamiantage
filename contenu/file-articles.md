@@ -23,7 +23,6 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 
 | Ordre | Chemin | Requête principale | Requêtes secondaires | Question du lecteur | Statut |
 |---|---|---|---|---|---|
-| 1 | `/zpso-amiante` | zpso amiante (110, informationnelle) | zpso (170, informationnelle) | Mon rapport amiante découpe le logement en ZPSO : qu’est-ce que cela veut dire, et tout le lot contient-il de l’amiante si un seul prélèvement est positif ? | à faire (vérifié le 31 déc. 2026 ; page 1 mobile : diagnostiqueurs, Légifrance, Prévention BTP ; aucun guide n’emploie ce sigle) |
 
 ## Publiés
 
@@ -75,6 +74,7 @@ Volumes : recherches mensuelles en France (OpenSEO), relevées le 11 nov. 2026 e
 | `/desamiantage-definition` | désamiantage définition (90, informationnelle), groupe de 100 avec qu’est-ce que le désamiantage (10), vérifiés le 21 déc. 2026 | 21 déc. 2026 (PUBLIER au tour 2) |
 | `/maison-phenix-amiante` | maison phénix amiante (110, « navigational » selon OpenSEO à cause de la marque), groupe de 220 avec maison phénix 1970 amiante (70, informationnelle), maison phénix 1980 amiante (30, informationnelle) et maison phénix 1975 amiante (10), vérifiés le 29 déc. 2026 | 29 déc. 2026 (PUBLIER au tour 2) |
 | `/mpca-amiante` | mpca amiante (140, informationnelle), groupe de 210 avec mca amiante (70, informationnelle), vérifiés le 31 déc. 2026 | 31 déc. 2026 (PUBLIER au tour 2) |
+| `/zpso-amiante` | zpso amiante (110, informationnelle), groupe de 280 avec zpso (170, informationnelle), revérifiés le 1er janv. 2027 | 1er janv. 2027 (PUBLIER au tour 2) |
 
 ## Écartés
 
